@@ -1,0 +1,27 @@
+# Design system — direção inicial
+
+## Intenção
+Clean, sofisticado, escuro, tranquilo e profissional. Poucas cores, espaços generosos, hierarquia tipográfica, movimentos discretos. Evitar neon, gradientes agressivos, excesso de cards, efeitos chamativos, barras de proficiência e aparência de template genérico. Referências fornecidas: https://yudiganeko.com/ e https://matheusmadureira.com/ (inspiração, não copiar layout, textos ou assets).
+
+## Tokens iniciais (proposta refinável)
+| Token | Valor | Uso |
+| --- | --- | --- |
+| --color-background | #0C1015 | Fundo |
+| --color-surface | #151B23 | Superfícies |
+| --color-border | #28323D | Bordas decorativas |
+| --color-primary | #91B0BD | Azul acinzentado suave |
+| --color-text | #E8EDF2 | Texto principal |
+| --color-text-muted | #9DA9B6 | Texto secundário |
+
+Inter (preferir fonte local ou fallback system-ui, sem depender de CDN); pesos 400, 500, 600, 700. Escala de espaçamento sugerida 4/8/12/16/24/32/48/64/96 px; raios 6/12/20 px. Largura de conteúdo sugerida 1120–1280 px. Usar clamp quando adequado. Confirmar contrastes reais, inclusive foco e bordas de controles; não usar bordas decorativas como única indicação de estado.
+
+## Layout
+- Hero editorial com texto à esquerda e foto à direita, em formato retangular maior, sem moldura circular. Preservar fisionomia e imagem, usar crop responsivo e degradê suave apenas na composição CSS. Em mobile, empilhar com foco adequado. Foto oficial já selecionada na conversa, ainda não anexada ao repo: arquivo original 'ChatGPT Image 22 de jul. de 2026, 21_44_27.webp'; destino sugerido public/images/profile/carlos.webp. Se ausente, usar placeholder neutro temporário; nunca gerar retrato substituto como se fosse o proprietário.
+- Navbar enxuta com âncoras internas e menu mobile acessível; indicador de seção ativa opcional.
+- Skills por categorias interativas, com uma área selecionada e conteúdo acessível sem mouse. Evitar esconder informação importante em tooltips.
+- Projetos: cards com imagem conceitual local e bloco de texto que se eleva sobre a imagem no hover, por exemplo translateY(-8px) a (-14px), sombra sutil e escala moderada da imagem (até 1.04), duração 220–320ms. Sem links nos cards; não usar cursor de link nem falsa affordance de botão. Texto, descrição e status sempre legíveis, também em telas touch. Não depender de hover para acessar conteúdo.
+- Experiência em timeline visual, formação objetiva e contato com placeholders.
+- Ilustrações podem ser SVGs locais originais representando interfaces conceituais (portal corporativo, marketplace local e gestão de licitações), identificadas como ilustrativas. Substituir por capturas reais quando autorizadas e disponíveis.
+
+## Interação e acessibilidade
+Animações via CSS e APIs nativas quando necessárias, sem biblioteca pesada. Entrada discreta, navegação suave, feedback de foco, menu funcional, categorias exploráveis e eventualmente indicador de rolagem. Suportar prefers-reduced-motion (desativar movimentos não essenciais), teclado, foco visível, semântica e alt. Evitar animações que bloqueiem conteúdo, layout shifts, parallax intenso ou rolagem forçada. Testar mobile, tablet e desktop (sugestão: 360, 768, 1024, 1440 px). Carregar imagens abaixo da dobra de forma eficiente; priorizar a imagem do hero. Ajustes após avaliação visual do proprietário.
