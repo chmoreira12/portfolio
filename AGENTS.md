@@ -4,7 +4,7 @@
 Construir o portfólio profissional de Carlos Henrique da Silva Moreira, com posicionamento Full Stack e especialização no ecossistema Java/Spring Boot. A primeira entrega deve ser uma aplicação Angular completa, navegável localmente e visualmente refinada, para avaliação do proprietário. Não publicar sem autorização.
 
 ## Antes de trabalhar
-1. Ler este arquivo, [PROJECT](docs/PROJECT.md), [DESIGN-SYSTEM](docs/DESIGN-SYSTEM.md), [ROADMAP](docs/ROADMAP.md) e [CONTEXT](docs/CONTEXT.md).
+1. Ler este arquivo, [PROJECT](docs/PROJECT.md), [DESIGN-SYSTEM](docs/DESIGN-SYSTEM.md), [ROADMAP](docs/ROADMAP.md) [CONTEXT](docs/CONTEXT.md) e [ROTEIRO](docs/ROTEIRO.md).
 2. Conferir branch, git status, histórico recente, arquivos e scripts existentes. Não sobrescrever alterações do proprietário.
 3. Identificar a tarefa solicitada e o marco atual. O código e os resultados verificados prevalecem sobre status desatualizado; registrar divergências.
 4. Respeitar decisões aprovadas e não expandir o escopo sem necessidade. Requisitos explícitos mais recentes do proprietário prevalecem; registrar mudanças na documentação.
@@ -25,8 +25,8 @@ O proprietário quer avaliar a V1 inteira antes do refinamento, portanto impleme
 - Inspecionar antes de editar; usar npm e versionar lockfile.
 - Executar instalação, build e testes disponíveis; validar também responsividade e interações no navegador se houver ferramenta. Não afirmar testes não realizados.
 - Corrigir regressões dentro do escopo. Registrar comandos, resultados, limitações e arquivos alterados.
-- Commits descritivos, preferencialmente Conventional Commits, sem segredos, node_modules ou artefatos gerados. Não fazer push/merge/deploy sem autorização aplicável.
+- O [ROTEIRO](docs/ROTEIRO.md) é obrigatório: executar cada checkpoint Rxx na ordem, validar, registrar o diário pedagógico com comandos, arquivos, conceitos, decisões e resultados reais, e fazer o commit local imediatamente antes de iniciar a etapa seguinte. Código e registro da etapa devem estar no mesmo commit. O proprietário autoriza esses commits locais durante a implementação; não pedir confirmação entre checkpoints. Não concentrar a V1 em um commit, criar commits retroativos/vazios, fazer squash, rebase, amend ou reescrever histórico pedagógico. Usar Conventional Commits com ID Rxx, sem segredos, node_modules ou artefatos gerados. Não fazer push/merge/deploy sem autorização aplicável.
 - Ao concluir cada bloco, atualizar ROADMAP e CONTEXT com fatos verificados. Não marcar concluído o que apenas foi planejado.
 
 ## Comando de sincronização: “Atualiza o contexto”
-Quando solicitado: ler a documentação na revisão mais recente acessível; verificar repositório, commits, alterações locais disponíveis, scripts e evidências de validação; comparar o estado real com o roadmap; informar objetivo, concluído, pendente, decisões, bloqueios e próximo passo. Atualizar os documentos se autorizado a escrever. Não inventar acesso, execução ou progresso; não pressupor memória de conversas anteriores.
+Quando solicitado: ler a documentação, inclusive ROTEIRO.md e diário de implementação, na revisão mais recente acessível; verificar repositório, commits, alterações locais disponíveis, scripts e evidências de validação; comparar o estado real com o roadmap; informar objetivo, concluído, pendente, decisões, bloqueios e próximo passo. Atualizar os documentos se autorizado a escrever. Não inventar acesso, execução ou progresso; não pressupor memória de conversas anteriores.
