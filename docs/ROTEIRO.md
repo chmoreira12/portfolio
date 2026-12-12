@@ -1,0 +1,156 @@
+# Roteiro de implementação e estudo — Portfólio
+
+Este é o guia pedagógico e o registro cronológico da construção do projeto. O ROADMAP.md mostra os marcos; este arquivo detalha como executar, validar, versionar e estudar cada incremento. O CONTEXT.md resume o estado atual. AGENTS.md contém as regras de trabalho.
+
+Objetivo: o proprietário deve conseguir reconstruir o raciocínio técnico a partir deste roteiro e do histórico Git, mesmo após receber a V1 completa. Cada etapa abaixo é uma unidade de estudo e um checkpoint de commit. Todas começam pendentes, exceto R00. A ordem é intencional; adaptações justificadas devem ser registradas, nunca ocultadas.
+
+## Protocolo obrigatório de execução
+
+1. Ler AGENTS.md, PROJECT.md, DESIGN-SYSTEM.md, ROADMAP.md e CONTEXT.md; conferir git status, branch e histórico. Identificar a próxima etapa pendente.
+2. Registrar o objetivo, os conceitos e a abordagem escolhida. Executar somente o escopo dessa etapa.
+3. Revisar o diff e validar o incremento: usar os scripts disponíveis, executar o build quando houver aplicação, testar o comportamento afetado; documentar comandos e saídas resumidas reais. Não confundir verificação estática com teste no navegador.
+4. Preencher uma entrada no diário ao final deste arquivo: comandos realmente usados em ordem, arquivos criados/alterados, explicação do porquê, fluxo do código, erros/correções, validação, como reproduzir e o que estudar. Citar arquivos e símbolos reais. Atualizar ROADMAP e CONTEXT quando pertinente.
+5. Fazer um commit local imediatamente após validar o incremento, antes de iniciar o próximo. Incluir código e registro da etapa no mesmo commit. Registrar o assunto exato e identificador Rxx; o SHA do próprio commit deve ser obtido pelo git log (não tentar embuti-lo no próprio conteúdo). Não fazer um commit gigante no final, não simular a ordem retroativamente, não criar commits vazios.
+6. Conferir git status e git log -1. Não incluir alterações do proprietário sem autorização, segredos, node_modules ou dist. Não apagar histórico, rebasear, squashar, amendar commits pedagógicos ou usar force-push. Se houver falha, investigar e corrigir antes do checkpoint; se continuar bloqueado, registrar a limitação e não avançar por cima da dependência. Não inventar testes, comandos ou resultados.
+
+O agente está autorizado a criar commits locais nos checkpoints durante a tarefa de implementação da V1. Não há necessidade de pedir aprovação entre etapas desse mesmo trabalho. Push, merge remoto e deploy dependem de autorização aplicável. Se não houver acesso ao Git ou aos scripts, comunicar a limitação e não alegar que o checkpoint foi concluído. Não mudar a stack ou ampliar escopo apenas para ensinar um conceito.
+
+## Sequência planejada
+
+### R00 — Documentação inicial (M00) — concluído
+- Ler as especificações; estruturar instruções, design, roadmap, contexto e roteiro.
+- Estudar: requisitos, restrições, critérios de aceite, Git como registro de evolução.
+- Validação: arquivos de documentação existentes no repositório. Nenhum código Angular ou teste executado nesta fase.
+- Commits: documentação inicial já registrada no histórico; este roteiro é um complemento.
+
+### R01 — Ambiente e bootstrap Angular (M01)
+- Conferir node -v, npm -v, git status e versão Angular CLI compatível. Inicializar Angular no repositório existente, sem criar Git aninhado nem sobrescrever docs. Escolher standalone, SCSS, TypeScript estrito, estrutura adequada a uma SPA; documentar opções e versões. Manter lockfile e .gitignore.
+- Estudar: Node/npm/CLI, package.json e lockfile, angular.json, tsconfig, bootstrap, componente raiz, ciclo de build.
+- Validar: instalar dependências e executar servidor local quando possível e build de produção; registrar comandos reais.
+- Commit: `chore(setup): R01 initialize Angular application`.
+
+### R02 — Tailwind e Lucide (M01)
+- Configurar Tailwind de acordo com a versão instalada e integração compatível com Angular/SCSS. Instalar Lucide para Angular, importar somente ícones necessários; demonstrar uso mínimo verificável. Não adicionar outras libs sem motivo.
+- Estudar: pipeline CSS/PostCSS conforme versão, classes utilitárias, escopo de estilos, tree shaking.
+- Validar: build e renderização de uma classe utilitária e ícone quando possível.
+- Commit: `chore(setup): R02 configure Tailwind and Lucide`.
+
+### R03 — Design system (M02)
+- Definir tokens de cores, tipografia, espaçamentos, raios, superfícies, estilos base e foco. Estabelecer layout container e padrões de títulos/botões/cards somente quando reutilizados. Configurar redução de movimento.
+- Estudar: variáveis CSS, SCSS, cascata, especificidade, contraste, unidades responsivas e composição com Tailwind.
+- Validar: build, contraste e consistência visual dos elementos existentes.
+- Commit: `feat(theme): R03 establish design system`.
+
+### R04 — Modelos, conteúdo e estrutura da página (M02)
+- Definir interfaces TypeScript e dados JSON para perfil, habilidades, projetos, experiência, formação e contatos fictícios. Organizar componentes e página home; escolher mecanismo de importação local tipada; não adicionar serviços sem necessidade. Definir âncoras e seções sem criar conteúdo duplicado.
+- Estudar: interfaces, arrays, tipos de união para status, imports, separação de responsabilidades, composition.
+- Validar: build e tipagem; dados coerentes com PROJECT.md.
+- Commit: `feat(content): R04 define typed portfolio content and page structure`.
+
+### R05 — Navbar e navegação (M03)
+- Criar navegação semântica com âncoras internas, menu responsivo e estados de abertura/fechamento. Adotar foco e nomes acessíveis, rolagem suave com alternativa sem movimento; compensar altura do cabeçalho.
+- Estudar: eventos e bindings Angular, signals ou estado local, templates, conditional rendering, acessibilidade de navegação.
+- Validar: links internos, menu, teclado, viewport estreita; build.
+- Commit: `feat(navigation): R05 implement responsive navigation`.
+
+### R06 — Hero e foto profissional (M03)
+- Criar apresentação Full Stack, título, resumo e CTA interno. Integrar foto original em public/images/profile/carlos.webp se disponível, ou placeholder neutro identificado. Preservar foto, cuidar de proporção e carregamento.
+- Estudar: inputs quando úteis, CSS Grid/Flexbox, object-fit, imagens responsivas, prioridade de carregamento.
+- Validar: layout desktop/mobile, texto e imagem sem corte indevido, CTA interno, build.
+- Commit: `feat(hero): R06 build professional introduction`.
+
+### R07 — Sobre mim (M04)
+- Criar seção com texto baseado no currículo, posicionamento Full Stack e especialização Java/Spring Boot, sem métricas não autorizadas ou repetição excessiva.
+- Estudar: componentes standalone, interpolação, semântica e hierarquia de headings.
+- Validar: conteúdo e responsividade; build.
+- Commit: `feat(about): R07 add professional overview`.
+
+### R08 — Habilidades interativas (M04)
+- Renderizar categorias e tecnologias a partir dos dados; manter categoria selecionada com estado local; prever teclado, toque e feedback de seleção. Incluir React como competência em aprimoramento; sem barras de porcentagem.
+- Estudar: signals ou estado local justificado, computed quando necessário, @for/@if conforme versão, eventos, tracking de listas e acessibilidade de controles.
+- Validar: todas as categorias, estado ativo, teclado/toque quando disponível; teste de seleção e build.
+- Commit: `feat(skills): R08 implement interactive skill categories`.
+
+### R09 — Vitrine de projetos (M05)
+- Criar componente de card reutilizável e seção com Portal do Colaborador, LagoaService, BidManager, status e descrições; ilustrações locais originais/licenciadas, identificadas como conceituais. Não adicionar links.
+- Estudar: inputs tipados, composição de componentes, loops, reutilização e renderização de assets.
+- Validar: três cards, imagens, status honestos e ausência de navegação externa; build.
+- Commit: `feat(projects): R09 add illustrated project showcase`.
+
+### R10 — Efeito de elevação dos projetos (M05)
+- Implementar bloco de texto que se eleva sobre a imagem ao hover, escala discreta, sombra e transição. Conteúdo sempre visível em toque/teclado; sem fake buttons; reduzir movimento quando solicitado.
+- Estudar: posicionamento, overflow, stacking context, transform, transition, media queries hover/pointer e prefers-reduced-motion.
+- Validar: hover, layout estável, toque, texto legível e redução de movimento; build.
+- Commit: `feat(projects): R10 add accessible project hover effect`.
+
+### R11 — Experiência e formação (M06)
+- Criar timeline de experiência, formação e apresentação de projetos profissionais separada dos pessoais, respeitando restrições de divulgação descritas em PROJECT.md.
+- Estudar: renderização orientada a dados, composição, listas semânticas, datas e separação de domínios.
+- Validar: conteúdo fiel à especificação, sem dados institucionais não autorizados; build.
+- Commit: `feat(career): R11 add experience and education sections`.
+
+### R12 — Contato e rodapé (M07)
+- Exibir placeholders claramente fictícios, sem links externos ativos, formulário falso ou download inexistente. Finalizar rodapé e navegação interna. Preparar textos para internacionalização; inglês somente se for viável dentro do escopo e completo, senão registrar pendência.
+- Estudar: componentes de layout, estrutura de dados de contato, preparação i18n e semântica.
+- Validar: ausência de dados reais e links externos; navegação interna; build.
+- Commit: `feat(contact): R12 add placeholder contact and footer`.
+- Se implementar tradução real, usar checkpoint separado R12A com commit `feat(i18n): R12A add complete English translation`; explicar estratégia e testar troca de idioma. Caso contrário, não criar commit fictício.
+
+### R13 — Refinamento responsivo e visual (M08)
+- Revisar página completa em larguras representativas (360, 768, 1024, 1440 px quando possível), espaços, tipografia, navegação, contraste e transições. Resolver overflow, layouts quebrados e movimentos excessivos. Evitar reescrever seções sem justificativa.
+- Estudar: breakpoints, clamp, Grid/Flexbox, performance de animações, media queries e layout shift.
+- Validar: testes visuais reais quando houver navegador; registrar larguras efetivamente testadas e limitações.
+- Commit: `style(ui): R13 refine responsive layout and interactions`.
+
+### R14 — SEO e acessibilidade (M09)
+- Configurar title, meta description e idioma; garantir que versão de avaliação não seja publicada/indexada por decisão inadvertida; preparar revisão de indexação para publicação. Conferir landmarks, headings, alt, foco, contraste, navegação por teclado, redução de movimento.
+- Estudar: SEO de SPA e limites da renderização cliente, HTML semântico, metadados, WCAG e acessibilidade prática.
+- Validar: inspeção do HTML, teclado e ferramentas disponíveis; não alegar conformidade total sem auditoria.
+- Commit: `fix(a11y): R14 improve accessibility and metadata`.
+
+### R15 — Testes, build e documentação de execução (M09)
+- Consolidar testes relevantes (renderização de dados, skills, navegação e demais comportamentos conforme runner disponível). Executar instalação limpa quando possível, testes e build de produção. Verificar console, recursos locais, ausência de links externos ativos e contato fictício. Documentar comandos de instalação/execução, versões e limitações no README; registrar estado e evidências.
+- Estudar: testes de componentes, assertions, execução headless quando disponível, build de produção, bundle e diagnóstico de falhas.
+- Validar: critérios de aceite de PROJECT.md e resultados reais. Não avançar para deploy. Se não houver runner/browser, documentar o que não foi validado.
+- Commit: `test(portfolio): R15 validate V1 and document local execution`.
+- Se houver correções independentes substanciais, criar checkpoints adicionais identificados (R15A, R15B) com assuntos coerentes e registro; não misturar tudo no commit de testes.
+
+### R16 — Avaliação do proprietário (após V1)
+- Apresentar como executar, resumo das decisões, limitações, lista de checkpoints e alterações. Coletar feedback visual e registrar requisitos de refinamento antes de alterar. Para cada ajuste aprovado, criar nova etapa/commit com objetivo claro.
+- Sem commit artificial se não houver alteração; commits de feedback somente quando houver mudança real em docs/código.
+
+### R17 — Publicação (M10, futuro)
+- Somente com autorização: revisar contatos, currículo, dados institucionais, hospedagem, domínio, custos, SEO e processo de deploy. Definir subetapas e commits antes de começar. Não pertence à primeira entrega.
+
+## Diário real de implementação (preencher durante o trabalho, não depois)
+
+### R00 — Documentação inicial
+- Estado: concluído quanto aos documentos iniciais; roteiro acrescentado nesta revisão.
+- Data: 2026-12-11.
+- O que foi feito: definição de requisitos, stack, identidade visual, regras do agente, roadmap e contexto; adição do roteiro pedagógico.
+- Evidência: commits de documentação no histórico Git; nenhum build/teste Angular executado.
+- Próximo: R01.
+
+### Modelo de entrada (copiar para cada etapa Rxx, em ordem)
+- Etapa e data; estado (concluída/parcial/bloqueada).
+- Objetivo e dependências: o que será resolvido e por quê.
+- Conceitos para estudo: explicação prática ligada ao código, não só lista de nomes.
+- Comandos efetivamente executados, na ordem (incluindo opções, diretório e versões relevantes).
+- Arquivos e símbolos modificados: caminho, responsabilidade e justificativa; descrever fluxo de dados/eventos quando aplicável.
+- Decisões e alternativas: motivo da escolha, trade-offs, erros encontrados e correções.
+- Validação: comandos, saída resumida, cenários testados, resultado e limitações.
+- Como reproduzir: passos mínimos, comportamento esperado e como inspecionar.
+- Commit: assunto exato Rxx; SHA consultável via git log. Se não foi possível commitar, registrar o motivo.
+- Próximo passo.
+
+## Como estudar pelo histórico Git
+
+No clone atualizado, use:
+- `git log --reverse --oneline` — ver a evolução cronológica.
+- `git log --all --oneline --grep=R08` — localizar um checkpoint pelo ID (trocar o ID conforme etapa).
+- `git show <sha>` — ler o diff e o registro de uma etapa.
+- `git diff <sha-anterior> <sha-atual>` — comparar dois estados.
+- `git show <sha>:docs/ROTEIRO.md` — consultar o roteiro na revisão correspondente.
+- `git worktree add --detach ../portfolio-estudo <sha>` — abrir uma revisão em outra pasta sem alterar o trabalho atual; nela, instalar dependências conforme lockfile e README daquela revisão, se houver.
+- `git worktree remove ../portfolio-estudo` — remover a pasta de estudo quando limpa e não mais necessária.
+Nunca usar reset destrutivo para estudar. Não fazer squash/force-push do histórico pedagógico. A V1 pode ser entregue completa em uma única sessão, mas precisa preservar os checkpoints reais.
