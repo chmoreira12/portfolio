@@ -1,11 +1,11 @@
 # Roadmap
 
-Estado inicial: documentação criada; implementação Angular ainda não iniciada/validada. A V1 será entregue em um bloco funcional completo, com os marcos abaixo servindo como checklist. O [ROTEIRO.md](ROTEIRO.md) detalha os checkpoints Rxx obrigatórios: implementar, validar, documentar e commitar cada etapa antes de iniciar a próxima, sem interromper a sessão para pedir aprovação. A avaliação visual do proprietário ocorre após a V1.
+Estado inicial: documentação criada; implementação Angular ainda não iniciada/validada. A V1 completa permanece a meta, mas será construída manualmente com o proprietário no IntelliJ, um subpasso por vez. O [ROTEIRO.md](ROTEIRO.md) detalha os checkpoints Rxx; o [HANDOFF.md](HANDOFF.md) define a mentoria e a sincronização. O proprietário valida, commita e envia código; o mentor revisa e atualiza docs no GitHub antes de avançar. A avaliação visual final ocorre após a V1, com validações intermediárias.
 
 | Marco | Escopo | Estado |
 | --- | --- | --- |
 | M00 | Documentação inicial e contexto | Concluído — documentação e roteiro no Git |
-| M01 | Angular, TypeScript, Tailwind, SCSS, Lucide, scripts e Git | Pendente |
+| M01 | Angular, TypeScript, Tailwind, SCSS, Lucide, scripts e Git | Em andamento — R01, verificação do ambiente |
 | M02 | Tokens, tipografia, componentes reutilizáveis | Pendente |
 | M03 | Navbar, hero, foto profissional | Pendente |
 | M04 | Sobre e habilidades interativas | Pendente |
@@ -17,7 +17,7 @@ Estado inicial: documentação criada; implementação Angular ainda não inicia
 | M10 | Publicação, domínio, custo real e validação comercial | Futuro; somente após aprovação |
 
 ## Próxima execução
-M01–M09 (R01–R15 do roteiro): criar V1 navegável completa para avaliação, sem deploy. Priorizar coerência visual e funcional, não funcionalidades extras. Se a foto não estiver disponível, usar placeholder e indicar a troca pendente.
+R01, subpasso 01: verificar versões locais de Node, npm, Angular CLI e Git; aguardar a saída do proprietário antes de instalar dependências. Depois, seguir R01–R15 (M01–M09) em mentoria manual para criar V1 navegável completa para avaliação, sem deploy. Priorizar coerência visual e funcional, não funcionalidades extras. Se a foto não estiver disponível, usar placeholder e indicar a troca pendente.
 
 ## Pendências externas
 - Adicionar foto original ao projeto local.
@@ -27,4 +27,4 @@ M01–M09 (R01–R15 do roteiro): criar V1 navegável completa para avaliação,
 - Escolher hospedagem/domínio e apurar custos somente após aprovação visual.
 
 ## Atualização
-A cada checkpoint do roteiro, registrar o diário de implementação e realizar o commit local antes de avançar. A cada etapa efetivamente concluída, atualizar estado, data, evidência (commit, comando/teste) e pendências em CONTEXT.md. Não marcar concluído por intenção. Após feedback, registrar mudanças de escopo e nova prioridade.
+A cada checkpoint, o proprietário valida, commita e faz push de código. O mentor verifica o commit e registra o diário de implementação e estado, data, evidência (commit, comando/teste) e pendências em CONTEXT.md, por meio de commits docs separados. Sincronizar clone antes de avançar conforme HANDOFF. Registrar também pausas dentro de uma etapa em CONTEXT. Não marcar concluído por intenção. Após feedback, registrar mudanças de escopo e nova prioridade.
