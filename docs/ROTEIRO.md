@@ -4,16 +4,18 @@ Este é o guia pedagógico e o registro cronológico da construção do projeto.
 
 Objetivo: o proprietário deve conseguir reconstruir o raciocínio técnico a partir deste roteiro e do histórico Git, mesmo após receber a V1 completa. Cada etapa abaixo é uma unidade de estudo e um checkpoint de commit. Todas começam pendentes, exceto R00. A ordem é intencional; adaptações justificadas devem ser registradas, nunca ocultadas.
 
-## Protocolo obrigatório de execução
+## Protocolo obrigatório de execução — mentoria manual
 
-1. Ler AGENTS.md, PROJECT.md, DESIGN-SYSTEM.md, ROADMAP.md e CONTEXT.md; conferir git status, branch e histórico. Identificar a próxima etapa pendente.
-2. Registrar o objetivo, os conceitos e a abordagem escolhida. Executar somente o escopo dessa etapa.
-3. Revisar o diff e validar o incremento: usar os scripts disponíveis, executar o build quando houver aplicação, testar o comportamento afetado; documentar comandos e saídas resumidas reais. Não confundir verificação estática com teste no navegador.
-4. Preencher uma entrada no diário ao final deste arquivo: comandos realmente usados em ordem, arquivos criados/alterados, explicação do porquê, fluxo do código, erros/correções, validação, como reproduzir e o que estudar. Citar arquivos e símbolos reais. Atualizar ROADMAP e CONTEXT quando pertinente.
-5. Fazer um commit local imediatamente após validar o incremento, antes de iniciar o próximo. Incluir código e registro da etapa no mesmo commit. Registrar o assunto exato e identificador Rxx; o SHA do próprio commit deve ser obtido pelo git log (não tentar embuti-lo no próprio conteúdo). Não fazer um commit gigante no final, não simular a ordem retroativamente, não criar commits vazios.
-6. Conferir git status e git log -1. Não incluir alterações do proprietário sem autorização, segredos, node_modules ou dist. Não apagar histórico, rebasear, squashar, amendar commits pedagógicos ou usar force-push. Se houver falha, investigar e corrigir antes do checkpoint; se continuar bloqueado, registrar a limitação e não avançar por cima da dependência. Não inventar testes, comandos ou resultados.
+Desde 2026-12-13, seguir [HANDOFF.md](HANDOFF.md). A meta permanece a V1 completa, mas a construção é incremental no IntelliJ do proprietário, sem Codex por padrão.
 
-O agente está autorizado a criar commits locais nos checkpoints durante a tarefa de implementação da V1. Não há necessidade de pedir aprovação entre etapas desse mesmo trabalho. Push, merge remoto e deploy dependem de autorização aplicável. Se não houver acesso ao Git ou aos scripts, comunicar a limitação e não alegar que o checkpoint foi concluído. Não mudar a stack ou ampliar escopo apenas para ensinar um conceito.
+1. Mentor lê AGENTS.md, HANDOFF.md, PROJECT.md, DESIGN-SYSTEM.md, ROADMAP.md e CONTEXT.md, consulta histórico e identifica checkpoint e subpasso atual.
+2. Mentor orienta um subpasso pequeno por vez, com explicação dos conceitos, comandos, arquivos e resultado esperado. Proprietário implementa e relata o resultado; aguardar confirmação antes de avançar.
+3. Ao concluir o checkpoint, orientar revisão de diff, staging explícito, build e testes disponíveis no ambiente local. Registrar resultados relatados e limitações sem atribuí-los ao agente. Não confundir verificação estática com teste no navegador.
+4. Mentor indica o commit Rxx após validação; proprietário realiza commit local e push. Mentor verifica o SHA, código e diff no GitHub. Se houver problemas, orientar correção adicional sem reescrever o histórico.
+5. Mentor atualiza diretamente este diário com comandos efetivamente realizados, arquivos, explicações, erros/correções, validação, como reproduzir e o que estudar. Referenciar SHA real do commit de implementação. Atualizar CONTEXT e ROADMAP. Código e documentação ficam em commits separados intencionalmente. Se a sessão parar antes do checkpoint, registrar subpasso e evidências em CONTEXT sem marcar a etapa concluída.
+6. Após atualização remota de docs, orientar git status e git pull --ff-only origin main quando o clone estiver limpo na main. Se houver divergência, seguir HANDOFF sem reset/rebase/force-push. Só iniciar próximo incremento após sincronização quando necessária.
+
+Não juntar toda a V1 em um commit; não criar commits vazios, retrospectivos ou squash/amend/rebase do histórico de estudo. Não incluir segredos, node_modules ou dist. A autorização do mentor para commits diretos é restrita à documentação; o proprietário executa commits de código. Não fazer deploy nem publicar sem autorização. As etapas e mensagens Rxx abaixo permanecem válidas.
 
 ## Sequência planejada
 
@@ -140,7 +142,7 @@ O agente está autorizado a criar commits locais nos checkpoints durante a taref
 - Decisões e alternativas: motivo da escolha, trade-offs, erros encontrados e correções.
 - Validação: comandos, saída resumida, cenários testados, resultado e limitações.
 - Como reproduzir: passos mínimos, comportamento esperado e como inspecionar.
-- Commit: assunto exato Rxx; SHA consultável via git log. Se não foi possível commitar, registrar o motivo.
+- Commit: assunto exato Rxx; SHA real do commit de código, conferido no GitHub; registrar separadamente o commit de documentação quando pertinente. Se não foi possível commitar, registrar o motivo.
 - Próximo passo.
 
 ## Como estudar pelo histórico Git
@@ -153,4 +155,4 @@ No clone atualizado, use:
 - `git show <sha>:docs/ROTEIRO.md` — consultar o roteiro na revisão correspondente.
 - `git worktree add --detach ../portfolio-estudo <sha>` — abrir uma revisão em outra pasta sem alterar o trabalho atual; nela, instalar dependências conforme lockfile e README daquela revisão, se houver.
 - `git worktree remove ../portfolio-estudo` — remover a pasta de estudo quando limpa e não mais necessária.
-Nunca usar reset destrutivo para estudar. Não fazer squash/force-push do histórico pedagógico. A V1 pode ser entregue completa em uma única sessão, mas precisa preservar os checkpoints reais.
+Nunca usar reset destrutivo para estudar. Não fazer squash/force-push do histórico pedagógico. A V1 será construída em sessões incrementais com o proprietário; preservar os checkpoints reais e os commits de documentação associados.
