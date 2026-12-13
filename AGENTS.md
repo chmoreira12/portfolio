@@ -4,7 +4,7 @@
 Construir o portfólio profissional de Carlos Henrique da Silva Moreira, com posicionamento Full Stack e especialização no ecossistema Java/Spring Boot. A primeira entrega deve ser uma aplicação Angular completa, navegável localmente e visualmente refinada, para avaliação do proprietário. Não publicar sem autorização.
 
 ## Antes de trabalhar
-1. Ler este arquivo, [PROJECT](docs/PROJECT.md), [DESIGN-SYSTEM](docs/DESIGN-SYSTEM.md), [ROADMAP](docs/ROADMAP.md) [CONTEXT](docs/CONTEXT.md) e [ROTEIRO](docs/ROTEIRO.md).
+1. Ler este arquivo, [PROJECT](docs/PROJECT.md), [DESIGN-SYSTEM](docs/DESIGN-SYSTEM.md), [ROADMAP](docs/ROADMAP.md), [CONTEXT](docs/CONTEXT.md), [ROTEIRO](docs/ROTEIRO.md) e [HANDOFF](docs/HANDOFF.md).
 2. Conferir branch, git status, histórico recente, arquivos e scripts existentes. Não sobrescrever alterações do proprietário.
 3. Identificar a tarefa solicitada e o marco atual. O código e os resultados verificados prevalecem sobre status desatualizado; registrar divergências.
 4. Respeitar decisões aprovadas e não expandir o escopo sem necessidade. Requisitos explícitos mais recentes do proprietário prevalecem; registrar mudanças na documentação.
@@ -20,13 +20,15 @@ Construir o portfólio profissional de Carlos Henrique da Silva Moreira, com pos
 - Cards de projetos sem navegação externa nesta V1. Sem href="#" ou falsas ações; links internos para seções são permitidos. Não adicionar links externos ativos nem formulário que finja enviar mensagens.
 - Sem deploy, compra de domínio, serviços pagos ou publicação de dados sem autorização.
 
-## Fluxo
-O proprietário quer avaliar a V1 inteira antes do refinamento, portanto implementar em blocos coerentes, não interromper a cada seção. Se a tarefa for menor, limitar-se a ela.
-- Inspecionar antes de editar; usar npm e versionar lockfile.
-- Executar instalação, build e testes disponíveis; validar também responsividade e interações no navegador se houver ferramenta. Não afirmar testes não realizados.
-- Corrigir regressões dentro do escopo. Registrar comandos, resultados, limitações e arquivos alterados.
-- O [ROTEIRO](docs/ROTEIRO.md) é obrigatório: executar cada checkpoint Rxx na ordem, validar, registrar o diário pedagógico com comandos, arquivos, conceitos, decisões e resultados reais, e fazer o commit local imediatamente antes de iniciar a etapa seguinte. Código e registro da etapa devem estar no mesmo commit. O proprietário autoriza esses commits locais durante a implementação; não pedir confirmação entre checkpoints. Não concentrar a V1 em um commit, criar commits retroativos/vazios, fazer squash, rebase, amend ou reescrever histórico pedagógico. Usar Conventional Commits com ID Rxx, sem segredos, node_modules ou artefatos gerados. Não fazer push/merge/deploy sem autorização aplicável.
-- Ao concluir cada bloco, atualizar ROADMAP e CONTEXT com fatos verificados. Não marcar concluído o que apenas foi planejado.
+## Fluxo atual — mentoria manual (desde 2026-12-13)
+O método vigente é o descrito em [HANDOFF.md](docs/HANDOFF.md). A V1 completa continua sendo a meta, mas a execução é incremental, um subpasso por vez, com retorno do proprietário antes de avançar. Não usar Codex nem executar a implementação autonomamente por padrão.
+- ChatGPT orienta, explica conceitos, fornece código e comandos com caminhos exatos, ajuda a corrigir erros e define o momento do commit. O proprietário implementa no IntelliJ, executa, testa, commita e faz push do código.
+- ChatGPT tem autorização para editar e commitar diretamente somente a documentação (AGENTS.md, README.md e docs/) no repositório remoto. Não alterar código ou publicar a aplicação em nome do proprietário neste modo.
+- Respeitar checkpoints Rxx do ROTEIRO. Após validação local relatada, orientar commit de implementação; depois do push, inspecionar código e diff no GitHub, registrar SHA e resultados reais no diário e atualizar CONTEXT/ROADMAP. Commits de documentação separados são intencionais; não exigir que código e diário estejam no mesmo commit.
+- Atualizar CONTEXT também quando uma sessão parar no meio de um checkpoint: subpasso, comando/arquivo já orientado, resultado recebido ou aguardado, próximo passo e divergência local/remota. Não marcar concluído o que não foi validado.
+- Após commits remotos de documentação, orientar sincronização segura antes do próximo incremento/push, conforme HANDOFF. Não sobrescrever mudanças locais, criar commits vazios, amendar, fazer squash, rebase ou force-push do histórico pedagógico.
+- Usar npm, versionar lockfile, revisar staging e diff, testar/build conforme scripts e ambiente. Distinguir validação local relatada, inspeção remota e teste executado pelo agente. Não afirmar que testes foram realizados sem evidência.
+- Somente mudar para execução autônoma/Codex mediante nova decisão explícita do proprietário e registro da mudança.
 
 ## Comando de sincronização: “Atualiza o contexto”
-Quando solicitado: ler a documentação, inclusive ROTEIRO.md e diário de implementação, na revisão mais recente acessível; verificar repositório, commits, alterações locais disponíveis, scripts e evidências de validação; comparar o estado real com o roadmap; informar objetivo, concluído, pendente, decisões, bloqueios e próximo passo. Atualizar os documentos se autorizado a escrever. Não inventar acesso, execução ou progresso; não pressupor memória de conversas anteriores.
+Quando solicitado: ler a documentação, inclusive HANDOFF.md, ROTEIRO.md e diário de implementação, na revisão mais recente acessível; verificar repositório, commits, alterações locais disponíveis, scripts e evidências de validação; comparar o estado real com o roadmap; informar objetivo, concluído, pendente, decisões, bloqueios e próximo passo. Atualizar a documentação diretamente quando necessário, conforme autorização vigente, e retomar somente o próximo subpasso registrado; avisar sobre commits remotos que precisem de sincronização. Não inventar acesso, execução ou progresso; não pressupor memória de conversas anteriores.
