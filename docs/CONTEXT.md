@@ -71,3 +71,6 @@ ChatGPT implementa código e docs diretamente por checkpoints, registra SHAs e d
 - R16 aprovado visualmente pelo proprietário. Ajustes finais: `3529ded` hero com Microsserviços, `85bb8da` resumo Full Stack com largura total e justificação, `8409180` experiência “Mais de 5 anos de experiência.”, `1795d0a` “Projetos em destaque”.
 - Sem deploy, alterações de SEO ou configuração de infraestrutura. Próximo: concluir currículo, validar versão final e preparar R17B; Cloudflare somente com autorização.
 
+### R17A — contatos e currículo concluídos no código
+- PDF original enviado pelo proprietário no commit `cc798c5`, integrado por `3ce7f2b`: renomeado de public/CH FULLSTACK (1).pdf para public/curriculo.pdf, mesmo blob ac3fcdfdd406ccc910a10ecac08b91575fbd18db (67.166 bytes), sem edição do conteúdo. contact.resume configurado; botão Baixar currículo (PDF) habilitado.
+- Verificação estática: 38 recursos locais referenciados existentes e não vazios na árvore Git. Aguardam npm run validate (16 testes previstos), teste de download no navegador e aceite técnico. R17B: SEO e qualidade final. Sem deploy.
