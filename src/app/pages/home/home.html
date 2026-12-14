@@ -1,7 +1,6 @@
 <main class="site-container" id="conteudo" tabindex="-1">
   <app-hero [profile]="portfolio.profile" />
-  <app-about [profile]="portfolio.profile" />
-  <app-skills [categories]="portfolio.skills" />
+  <app-skills [about]="portfolio.profile.about" [categories]="portfolio.skills" />
   <app-projects [projects]="portfolio.projects" />
   <app-experience [experience]="portfolio.experience" [areas]="portfolio.professionalAreas" [education]="portfolio.education" />
   <app-contact [contact]="portfolio.contact" />

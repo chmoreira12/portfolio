@@ -3,11 +3,13 @@ import { resolve, relative, isAbsolute } from 'node:path';
 
 const root = resolve('public');
 const data = JSON.parse(await readFile('src/app/data/portfolio.json', 'utf8'));
-const assets = [
+const assets = [...new Set([
   data.profile.portrait,
   ...data.projects.map(project => project.image),
+  ...data.skills.flatMap(category => category.skills.map(skill => skill.icon)),
   'favicon.svg',
-];
+  'images/skills/LICENSE-devicon.txt',
+])];
 
 for (const asset of assets) {
   if (typeof asset !== 'string' || !asset || isAbsolute(asset)) {

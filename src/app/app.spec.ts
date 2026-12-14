@@ -117,7 +117,8 @@ describe('App', () => {
     }
     for (const image of page.querySelectorAll('img')) {
       expect(image.getAttribute('src')).toMatch(/^images\//);
-      expect(image.getAttribute('alt')).toBeTruthy();
+      expect(image.hasAttribute('alt')).toBe(true);
+      if (!image.classList.contains('skill-icon')) expect(image.getAttribute('alt')).toBeTruthy();
       expect(image.getAttribute('width')).toBeTruthy();
       expect(image.getAttribute('height')).toBeTruthy();
     }
@@ -149,7 +150,7 @@ describe('App', () => {
       expect(button.getAttribute('aria-pressed')).toBe('true');
       expect(page.querySelectorAll('.category[aria-pressed="true"]').length).toBe(1);
       const panel = page.querySelector('#skills-panel')!;
-      expect(panel.querySelector('h3')?.textContent).toBe(category.label);
+      expect(panel.querySelector('h4')?.textContent).toBe(category.label);
       for (const skill of category.skills) {
         expect(panel.textContent).toContain(skill.name);
       }
@@ -166,16 +167,46 @@ describe('App', () => {
     expect(page.querySelector('#hero-title')?.textContent?.trim()).toBe('Carlos Henrique.');
   });
 
-  it('should apply decorative lift to individual about, skill and education items without fake actions', async () => {
+  it('should apply decorative lift to individual skill and education items without fake actions', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const page = fixture.nativeElement as HTMLElement;
-    expect(page.querySelectorAll('.principle.lift-surface').length).toBe(portfolio.profile.principles.length);
     expect(page.querySelectorAll('.education-item.lift-surface').length).toBe(portfolio.education.length);
     expect(page.querySelectorAll('.skill-list li.lift-surface').length).toBe(portfolio.skills[0].skills.length);
     for (const item of page.querySelectorAll('.lift-surface')) {
       expect(item.hasAttribute('tabindex')).toBe(false);
       expect(item.querySelector('a, button')).toBeNull();
+    }
+  });
+
+  it('should combine the exact professional description and all skills directly after the hero', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const page = fixture.nativeElement as HTMLElement;
+    const sections = Array.from(page.querySelectorAll('main section'));
+    expect(sections.map(section => section.id)).toEqual(['inicio', 'sobre', 'projetos', 'experiencia', 'contato']);
+    const about = page.querySelector('#sobre')!;
+    expect(about.querySelector('.about-description')?.textContent?.trim()).toBe(portfolio.profile.about);
+    expect(about.querySelector('#habilidades')).toBeTruthy();
+    expect(page.querySelector('nav a[href="#habilidades"]')).toBeNull();
+  });
+
+  it('should use local decorative technology images in each category', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const page = fixture.nativeElement as HTMLElement;
+    const buttons = Array.from(page.querySelectorAll<HTMLButtonElement>('.category'));
+    for (const category of portfolio.skills) {
+      buttons.find(button => button.textContent?.includes(category.label))!.click();
+      await fixture.whenStable();
+      const cards = Array.from(page.querySelectorAll('.skill-card'));
+      expect(cards.length).toBe(category.skills.length);
+      category.skills.forEach((skill, index) => {
+        expect(cards[index].querySelector('.skill-name')?.textContent?.trim()).toBe(skill.name);
+        const image = cards[index].querySelector('img')!;
+        expect(image.getAttribute('src')).toBe(skill.icon);
+        expect(image.getAttribute('alt')).toBe('');
+      });
     }
   });
 });

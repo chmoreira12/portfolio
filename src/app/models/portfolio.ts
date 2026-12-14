@@ -8,12 +8,13 @@ export interface Profile {
   summary: string;
   focus: string[];
   portrait: string;
-  about: string[];
-  principles: { title: string; description: string }[];
+  about: string;
 }
 export interface Skill {
   name: string;
   note?: string;
+  icon: string;
+  lightIcon?: boolean;
 }
 export interface SkillCategory {
   id: string;

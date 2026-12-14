@@ -14,8 +14,7 @@ export class Navbar {
   private readonly menuButton = viewChild<ElementRef<HTMLButtonElement>>('menuButton');
   protected readonly links = [
     { label: 'Início', href: '#inicio' },
-    { label: 'Sobre', href: '#sobre' },
-    { label: 'Habilidades', href: '#habilidades' },
+    { label: 'Sobre mim', href: '#sobre' },
     { label: 'Projetos', href: '#projetos' },
     { label: 'Experiência', href: '#experiencia' },
     { label: 'Contato', href: '#contato' },

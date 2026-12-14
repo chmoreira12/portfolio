@@ -1,9 +1,0 @@
-:host { display: block; }
-.about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); border-top: 1px solid var(--color-border); }
-.paragraph { margin-top: var(--spacing-lg); max-width: 38rem; }
-.principles { display: grid; gap: .85rem; align-content: center; }
-.principle { --lift-distance: -6px; display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 1rem; padding: 1.25rem; border: 1px solid var(--color-border); border-radius: var(--radius-md); background-color: var(--color-surface); }
-.number { color: var(--color-primary); font-size: .8rem; padding-top: .2rem; font-variant-numeric: tabular-nums; }
-h3 { font-size: var(--font-size-lg); font-weight: 600; margin-bottom: .35rem; }
-.principle p { font-size: var(--font-size-sm); }
-@media (max-width: 800px) { .about { grid-template-columns: 1fr; } }

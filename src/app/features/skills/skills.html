@@ -1,8 +1,12 @@
-<section class="site-section skills" id="habilidades" tabindex="-1" aria-labelledby="skills-title">
+<section class="site-section skills" id="sobre" tabindex="-1" aria-labelledby="about-title">
   <div class="section-heading">
-    <p class="eyebrow">02 / Habilidades</p>
-    <h2 class="section-title" id="skills-title">Ferramentas para criar soluções.</h2>
-    <p class="muted-text">Explore as áreas de atuação e as tecnologias que fazem parte do meu trabalho e aprendizado.</p>
+    <p class="eyebrow">01 / Perfil profissional</p>
+    <h2 class="section-title" id="about-title">Sobre mim<span class="accent">.</span></h2>
+    <p class="muted-text about-description">{{ about() }}</p>
+  </div>
+  <div class="skills-heading" id="habilidades" tabindex="-1">
+    <h3>Habilidades técnicas</h3>
+    <p class="muted-text">Explore as tecnologias e ferramentas por área de atuação.</p>
   </div>
   <div class="skills-layout">
     <div class="category-list" role="group" aria-label="Categorias de habilidades">
@@ -19,13 +23,14 @@
     <div class="surface-panel skill-panel" id="skills-panel" aria-live="polite">
       @if (selected(); as category) {
         <p class="eyebrow">Área de atuação</p>
-        <h3>{{ category.label }}</h3>
-        <p class="muted-text">{{ category.description }}</p>
+        <h4>{{ category.label }}</h4>
+        <p class="muted-text category-description">{{ category.description }}</p>
         <ul class="skill-list">
           @for (skill of category.skills; track skill.name) {
-            <li class="lift-surface">
-              <span class="skill-dot" aria-hidden="true"></span>
-              <div><span>{{ skill.name }}</span>@if (skill.note) { <small>{{ skill.note }}</small> }</div>
+            <li class="lift-surface skill-card">
+              <img class="skill-icon" [class.light-icon]="skill.lightIcon" [src]="skill.icon" alt="" width="36" height="36" decoding="async" loading="lazy">
+              <span class="skill-name">{{ skill.name }}</span>
+              @if (skill.note) { <small>{{ skill.note }}</small> }
             </li>
           }
         </ul>

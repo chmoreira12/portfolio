@@ -7,6 +7,7 @@ import type { SkillCategory } from '../../models/portfolio';
   styleUrl: './skills.scss',
 })
 export class Skills {
+  readonly about = input.required<string>();
   readonly categories = input.required<SkillCategory[]>();
   protected readonly selectedId = signal('backend');
   protected readonly selected = computed(() =>

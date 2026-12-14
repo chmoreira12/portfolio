@@ -12,24 +12,7 @@
       "Angular"
     ],
     "portrait": "images/profile/carlos.webp",
-    "about": [
-      "Sou desenvolvedor de software com foco na construção de aplicações corporativas, da lógica de negócio à experiência do usuário.",
-      "Minha atuação envolve APIs REST, integração de sistemas, persistência de dados e interfaces web. Busco equilibrar arquitetura, qualidade de código e simplicidade para entregar soluções que atendam necessidades reais."
-    ],
-    "principles": [
-      {
-        "title": "Arquitetura & integração",
-        "description": "Soluções organizadas, APIs bem definidas e comunicação entre sistemas."
-      },
-      {
-        "title": "Qualidade & manutenção",
-        "description": "Código legível, testes e atenção à evolução de cada aplicação."
-      },
-      {
-        "title": "Experiência do usuário",
-        "description": "Interfaces claras, responsivas e centradas no propósito do produto."
-      }
-    ],
+    "about": "Desenvolvedor backend com foco em Java e Spring Boot. Experiência no desenvolvimento de APIs REST, em arquitetura de microsserviços e na integração de sistemas via mensageria com Apache Kafka. Atuação com conteinerização usando Docker e orquestração de contêineres com Kubernetes.",
     "brand": {
       "initials": "CH",
       "surname": "Moreira"
@@ -42,28 +25,36 @@
       "description": "Construção de APIs, regras de negócio, segurança e persistência.",
       "skills": [
         {
-          "name": "Java"
+          "name": "Java",
+          "icon": "images/skills/java.svg"
         },
         {
-          "name": "Spring Boot"
+          "name": "Spring Boot",
+          "icon": "images/skills/spring.svg"
         },
         {
-          "name": "Spring MVC"
+          "name": "Spring MVC",
+          "icon": "images/skills/spring.svg"
         },
         {
-          "name": "Spring Data JPA"
+          "name": "Spring Data JPA",
+          "icon": "images/skills/spring.svg"
         },
         {
-          "name": "Hibernate"
+          "name": "Hibernate",
+          "icon": "images/skills/hibernate.svg"
         },
         {
-          "name": "Spring Security"
+          "name": "Spring Security",
+          "icon": "images/skills/spring.svg"
         },
         {
-          "name": "REST"
+          "name": "REST",
+          "icon": "images/skills/rest.svg"
         },
         {
-          "name": "JWT"
+          "name": "JWT",
+          "icon": "images/skills/jwt.svg"
         }
       ]
     },
@@ -73,27 +64,34 @@
       "description": "Interfaces responsivas e aplicações web.",
       "skills": [
         {
-          "name": "Angular"
+          "name": "Angular",
+          "icon": "images/skills/angular.svg"
         },
         {
           "name": "React",
-          "note": "Em aprimoramento"
+          "note": "Em aprimoramento",
+          "icon": "images/skills/react.svg"
         },
         {
-          "name": "TypeScript"
+          "name": "TypeScript",
+          "icon": "images/skills/typescript.svg"
         },
         {
-          "name": "JavaScript"
+          "name": "JavaScript",
+          "icon": "images/skills/javascript.svg"
         },
         {
-          "name": "HTML5"
+          "name": "HTML5",
+          "icon": "images/skills/html5.svg"
         },
         {
-          "name": "CSS3"
+          "name": "CSS3",
+          "icon": "images/skills/css3.svg"
         },
         {
           "name": "Tailwind CSS",
-          "note": "Aplicado neste portfólio"
+          "note": "Aplicado neste portfólio",
+          "icon": "images/skills/tailwindcss.svg"
         }
       ]
     },
@@ -103,13 +101,16 @@
       "description": "Modelagem, persistência e evolução de bancos relacionais.",
       "skills": [
         {
-          "name": "PostgreSQL"
+          "name": "PostgreSQL",
+          "icon": "images/skills/postgresql.svg"
         },
         {
-          "name": "MySQL"
+          "name": "MySQL",
+          "icon": "images/skills/mysql.svg"
         },
         {
-          "name": "Flyway"
+          "name": "Flyway",
+          "icon": "images/skills/flyway.svg"
         }
       ]
     },
@@ -119,22 +120,29 @@
       "description": "Integração e comunicação entre aplicações.",
       "skills": [
         {
-          "name": "Microsserviços"
+          "name": "Microsserviços",
+          "icon": "images/skills/microservices.svg"
         },
         {
-          "name": "Apache Kafka"
+          "name": "Apache Kafka",
+          "icon": "images/skills/apachekafka.svg",
+          "lightIcon": true
         },
         {
-          "name": "Mensageria assíncrona"
+          "name": "Mensageria assíncrona",
+          "icon": "images/skills/messaging.svg"
         },
         {
-          "name": "Arquitetura orientada a eventos"
+          "name": "Arquitetura orientada a eventos",
+          "icon": "images/skills/events.svg"
         },
         {
-          "name": "OpenAPI / Swagger"
+          "name": "OpenAPI / Swagger",
+          "icon": "images/skills/swagger.svg"
         },
         {
-          "name": "JSON"
+          "name": "JSON",
+          "icon": "images/skills/json.svg"
         }
       ]
     },
@@ -144,25 +152,34 @@
       "description": "Testes, versionamento e ambientes de execução.",
       "skills": [
         {
-          "name": "JUnit 5"
+          "name": "JUnit 5",
+          "icon": "images/skills/junit.svg"
         },
         {
-          "name": "Mockito"
+          "name": "Mockito",
+          "icon": "images/skills/mockito.svg"
         },
         {
-          "name": "Docker"
+          "name": "Docker",
+          "icon": "images/skills/docker.svg"
         },
         {
-          "name": "Kubernetes"
+          "name": "Kubernetes",
+          "icon": "images/skills/kubernetes.svg"
         },
         {
-          "name": "Linux"
+          "name": "Linux",
+          "icon": "images/skills/linux.svg",
+          "lightIcon": true
         },
         {
-          "name": "Git"
+          "name": "Git",
+          "icon": "images/skills/git.svg"
         },
         {
-          "name": "GitHub"
+          "name": "GitHub",
+          "icon": "images/skills/github.svg",
+          "lightIcon": true
         }
       ]
     },
@@ -172,13 +189,16 @@
       "description": "Integração de serviços e aplicações com IA.",
       "skills": [
         {
-          "name": "APIs de IA"
+          "name": "APIs de IA",
+          "icon": "images/skills/ai-api.svg"
         },
         {
-          "name": "IA generativa"
+          "name": "IA generativa",
+          "icon": "images/skills/generative.svg"
         },
         {
-          "name": "Aplicações multimodais"
+          "name": "Aplicações multimodais",
+          "icon": "images/skills/multimodal.svg"
         }
       ]
     }
