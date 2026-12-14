@@ -17,6 +17,7 @@ export class Navbar {
     { label: 'Habilidades', href: '#habilidades' },
     { label: 'Projetos', href: '#projetos' },
     { label: 'Experiência', href: '#experiencia' },
+    { label: 'Contato', href: '#contato' },
   ];
 
   protected closeMenu(): void {

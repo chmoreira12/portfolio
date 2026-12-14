@@ -70,4 +70,24 @@ describe('App', () => {
       expect(card.querySelector('a, button')).toBeNull();
     }
   });
+
+  it('should render professional experience and education from data', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const page = fixture.nativeElement as HTMLElement;
+    expect(page.querySelectorAll('.timeline-item').length).toBe(portfolio.experience.length);
+    expect(page.querySelectorAll('.education-item').length).toBe(portfolio.education.length);
+    expect(page.querySelector('#experiencia')?.textContent).toContain(portfolio.experience[0].organization);
+  });
+
+  it('should identify contact as demonstrative and avoid external actions', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const page = fixture.nativeElement as HTMLElement;
+    const contact = page.querySelector('#contato')!;
+    expect(contact.textContent).toContain('E-mail demonstrativo');
+    expect(contact.textContent).toContain(portfolio.contact.email);
+    expect(contact.querySelector('a, form, button')).toBeNull();
+    expect(page.querySelector('footer a[href="#inicio"]')).toBeTruthy();
+  });
 });
