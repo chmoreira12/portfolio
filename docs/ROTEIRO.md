@@ -267,3 +267,8 @@ Nunca usar reset destrutivo para estudar. Não fazer squash/force-push do histó
 ### R17A — contatos e currículo concluídos no código
 - PDF original enviado pelo proprietário no commit `cc798c5`, integrado por `3ce7f2b`: renomeado de public/CH FULLSTACK (1).pdf para public/curriculo.pdf, mesmo blob ac3fcdfdd406ccc910a10ecac08b91575fbd18db (67.166 bytes), sem edição do conteúdo. contact.resume configurado; botão Baixar currículo (PDF) habilitado.
 - Verificação estática: 38 recursos locais referenciados existentes e não vazios na árvore Git. Aguardam npm run validate (16 testes previstos), teste de download no navegador e aceite técnico. R17B: SEO e qualidade final. Sem deploy.
+
+### R17A — refinamento de contato e segurança
+- Commit `ff19cfb`: botão WhatsApp fixo, canto inferior direito, responsivo, mensagem pré-preenchida, número do currículo autorizado pelo proprietário, link wa.me gerado a partir do JSON e encodeURIComponent. Ícone SVG próprio, verde com contraste escuro, tooltip no hover/foco, movimento reduzido respeitado, sem scripts de terceiros. Número público no link; mensagem só enviada pelo visitante se ele confirmar no WhatsApp.
+- Categoria Segurança após Arquitetura; Spring Security e JWT movidos de Backend, Autenticação e Controle de acesso acrescentados com base no currículo. Dois pictogramas SVG próprios. 36 habilidades, 7 categorias; 33 ícones distintos.
+- Dois testes novos e lista de destinos permitidos atualizada. 40 recursos locais presentes e não vazios na árvore Git; 18 testes previstos. Execução Angular e conferência visual/WhatsApp no navegador pendentes. Sem deploy. Próxima etapa: R17B SEO e qualidade final.
