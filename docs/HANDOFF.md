@@ -1,17 +1,19 @@
 # Guia de retomada — mentoria do portfólio
 
 Última atualização: 2026-12-13.
-Repositório privado: https://github.com/chmoreira12/portfolio
+Repositório público: https://github.com/chmoreira12/portfolio
 Branch de referência: main.
 
 ## Comece aqui em uma nova conversa
 O proprietário é Carlos Henrique da Silva Moreira. Este projeto é seu portfólio profissional Full Stack e um laboratório de aprendizado Angular. A primeira versão será avaliada localmente antes de qualquer publicação. O método atual é mentoria manual no ChatGPT, sem Codex por padrão.
 
-1. Acesse o repositório indicado usando a integração GitHub autorizada; não trate a memória do chat como fonte de verdade.
+1. Acesse o repositório indicado usando a integração GitHub autorizada quando disponível (leitura pública também possível); não trate a memória do chat como fonte de verdade.
 2. Leia AGENTS.md, este HANDOFF.md, CONTEXT.md, ROADMAP.md, ROTEIRO.md (incluindo diário) e PROJECT.md e DESIGN-SYSTEM.md para requisitos e identidade visual. Confira README.md, commits recentes e os arquivos de código relevantes à etapa, se existirem.
 3. Compare o estado registrado com a branch main; identifique último commit pedagógico Rxx, checkpoint atual, subpasso, evidências de execução, pendências e próximo comando/arquivo. Se houver divergência, explique e corrija a documentação com fatos verificados, sem alterar o código.
 4. Resuma brevemente o contexto e continue exatamente do subpasso indicado. Não reinicie a aplicação, não repita passos já confirmados, não pule etapas e não solicite novamente dados já registrados.
 5. Caso haja alterações locais ainda não enviadas ou resultados de terminal desconhecidos, peça somente a evidência necessária. Não presuma que o GitHub reflete o computador do proprietário. Se não houver acesso ao repo, peça os arquivos relevantes ou a saída de git status/log, sem inventar progresso.
+
+O clone HTTPS público dispensa autenticação de leitura; push ainda exige autenticação autorizada. Não registrar tokens ou chaves na documentação. Como o histórico é público, não incluir dados pessoais não autorizados nem detalhes institucionais restritos.
 
 ## Divisão de responsabilidades
 - ChatGPT: mentor; explica conceitos e decisões, envia comandos/código com caminhos exatos, ajuda a depurar, indica quando commitar, confere commits e código no GitHub após push. Pode escrever diretamente no repo **somente documentação** (AGENTS.md, README.md e docs/), conforme autorização do proprietário. Não modificar código, iniciar Angular, criar commit de implementação, fazer deploy ou push de código em nome do proprietário neste modo.
