@@ -14,6 +14,9 @@ Portfólio profissional Full Stack desenvolvido como projeto de mentoria Angular
 
 Para retomar: informe ao ChatGPT o repositório e diga “Atualiza o contexto”. O proprietário implementa e envia código; o mentor revisa e mantém a documentação no GitHub. Consulte o HANDOFF para evitar conflitos entre commits remotos de docs e código local.
 
+## Stack atual
+Angular 22.x, TypeScript 6.0.x, SCSS, Tailwind CSS ^4.3.5, @tailwindcss/postcss ^4.3.5, PostCSS ^8.5.35 e @lucide/angular ^1.91.0. Versões declaradas em package.json; lockfile registra resolução. R02 validado visualmente (Tailwind e Lucide), 2 testes aprovados e build de produção. [Commit R02](https://github.com/chmoreira12/portfolio/commit/68d71d403816da8b4afbb2f9aef076d64f7e4b3c).
+
 ## Ambiente e execução local
 Ambiente validado em R01: Linux x64, Node.js 24.18.1, npm 11.16.0, Angular CLI 22.3.1 (bootstrap via npx), Angular 22.x, TypeScript 6.0.x e Vitest 5.1.2. Conferir compatibilidade na documentação oficial Angular se usar outras versões. CLI global não é necessário.
 
@@ -32,3 +35,6 @@ npm run build
 ```
 
 O build é gerado em dist/portfolio. R01 foi validado com npm install (npm ci é o comando recomendado para reproduzir a instalação via lockfile), servidor local, 2 testes aprovados e build de produção. [Commit R01](https://github.com/chmoreira12/portfolio/commit/116e176ff874f75f1c0b36e804372ecbd1da9b38). O projeto ainda contém o starter Angular e não foi publicado. Para push, usar autenticação própria autorizada; nunca incluir credenciais no repositório.
+
+## Publicação planejada
+Cloudflare Workers Static Assets + Workers Builds/GitHub, preview develop e produção main; DigitalOcean como alternativa. Ainda não há deploy. Configuração e confirmação de franquias/termos em R17, após aprovação visual. Ver PROJECT.md.
