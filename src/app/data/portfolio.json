@@ -1,0 +1,249 @@
+{
+  "profile": {
+    "name": "Carlos Henrique da Silva Moreira",
+    "shortName": "Carlos Moreira",
+    "role": "Desenvolvedor Full Stack",
+    "location": "Lagoa Santa, MG · Brasil",
+    "headline": "Construindo soluções digitais de ponta a ponta.",
+    "summary": "Desenvolvimento de aplicações corporativas, APIs e interfaces com foco em Java, Spring Boot e Angular.",
+    "focus": [
+      "Java",
+      "Spring Boot",
+      "Angular"
+    ],
+    "portrait": "images/profile/carlos.webp",
+    "about": [
+      "Sou desenvolvedor de software com foco na construção de aplicações corporativas, da lógica de negócio à experiência do usuário.",
+      "Minha atuação envolve APIs REST, integração de sistemas, persistência de dados e interfaces web. Busco equilibrar arquitetura, qualidade de código e simplicidade para entregar soluções que atendam necessidades reais."
+    ],
+    "principles": [
+      {
+        "title": "Arquitetura & integração",
+        "description": "Soluções organizadas, APIs bem definidas e comunicação entre sistemas."
+      },
+      {
+        "title": "Qualidade & manutenção",
+        "description": "Código legível, testes e atenção à evolução de cada aplicação."
+      },
+      {
+        "title": "Experiência do usuário",
+        "description": "Interfaces claras, responsivas e centradas no propósito do produto."
+      }
+    ]
+  },
+  "skills": [
+    {
+      "id": "backend",
+      "label": "Backend",
+      "description": "Construção de APIs, regras de negócio, segurança e persistência.",
+      "skills": [
+        {
+          "name": "Java"
+        },
+        {
+          "name": "Spring Boot"
+        },
+        {
+          "name": "Spring MVC"
+        },
+        {
+          "name": "Spring Data JPA"
+        },
+        {
+          "name": "Hibernate"
+        },
+        {
+          "name": "Spring Security"
+        },
+        {
+          "name": "REST"
+        },
+        {
+          "name": "JWT"
+        }
+      ]
+    },
+    {
+      "id": "frontend",
+      "label": "Frontend",
+      "description": "Interfaces responsivas e aplicações web.",
+      "skills": [
+        {
+          "name": "Angular"
+        },
+        {
+          "name": "React",
+          "note": "Em aprimoramento"
+        },
+        {
+          "name": "TypeScript"
+        },
+        {
+          "name": "JavaScript"
+        },
+        {
+          "name": "HTML5"
+        },
+        {
+          "name": "CSS3"
+        },
+        {
+          "name": "Tailwind CSS",
+          "note": "Aplicado neste portfólio"
+        }
+      ]
+    },
+    {
+      "id": "dados",
+      "label": "Dados",
+      "description": "Modelagem, persistência e evolução de bancos relacionais.",
+      "skills": [
+        {
+          "name": "PostgreSQL"
+        },
+        {
+          "name": "MySQL"
+        },
+        {
+          "name": "Flyway"
+        }
+      ]
+    },
+    {
+      "id": "arquitetura",
+      "label": "Arquitetura",
+      "description": "Integração e comunicação entre aplicações.",
+      "skills": [
+        {
+          "name": "Microsserviços"
+        },
+        {
+          "name": "Apache Kafka"
+        },
+        {
+          "name": "Mensageria assíncrona"
+        },
+        {
+          "name": "Arquitetura orientada a eventos"
+        },
+        {
+          "name": "OpenAPI / Swagger"
+        },
+        {
+          "name": "JSON"
+        }
+      ]
+    },
+    {
+      "id": "qualidade",
+      "label": "Qualidade & infra",
+      "description": "Testes, versionamento e ambientes de execução.",
+      "skills": [
+        {
+          "name": "JUnit 5"
+        },
+        {
+          "name": "Mockito"
+        },
+        {
+          "name": "Docker"
+        },
+        {
+          "name": "Kubernetes"
+        },
+        {
+          "name": "Linux"
+        },
+        {
+          "name": "Git"
+        },
+        {
+          "name": "GitHub"
+        }
+      ]
+    },
+    {
+      "id": "ia",
+      "label": "Inteligência artificial",
+      "description": "Integração de serviços e aplicações com IA.",
+      "skills": [
+        {
+          "name": "APIs de IA"
+        },
+        {
+          "name": "IA generativa"
+        },
+        {
+          "name": "Aplicações multimodais"
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "portal",
+      "name": "Portal do Colaborador",
+      "description": "Plataforma de gestão corporativa para centralizar informações de colaboradores e digitalizar processos internos.",
+      "status": "Em desenvolvimento",
+      "tags": [
+        "Java",
+        "Spring Boot",
+        "Angular",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "id": "lagoa",
+      "name": "LagoaService",
+      "description": "Plataforma de descoberta de empresas e prestadores de serviços locais, com perfis, avaliações e informações comerciais.",
+      "status": "Planejado",
+      "tags": [
+        "Marketplace",
+        "Serviços locais"
+      ]
+    },
+    {
+      "id": "bid",
+      "name": "BidManager",
+      "description": "Sistema para apoiar empresas na organização de licitações, oportunidades, documentação e prazos.",
+      "status": "Planejado",
+      "tags": [
+        "Gestão",
+        "Licitações"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "title": "Desenvolvedor de Software",
+      "period": "Jul. 2021 — atual",
+      "description": "Desenvolvimento de aplicações corporativas, APIs REST, integrações, testes e interfaces web."
+    }
+  ],
+  "education": [
+    {
+      "title": "Engenharia de Software",
+      "institution": "Faculdade de Tecnologia e Ciências do Norte do Paraná",
+      "status": "Bacharelado · em andamento"
+    },
+    {
+      "title": "Análise e Desenvolvimento de Sistemas",
+      "institution": "Faculdade de Tecnologia e Ciências do Norte do Paraná",
+      "status": "Tecnólogo · concluído"
+    },
+    {
+      "title": "Sistemas de Informação",
+      "institution": "Escola de Especialistas da Aeronáutica",
+      "status": "Especialização · concluída"
+    },
+    {
+      "title": "Informática",
+      "institution": "Instituto Educacional Renascer Belford Roxo",
+      "status": "Técnico · concluído"
+    }
+  ],
+  "contact": {
+    "message": "Informações de contato serão disponibilizadas após a aprovação da versão final.",
+    "email": "contato@example.com"
+  }
+}

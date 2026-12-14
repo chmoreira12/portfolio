@@ -1,0 +1,47 @@
+export interface Profile {
+  name: string;
+  shortName: string;
+  role: string;
+  location: string;
+  headline: string;
+  summary: string;
+  focus: string[];
+  portrait: string;
+  about: string[];
+  principles: { title: string; description: string }[];
+}
+export interface Skill {
+  name: string;
+  note?: string;
+}
+export interface SkillCategory {
+  id: string;
+  label: string;
+  description: string;
+  skills: Skill[];
+}
+export interface PersonalProject {
+  id: string;
+  name: string;
+  description: string;
+  status: 'Em desenvolvimento' | 'Planejado';
+  tags: string[];
+}
+export interface Experience {
+  title: string;
+  period: string;
+  description: string;
+}
+export interface Education {
+  title: string;
+  institution: string;
+  status: string;
+}
+export interface Portfolio {
+  profile: Profile;
+  skills: SkillCategory[];
+  projects: PersonalProject[];
+  experience: Experience[];
+  education: Education[];
+  contact: { message: string; email: string };
+}
