@@ -55,4 +55,19 @@ describe('App', () => {
     expect(page.querySelector('#skills-panel')?.textContent).toContain('React');
     expect(page.querySelector('#skills-panel')?.textContent).toContain('Em aprimoramento');
   });
+
+  it('should render the three personal projects with honest status and local illustrations', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const page = fixture.nativeElement as HTMLElement;
+    const cards = Array.from(page.querySelectorAll<HTMLElement>('.project-card'));
+    expect(cards.length).toBe(3);
+    for (const project of portfolio.projects) {
+      const card = cards.find(item => item.querySelector('h3')?.textContent === project.name)!;
+      expect(card.textContent).toContain(project.status);
+      expect(card.querySelector('img')?.getAttribute('src')).toBe(project.image);
+      expect(card.querySelector('img')?.getAttribute('alt')).toBe(project.imageAlt);
+      expect(card.querySelector('a, button')).toBeNull();
+    }
+  });
 });
