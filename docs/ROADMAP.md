@@ -28,3 +28,5 @@ R16A–C: R16A [e39f4ab](https://github.com/chmoreira12/portfolio/commit/e39f4ab
 
 ## Atualização
 A cada checkpoint, o ChatGPT implementa e commita código, e o proprietário sincroniza e valida. O ChatGPT registra o diário de implementação e estado, data, evidência (commit, comando/teste) e pendências em CONTEXT.md, por meio de commits docs separados. Sincronizar clone antes de avançar conforme HANDOFF. Registrar também pausas dentro de uma etapa em CONTEXT. Não marcar concluído por intenção. Após feedback, registrar mudanças de escopo e nova prioridade.
+
+R16D [22b571c](https://github.com/chmoreira12/portfolio/commit/22b571cd2d53385851f4f56834193db221578c4c): a pedido do proprietário, retrato ligeiramente ampliado no desktop (grade 1:1,15; máximo 38rem/608px, antes 36rem), degradê somente na base; proporção, enquadramento e regras mobile preservados. Sem alteração do arquivo original. Revisão estática; validação local pendente.

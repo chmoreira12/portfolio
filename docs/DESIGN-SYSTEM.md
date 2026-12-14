@@ -39,3 +39,5 @@ R16: foto original integrada em public/images/profile/carlos.webp; hash do blob 
 
 ## Refinamento R16A–C
 Marca CH. MOREIRA (ponto #77B8DC), favicon CH, hero CARLOS HENRIQUE. Acento azul para marca e seleção; paleta original preservada. Retrato maior até 576px, degradê somente via CSS, proporção 3:4 em mobile preserva toda a foto; desktop 4:5. Sobre, skills e formação usam lift-surface, tokens de superfície/borda hover e sombra azul discreta; apenas item sob cursor, sem falsa ação ou informação oculta. Movimento condicionado a pointer fine e prefers-reduced-motion. Preview estático do hero sem overflow em 360, 390, 768, 1024 e 1440px; avaliação Angular completa pendente.
+
+R16D [22b571c](https://github.com/chmoreira12/portfolio/commit/22b571cd2d53385851f4f56834193db221578c4c): a pedido do proprietário, retrato ligeiramente ampliado no desktop (grade 1:1,15; máximo 38rem/608px, antes 36rem), degradê somente na base; proporção, enquadramento e regras mobile preservados. Sem alteração do arquivo original. Revisão estática; validação local pendente.
