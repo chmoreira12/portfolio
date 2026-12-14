@@ -1,8 +1,4 @@
 <main class="site-container" id="conteudo" tabindex="-1">
   <app-hero [profile]="portfolio.profile" />
-  <section class="site-section overview" id="sobre" aria-labelledby="overview-title">
-    <p class="eyebrow">Sobre mim</p>
-    <h2 class="section-title" id="overview-title">Tecnologia com propósito.</h2>
-    <p class="muted-text">{{ portfolio.profile.about[0] }}</p>
-  </section>
+  <app-about [profile]="portfolio.profile" />
 </main>
