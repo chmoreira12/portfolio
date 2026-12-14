@@ -69,3 +69,6 @@ public/images/profile e public/images/projects para mídia; src/app/data para JS
 - Sem links externos ativos ou dados de contato reais; sem publicação.
 - Componentização, conteúdo e tema separados, sem dependências desnecessárias.
 - Registrar testes efetivamente realizados, eventuais placeholders e pendências. Proprietário avalia o resultado antes da próxima versão.
+
+## Ajuste visual solicitado no R16
+Nome profissional de exibição: Carlos Henrique Moreira; marca CH. MOREIRA com ponto azul, favicon CH, hero CARLOS HENRIQUE. Retrato ampliado, degradê CSS e tratamento responsivo; brilho/elevação individuais em sobre, habilidades e formação. Contato continua demonstrativo até confirmação do endereço completo e autorização. Sem alteração do escopo funcional ou autorização de deploy.

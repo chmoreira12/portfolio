@@ -36,3 +36,6 @@ R09–R12: ilustrações vetoriais conceituais locais com legenda, cards em grid
 R13–R14: container com calc e max-width, títulos balanceados, ajustes hero/menu/skills para mobile, controles de navegação com 44px mínimos, Escape devolve foco ao botão e seleção de âncora do menu aberto transfere foco à seção. Contraste calculado dos tokens de texto/acento sobre superfícies sólidas: 7,24 a 16,20:1. Não representa auditoria de todos os estados, imagens ou dispositivos. Validar visualmente antes do aceite.
 
 R16: foto original integrada em public/images/profile/carlos.webp; hash do blob remoto coincide com original. Validar corte responsivo (object-fit: cover) e enquadramento localmente antes do aceite final.
+
+## Refinamento R16A–C
+Marca CH. MOREIRA (ponto #77B8DC), favicon CH, hero CARLOS HENRIQUE. Acento azul para marca e seleção; paleta original preservada. Retrato maior até 576px, degradê somente via CSS, proporção 3:4 em mobile preserva toda a foto; desktop 4:5. Sobre, skills e formação usam lift-surface, tokens de superfície/borda hover e sombra azul discreta; apenas item sob cursor, sem falsa ação ou informação oculta. Movimento condicionado a pointer fine e prefers-reduced-motion. Preview estático do hero sem overflow em 360, 390, 768, 1024 e 1440px; avaliação Angular completa pendente.
