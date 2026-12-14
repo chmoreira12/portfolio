@@ -256,3 +256,11 @@ No clone atualizado, use:
 - `git worktree add --detach ../portfolio-estudo <sha>` — abrir uma revisão em outra pasta sem alterar o trabalho atual; nela, instalar dependências conforme lockfile e README daquela revisão, se houver.
 - `git worktree remove ../portfolio-estudo` — remover a pasta de estudo quando limpa e não mais necessária.
 Nunca usar reset destrutivo para estudar. Não fazer squash/force-push do histórico pedagógico. A V1 será construída em sessões incrementais com o proprietário; preservar os checkpoints reais e os commits de documentação associados.
+
+### R17A — contatos profissionais (implementação parcial)
+- Commit `a38d1f2`: contatos autorizados no JSON; mailto e links HTTPS para LinkedIn e GitHub; perfis abrem em nova aba com noopener/noreferrer. Cards responsivos; título “Vamos conversar.”. Retirado contato demonstrativo. Nenhum telefone acrescentado à seção.
+- Currículo: proprietário enviou CH FULLSTACK (1).pdf e autorizou avançar. Arquivo binário não transferido pela integração nesta sessão. Botão de download preparado e oculto enquanto contact.resume não estiver configurado. Próximo passo: adicionar PDF original em public/curriculo.pdf; após verificar o arquivo, definir contact.resume como curriculo.pdf. Não publicar PDF diferente, nem inventar URL.
+- Ajustados testes de contatos, destinos permitidos e imagens decorativas. 37 recursos atuais encontrados na árvore Git; 16 testes previstos, execução Angular pendente. Com PDF configurado, 38 recursos previstos.
+- R16 aprovado visualmente pelo proprietário. Ajustes finais: `3529ded` hero com Microsserviços, `85bb8da` resumo Full Stack com largura total e justificação, `8409180` experiência “Mais de 5 anos de experiência.”, `1795d0a` “Projetos em destaque”.
+- Sem deploy, alterações de SEO ou configuração de infraestrutura. Próximo: concluir currículo, validar versão final e preparar R17B; Cloudflare somente com autorização.
+

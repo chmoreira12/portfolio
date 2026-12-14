@@ -63,3 +63,11 @@ ChatGPT implementa código e docs diretamente por checkpoints, registra SHAs e d
 - 2026-12-14 — proprietário confirmou aprovação da validação integrada R15 em relato breve e autorizou prosseguir; preparado guia de release R16/R17. Sem deploy.
 - 2026-12-14 — retrato original enviado (f3213f2) e integrado (43bf73e36d21069544cd6602de0c7cfc7c435a10); identidade binária confirmada, validação do novo build e visual pendentes. Sem deploy.
 - 2026-12-14 — refinamento visual R16A–C: R16A [e39f4ab](https://github.com/chmoreira12/portfolio/commit/e39f4abe4cfbb54992d465a4ba64b8f69bb64326); R16B [d380a25](https://github.com/chmoreira12/portfolio/commit/d380a25f7819c02edba2eb78e7a5f6a0f4c11b72); R16C [af24f91](https://github.com/chmoreira12/portfolio/commit/af24f9105eab414f65c142830d1d298931f2d28a) e correção [8e56bf8](https://github.com/chmoreira12/portfolio/commit/8e56bf8d1c8eaa2e228923eec986cd9878d72eca); validação Angular pendente, prévia estática do hero revisada em cinco larguras. Sem deploy.
+
+### R17A — contatos profissionais (implementação parcial)
+- Commit `a38d1f2`: contatos autorizados no JSON; mailto e links HTTPS para LinkedIn e GitHub; perfis abrem em nova aba com noopener/noreferrer. Cards responsivos; título “Vamos conversar.”. Retirado contato demonstrativo. Nenhum telefone acrescentado à seção.
+- Currículo: proprietário enviou CH FULLSTACK (1).pdf e autorizou avançar. Arquivo binário não transferido pela integração nesta sessão. Botão de download preparado e oculto enquanto contact.resume não estiver configurado. Próximo passo: adicionar PDF original em public/curriculo.pdf; após verificar o arquivo, definir contact.resume como curriculo.pdf. Não publicar PDF diferente, nem inventar URL.
+- Ajustados testes de contatos, destinos permitidos e imagens decorativas. 37 recursos atuais encontrados na árvore Git; 16 testes previstos, execução Angular pendente. Com PDF configurado, 38 recursos previstos.
+- R16 aprovado visualmente pelo proprietário. Ajustes finais: `3529ded` hero com Microsserviços, `85bb8da` resumo Full Stack com largura total e justificação, `8409180` experiência “Mais de 5 anos de experiência.”, `1795d0a` “Projetos em destaque”.
+- Sem deploy, alterações de SEO ou configuração de infraestrutura. Próximo: concluir currículo, validar versão final e preparar R17B; Cloudflare somente com autorização.
+

@@ -30,3 +30,11 @@ R16E implementado: perfil e habilidades unificados, ícones locais. Sincronizar,
 A cada checkpoint, o ChatGPT implementa e commita código, e o proprietário sincroniza e valida. O ChatGPT registra o diário de implementação e estado, data, evidência (commit, comando/teste) e pendências em CONTEXT.md, por meio de commits docs separados. Sincronizar clone antes de avançar conforme HANDOFF. Registrar também pausas dentro de uma etapa em CONTEXT. Não marcar concluído por intenção. Após feedback, registrar mudanças de escopo e nova prioridade.
 
 R16D [22b571c](https://github.com/chmoreira12/portfolio/commit/22b571cd2d53385851f4f56834193db221578c4c): a pedido do proprietário, retrato ligeiramente ampliado no desktop (grade 1:1,15; máximo 38rem/608px, antes 36rem), degradê somente na base; proporção, enquadramento e regras mobile preservados. Sem alteração do arquivo original. Revisão estática; validação local pendente.
+
+### R17A — contatos profissionais (implementação parcial)
+- Commit `a38d1f2`: contatos autorizados no JSON; mailto e links HTTPS para LinkedIn e GitHub; perfis abrem em nova aba com noopener/noreferrer. Cards responsivos; título “Vamos conversar.”. Retirado contato demonstrativo. Nenhum telefone acrescentado à seção.
+- Currículo: proprietário enviou CH FULLSTACK (1).pdf e autorizou avançar. Arquivo binário não transferido pela integração nesta sessão. Botão de download preparado e oculto enquanto contact.resume não estiver configurado. Próximo passo: adicionar PDF original em public/curriculo.pdf; após verificar o arquivo, definir contact.resume como curriculo.pdf. Não publicar PDF diferente, nem inventar URL.
+- Ajustados testes de contatos, destinos permitidos e imagens decorativas. 37 recursos atuais encontrados na árvore Git; 16 testes previstos, execução Angular pendente. Com PDF configurado, 38 recursos previstos.
+- R16 aprovado visualmente pelo proprietário. Ajustes finais: `3529ded` hero com Microsserviços, `85bb8da` resumo Full Stack com largura total e justificação, `8409180` experiência “Mais de 5 anos de experiência.”, `1795d0a` “Projetos em destaque”.
+- Sem deploy, alterações de SEO ou configuração de infraestrutura. Próximo: concluir currículo, validar versão final e preparar R17B; Cloudflare somente com autorização.
+
