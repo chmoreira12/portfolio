@@ -1,10 +1,10 @@
-<header class="site-header" (keydown.escape)="closeMenu()">
+<header class="site-header" (keydown.escape)="onEscape($event)">
   <div class="site-container nav-inner">
-    <a class="wordmark" href="#inicio" (click)="closeMenu()" aria-label="Carlos Moreira, início">
+    <a class="wordmark" href="#inicio" (click)="navigate($event)" aria-label="Carlos Moreira, início">
       <span class="monogram" aria-hidden="true">CM<span>.</span></span>
       <span class="brand-name">{{ name }}</span>
     </a>
-    <button type="button" class="menu-toggle" aria-controls="primary-nav"
+    <button #menuButton type="button" class="menu-toggle" aria-controls="primary-nav"
       [attr.aria-expanded]="menuOpen()" [attr.aria-label]="menuOpen() ? 'Fechar menu' : 'Abrir menu'"
       (click)="menuOpen.set(!menuOpen())">
       @if (menuOpen()) {
@@ -15,7 +15,7 @@
     </button>
     <nav id="primary-nav" aria-label="Navegação principal" [class.is-open]="menuOpen()">
       @for (link of links; track link.href) {
-        <a [href]="link.href" (click)="closeMenu()">{{ link.label }}</a>
+        <a [href]="link.href" (click)="navigate($event)">{{ link.label }}</a>
       }
     </nav>
   </div>
