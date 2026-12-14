@@ -33,37 +33,37 @@ Até R03A, o proprietário implementou manualmente no IntelliJ com orientação 
 - Validar: build e renderização de uma classe utilitária e ícone quando possível.
 - Commit: `chore(setup): R02 configure Tailwind and Lucide`.
 
-### R03 — Design system (M02) — implementado, validação pendente
+### R03 — Design system (M02) — validação técnica aprovada, visual integrado pendente
 - Definir tokens de cores, tipografia, espaçamentos, raios, superfícies, estilos base e foco. Estabelecer layout container e padrões de títulos/botões/cards somente quando reutilizados. Configurar redução de movimento.
 - Estudar: variáveis CSS, SCSS, cascata, especificidade, contraste, unidades responsivas e composição com Tailwind.
 - Validar: build, contraste e consistência visual dos elementos existentes.
 - Commit: `feat(theme): R03 establish design system`.
 
-### R04 — Modelos, conteúdo e estrutura da página (M02)
+### R04 — Modelos, conteúdo e estrutura da página (M02) — implementado, validação pendente
 - Definir interfaces TypeScript e dados JSON para perfil, habilidades, projetos, experiência, formação e contatos fictícios. Organizar componentes e página home; escolher mecanismo de importação local tipada; não adicionar serviços sem necessidade. Definir âncoras e seções sem criar conteúdo duplicado.
 - Estudar: interfaces, arrays, tipos de união para status, imports, separação de responsabilidades, composition.
 - Validar: build e tipagem; dados coerentes com PROJECT.md.
 - Commit: `feat(content): R04 define typed portfolio content and page structure`.
 
-### R05 — Navbar e navegação (M03)
+### R05 — Navbar e navegação (M03) — implementado, validação pendente
 - Criar navegação semântica com âncoras internas, menu responsivo e estados de abertura/fechamento. Adotar foco e nomes acessíveis, rolagem suave com alternativa sem movimento; compensar altura do cabeçalho.
 - Estudar: eventos e bindings Angular, signals ou estado local, templates, conditional rendering, acessibilidade de navegação.
 - Validar: links internos, menu, teclado, viewport estreita; build.
 - Commit: `feat(navigation): R05 implement responsive navigation`.
 
-### R06 — Hero e foto profissional (M03)
+### R06 — Hero e foto profissional (M03) — implementado, foto/validação pendentes
 - Criar apresentação Full Stack, título, resumo e CTA interno. Integrar foto original em public/images/profile/carlos.webp se disponível, ou placeholder neutro identificado. Preservar foto, cuidar de proporção e carregamento.
 - Estudar: inputs quando úteis, CSS Grid/Flexbox, object-fit, imagens responsivas, prioridade de carregamento.
 - Validar: layout desktop/mobile, texto e imagem sem corte indevido, CTA interno, build.
 - Commit: `feat(hero): R06 build professional introduction`.
 
-### R07 — Sobre mim (M04)
+### R07 — Sobre mim (M04) — implementado, validação pendente
 - Criar seção com texto baseado no currículo, posicionamento Full Stack e especialização Java/Spring Boot, sem métricas não autorizadas ou repetição excessiva.
 - Estudar: componentes standalone, interpolação, semântica e hierarquia de headings.
 - Validar: conteúdo e responsividade; build.
 - Commit: `feat(about): R07 add professional overview`.
 
-### R08 — Habilidades interativas (M04)
+### R08 — Habilidades interativas (M04) — implementado, validação pendente
 - Renderizar categorias e tecnologias a partir dos dados; manter categoria selecionada com estado local; prever teclado, toque e feedback de seleção. Incluir React como competência em aprimoramento; sem barras de porcentagem.
 - Estudar: signals ou estado local justificado, computed quando necessário, @for/@if conforme versão, eventos, tracking de listas e acessibilidade de controles.
 - Validar: todas as categorias, estado ativo, teclado/toque quando disponível; teste de seleção e build.
@@ -180,6 +180,17 @@ Até R03A, o proprietário implementou manualmente no IntelliJ com orientação 
 - Implementação R03: [a3379bf](https://github.com/chmoreira12/portfolio/commit/a3379bfa413bf0735d65082bace2111a6620e849), `feat(theme): R03 establish design system`. Preservados os tokens de cor, fonte, espaçamento, raio e container do proprietário; adicionados duração/easing de transição. _base.scss aplica cores/tipografia, seleção, foco visível, rolagem suave e alternativa prefers-reduced-motion. _layout.scss define site-container (largura responsiva), site-section, eyebrow, section-title, muted-text, surface-panel e site-button. styles.scss agrega partials. app.html substitui o starter por composição inicial com título, painel e âncora para visão geral; app.scss define grid responsivo e escala tipográfica fluida; app.ts remove signal não utilizado. app.spec.ts atualiza teste de título e adiciona verificação de âncora e destino. Sem novas dependências.
 - Conceitos: CSS custom properties compartilhadas; partials Sass e @use; escalas rem/clamp, Grid, responsividade, contraste e foco; classes de componentes reutilizáveis. Inter ainda não fornecida localmente, fallback system-ui. Bordas decorativas não substituem indicadores de foco. Tela inicial é validação do tema, não o hero final.
 - Validação pendente: revisão estática e commit remoto; não executados testes/build pelo ChatGPT. Proprietário deve sincronizar clone, executar npm test -- --watch=false (3 testes esperados), npm run build e npm start, confirmar aparência desktop/mobile e foco/âncora quando possível. Registrar resultados antes de marcar R03 concluído. Próximo após validação: R04.
+
+### R04–R08 — conteúdo, navegação e apresentação — implementados, validação local pendente
+- Data: 2026-12-14. R03: proprietário relatou 3/3 testes aprovados, Vitest 5.1.2 (1,64 s); build 104,05 kB bruto, 31,25 kB transferência estimada, 1,653 s; npm start em 1,348 s, localhost:4200. Redução de aproximadamente 19,71% no bundle bruto frente a R02. Sem captura isolada; usuário autorizou prosseguir e validar visualmente o ciclo integrado.
+- R04 R04 [d9aa3f2](https://github.com/chmoreira12/portfolio/commit/d9aa3f2e7afa6e38e5e3c7a54e8f1a9849409158) (Modelos e conteúdo JSON): interfaces Profile, SkillCategory, PersonalProject, Experience, Education, Portfolio em models/portfolio.ts. JSON local e adaptador data/portfolio.ts (validação da união de status), resolveJsonModule no tsconfig. Home como composição; App reduzido ao shell. Dados profissionais conforme PROJECT.md, experiência genérica até autorização de divulgação; projetos com status reais, contato fictício. Sem serviço HTTP.
+- R05 R05 [9f780f2](https://github.com/chmoreira12/portfolio/commit/9f780f25c5fa31e4366d415018270fe47e58d528) (Navbar responsiva): Navbar standalone, signal menuOpen, controles de botão e âncoras, fechamento ao clicar e Escape, sticky header, skip link e compensação da altura no scroll. LucideMenu/LucideX importados seletivamente. Somente links para seções existentes.
+- R06 R06 [e596e13](https://github.com/chmoreira12/portfolio/commit/e596e130827e8fdb63af9b867d65d52038386459) (Hero): Hero com input.required<Profile>, apresentação editorial, CTA interno, stack em chips, localização com LucideMapPin, LucideArrowDown. Imagem SVG neutra original como placeholder, sem fingir retrato. Foto real deve ser fornecida em public/images/profile/carlos.webp e caminho no JSON alterado; aspect-ratio e object-fit responsivos.
+- R07 R07 [1fc1988](https://github.com/chmoreira12/portfolio/commit/1fc1988581456bcd8e1b636c1443b2338bd56d81) (Sobre): About com input tipado e princípios editoriais a partir do JSON, layout de duas colunas e empilhamento no mobile. Assunto real do commit: feat(about): R07 implement professional profile section (variação textual do planejado).
+- R08 R08 [6170dd5](https://github.com/chmoreira12/portfolio/commit/6170dd5effc994e2ea710e8571bd94880ee4dc83) (Habilidades): Skills com input tipado, signal de seleção, computed para categoria corrente, botões aria-pressed e painel aria-live; seis categorias, React explicitamente em aprimoramento. Navegação aponta para #habilidades. App.spec.ts tem 5 casos: criação, nome do JSON, destinos de âncoras, menu, seleção Frontend/React. Metadados PT-BR/noindex e favicon local antecipados como preparação de R14; revisão SEO ainda pendente.
+- Decisões: sem novas dependências, sem backend, sem imagens externas, sem métricas institucionais não autorizadas. Utilização de tokens e SCSS, estrutura responsiva, componentes e dados separados. Agrupamento do ciclo para acelerar entrega autorizado pelo proprietário; commits individuais preservados.
+- Validação: revisão estática e commits remotos via integração GitHub; testes/build das novas etapas ainda não executados. Proprietário deve sincronizar e executar npm test -- --watch=false, npm run build, npm start. Conferir título, navegação, menu mobile, seleção de habilidades, largura 360/768/1440 quando possível. Foto e fonte Inter local ainda pendentes. Não alegar conformidade total de acessibilidade. Sem deploy.
+- Próximo após validação: R09–R12.
 
 ### Modelo de entrada (copiar para cada etapa Rxx, em ordem)
 - Etapa e data; estado (concluída/parcial/bloqueada).

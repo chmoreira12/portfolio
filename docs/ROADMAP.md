@@ -6,9 +6,9 @@ Estado atual: R01 e R02 concluídos, ambiente Angular/Tailwind/Lucide validado l
 | --- | --- | --- |
 | M00 | Documentação inicial e contexto | Concluído — documentação e roteiro no Git |
 | M01 | Angular, TypeScript, Tailwind, SCSS, Lucide, scripts e Git | Concluído — R01 e R02 |
-| M02 | Tokens, tipografia, componentes reutilizáveis | Em andamento — R03 implementado, validação pendente |
-| M03 | Navbar, hero, foto profissional | Pendente |
-| M04 | Sobre e habilidades interativas | Pendente |
+| M02 | Tokens, tipografia, componentes reutilizáveis | R03 técnico aprovado; R04 implementado, validação integrada pendente |
+| M03 | Navbar, hero, foto profissional | Implementado R05–R06; foto e validação pendentes |
+| M04 | Sobre e habilidades interativas | Implementado R07–R08; validação pendente |
 | M05 | Vitrine com Portal do Colaborador, LagoaService, BidManager, ilustrações e hover | Pendente |
 | M06 | Experiência, formação e projetos profissionais | Pendente |
 | M07 | Contato fictício, rodapé e preparação PT-BR/EN | Pendente |
@@ -17,7 +17,7 @@ Estado atual: R01 e R02 concluídos, ambiente Angular/Tailwind/Lucide validado l
 | M10 | Publicação, domínio, custo real e validação comercial | Futuro; somente após aprovação |
 
 ## Próxima execução
-R03A confirmado (2bdc2f6); R03 implementado em [a3379bf](https://github.com/chmoreira12/portfolio/commit/a3379bfa413bf0735d65082bace2111a6620e849). Sincronizar clone e validar testes, build e aparência local. Após resultados, R04. M01 permanece concluído, M02 em andamento. Sem deploy.
+R03 aprovado em testes/build/serve locais, visual integrado pendente. R04–R08 implementados: R04 [d9aa3f2](https://github.com/chmoreira12/portfolio/commit/d9aa3f2e7afa6e38e5e3c7a54e8f1a9849409158) (Modelos e conteúdo JSON); R05 [9f780f2](https://github.com/chmoreira12/portfolio/commit/9f780f25c5fa31e4366d415018270fe47e58d528) (Navbar responsiva); R06 [e596e13](https://github.com/chmoreira12/portfolio/commit/e596e130827e8fdb63af9b867d65d52038386459) (Hero); R07 [1fc1988](https://github.com/chmoreira12/portfolio/commit/1fc1988581456bcd8e1b636c1443b2338bd56d81) (Sobre); R08 [6170dd5](https://github.com/chmoreira12/portfolio/commit/6170dd5effc994e2ea710e8571bd94880ee4dc83) (Habilidades). Sincronizar clone e validar testes (5 esperados), build, interface, menu e habilidades. Após validação, implementar R09–R12. Sem deploy.
 
 ## Pendências externas
 - Adicionar foto original ao projeto local.

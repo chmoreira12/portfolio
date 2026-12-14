@@ -26,5 +26,7 @@ Inter (preferir fonte local ou fallback system-ui, sem depender de CDN); pesos 4
 ## Interação e acessibilidade
 Animações via CSS e APIs nativas quando necessárias, sem biblioteca pesada. Entrada discreta, navegação suave, feedback de foco, menu funcional, categorias exploráveis e eventualmente indicador de rolagem. Suportar prefers-reduced-motion (desativar movimentos não essenciais), teclado, foco visível, semântica e alt. Evitar animações que bloqueiem conteúdo, layout shifts, parallax intenso ou rolagem forçada. Testar mobile, tablet e desktop (sugestão: 360, 768, 1024, 1440 px). Carregar imagens abaixo da dobra de forma eficiente; priorizar a imagem do hero. Ajustes após avaliação visual do proprietário.
 
-## Implementação inicial R03 (validação pendente)
+## Implementação inicial R03 (validação técnica aprovada)
 Tokens do proprietário em src/styles/_tokens.scss; estilos base em _base.scss; padrões reutilizáveis em _layout.scss, agregados por src/styles.scss. Container de 1200px, margens responsivas, títulos fluidos e redução de movimento. Inter declarada com fallback system-ui, sem fonte externa; arquivo da fonte ainda não fornecido. A composição inicial do App demonstra o tema; hero definitivo, foto, navegação e conteúdo tipado são etapas seguintes. Validar contraste visual e teclado antes do aceite.
+
+R05–R08: cabeçalho sticky, hero editorial, imagem placeholder local, sobre em duas colunas e categorias de habilidades selecionáveis por botão. Layout responsivo em SCSS, usando tokens. Foto original e avaliação visual integrada pendentes; não confundir placeholder com foto real. Sem CDN de fontes.
