@@ -1,23 +1,23 @@
 # Roadmap
 
-Estado atual: R00–R15 implementados; R03 técnico aprovado, R04–R15 aguardam validação integrada. V1 em avaliação, sem deploy. O ChatGPT implementa código e documentação; o proprietário sincroniza e valida. Ver ROTEIRO, HANDOFF e CONTEXT.
+Estado atual: R00–R15 implementados e tecnicamente validados conforme relato do proprietário. R16 preparação final da V1; sem deploy. Ver ROTEIRO, HANDOFF, CONTEXT e DEPLOY.
 
 | Marco | Escopo | Estado |
 | --- | --- | --- |
 | M00 | Documentação inicial e contexto | Concluído — documentação e roteiro no Git |
 | M01 | Angular, TypeScript, Tailwind, SCSS, Lucide, scripts e Git | Concluído — R01 e R02 |
-| M02 | Tokens, tipografia, componentes reutilizáveis | R03 técnico aprovado; R04 implementado, validação integrada pendente |
-| M03 | Navbar, hero, foto profissional | Implementado R05–R06; foto e validação pendentes |
-| M04 | Sobre e habilidades interativas | Implementado R07–R08; validação pendente |
-| M05 | Vitrine com Portal do Colaborador, LagoaService, BidManager, ilustrações e hover | R09–R10 implementados; validação pendente |
-| M06 | Experiência, formação e projetos profissionais | R11 implementado; validação pendente |
-| M07 | Contato fictício, rodapé e preparação PT-BR/EN | R12 implementado em PT-BR; EN opcional adiado; validação pendente |
-| M08 | Refinamento visual, mobile e microinterações | R13 implementado; validação visual pendente |
-| M09 | Build, testes, acessibilidade, SEO e performance | R14–R15 implementados; execução local pendente |
+| M02 | Tokens, tipografia, componentes reutilizáveis | R03–R04 técnico aprovado conforme relato |
+| M03 | Navbar, hero, foto profissional | R05–R06 técnico aprovado; foto definitiva pendente |
+| M04 | Sobre e habilidades interativas | R07–R08 técnico aprovado conforme relato |
+| M05 | Vitrine com Portal do Colaborador, LagoaService, BidManager, ilustrações e hover | R09–R10 técnico aprovado conforme relato |
+| M06 | Experiência, formação e projetos profissionais | R11 técnico aprovado; revisar conteúdo público |
+| M07 | Contato fictício, rodapé e preparação PT-BR/EN | R12 técnico aprovado; contato definitivo pendente, EN opcional adiado |
+| M08 | Refinamento visual, mobile e microinterações | R13 técnico aprovado; revisão visual final pendente |
+| M09 | Build, testes, acessibilidade, SEO e performance | R14–R15 técnico aprovado conforme relato; auditoria visual/teclado não comprovada |
 | M10 | Publicação, domínio, custo real e validação comercial | Futuro; somente após aprovação |
 
 ## Próxima execução
-R00–R15 implementados; R13 [0272d37](https://github.com/chmoreira12/portfolio/commit/0272d3775d700bf34fc18555e1805278a1f64d78); R14 [47b4464](https://github.com/chmoreira12/portfolio/commit/47b4464d0aa8d447f5744d22276e67377fecdf84); R15 [1d969ab](https://github.com/chmoreira12/portfolio/commit/1d969ab9ccc6eae94e23906bb0c7134307b4d999). R03 último teste/build local comprovado. Sincronizar e executar npm run validate (5 assets, 12 testes e build esperados), npm start; validar interface. R16 avaliação/aprovação após evidências. R17 depende de autorização explícita, sem deploy até então.
+R16: incluir retrato original, revisar conteúdo público e obter aceite de publicação. R17: seguir [DEPLOY.md](DEPLOY.md) após autorização explícita; preparar Wrangler, Workers Builds, preview develop, produção main e domínio. Nenhuma infraestrutura ativada. O proprietário relatou que todas as validações passaram; logs detalhados não fornecidos.
 
 ## Pendências externas
 - Adicionar foto original ao projeto local.

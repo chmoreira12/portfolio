@@ -39,81 +39,81 @@ Até R03A, o proprietário implementou manualmente no IntelliJ com orientação 
 - Validar: build, contraste e consistência visual dos elementos existentes.
 - Commit: `feat(theme): R03 establish design system`.
 
-### R04 — Modelos, conteúdo e estrutura da página (M02) — implementado, validação pendente
+### R04 — Modelos, conteúdo e estrutura da página (M02) — técnico aprovado conforme relato
 - Definir interfaces TypeScript e dados JSON para perfil, habilidades, projetos, experiência, formação e contatos fictícios. Organizar componentes e página home; escolher mecanismo de importação local tipada; não adicionar serviços sem necessidade. Definir âncoras e seções sem criar conteúdo duplicado.
 - Estudar: interfaces, arrays, tipos de união para status, imports, separação de responsabilidades, composition.
 - Validar: build e tipagem; dados coerentes com PROJECT.md.
 - Commit: `feat(content): R04 define typed portfolio content and page structure`.
 
-### R05 — Navbar e navegação (M03) — implementado, validação pendente
+### R05 — Navbar e navegação (M03) — técnico aprovado conforme relato
 - Criar navegação semântica com âncoras internas, menu responsivo e estados de abertura/fechamento. Adotar foco e nomes acessíveis, rolagem suave com alternativa sem movimento; compensar altura do cabeçalho.
 - Estudar: eventos e bindings Angular, signals ou estado local, templates, conditional rendering, acessibilidade de navegação.
 - Validar: links internos, menu, teclado, viewport estreita; build.
 - Commit: `feat(navigation): R05 implement responsive navigation`.
 
-### R06 — Hero e foto profissional (M03) — implementado, foto/validação pendentes
+### R06 — Hero e foto profissional (M03) — técnico aprovado; foto pendente
 - Criar apresentação Full Stack, título, resumo e CTA interno. Integrar foto original em public/images/profile/carlos.webp se disponível, ou placeholder neutro identificado. Preservar foto, cuidar de proporção e carregamento.
 - Estudar: inputs quando úteis, CSS Grid/Flexbox, object-fit, imagens responsivas, prioridade de carregamento.
 - Validar: layout desktop/mobile, texto e imagem sem corte indevido, CTA interno, build.
 - Commit: `feat(hero): R06 build professional introduction`.
 
-### R07 — Sobre mim (M04) — implementado, validação pendente
+### R07 — Sobre mim (M04) — técnico aprovado conforme relato
 - Criar seção com texto baseado no currículo, posicionamento Full Stack e especialização Java/Spring Boot, sem métricas não autorizadas ou repetição excessiva.
 - Estudar: componentes standalone, interpolação, semântica e hierarquia de headings.
 - Validar: conteúdo e responsividade; build.
 - Commit: `feat(about): R07 add professional overview`.
 
-### R08 — Habilidades interativas (M04) — implementado, validação pendente
+### R08 — Habilidades interativas (M04) — técnico aprovado conforme relato
 - Renderizar categorias e tecnologias a partir dos dados; manter categoria selecionada com estado local; prever teclado, toque e feedback de seleção. Incluir React como competência em aprimoramento; sem barras de porcentagem.
 - Estudar: signals ou estado local justificado, computed quando necessário, @for/@if conforme versão, eventos, tracking de listas e acessibilidade de controles.
 - Validar: todas as categorias, estado ativo, teclado/toque quando disponível; teste de seleção e build.
 - Commit: `feat(skills): R08 implement interactive skill categories`.
 
-### R09 — Vitrine de projetos (M05) — implementado, validação pendente
+### R09 — Vitrine de projetos (M05) — técnico aprovado conforme relato
 - Criar componente de card reutilizável e seção com Portal do Colaborador, LagoaService, BidManager, status e descrições; ilustrações locais originais/licenciadas, identificadas como conceituais. Não adicionar links.
 - Estudar: inputs tipados, composição de componentes, loops, reutilização e renderização de assets.
 - Validar: três cards, imagens, status honestos e ausência de navegação externa; build.
 - Commit: `feat(projects): R09 add illustrated project showcase`.
 
-### R10 — Efeito de elevação dos projetos (M05) — implementado, validação pendente
+### R10 — Efeito de elevação dos projetos (M05) — técnico aprovado conforme relato
 - Implementar bloco de texto que se eleva sobre a imagem ao hover, escala discreta, sombra e transição. Conteúdo sempre visível em toque/teclado; sem fake buttons; reduzir movimento quando solicitado.
 - Estudar: posicionamento, overflow, stacking context, transform, transition, media queries hover/pointer e prefers-reduced-motion.
 - Validar: hover, layout estável, toque, texto legível e redução de movimento; build.
 - Commit: `feat(projects): R10 add accessible project hover effect`.
 
-### R11 — Experiência e formação (M06) — implementado, validação pendente
+### R11 — Experiência e formação (M06) — técnico aprovado conforme relato
 - Criar timeline de experiência, formação e apresentação de projetos profissionais separada dos pessoais, respeitando restrições de divulgação descritas em PROJECT.md.
 - Estudar: renderização orientada a dados, composição, listas semânticas, datas e separação de domínios.
 - Validar: conteúdo fiel à especificação, sem dados institucionais não autorizados; build.
 - Commit: `feat(career): R11 add experience and education sections`.
 
-### R12 — Contato e rodapé (M07) — implementado, validação pendente
+### R12 — Contato e rodapé (M07) — técnico aprovado conforme relato
 - Exibir placeholders claramente fictícios, sem links externos ativos, formulário falso ou download inexistente. Finalizar rodapé e navegação interna. Preparar textos para internacionalização; inglês somente se for viável dentro do escopo e completo, senão registrar pendência.
 - Estudar: componentes de layout, estrutura de dados de contato, preparação i18n e semântica.
 - Validar: ausência de dados reais e links externos; navegação interna; build.
 - Commit: `feat(contact): R12 add placeholder contact and footer`.
 - Se implementar tradução real, usar checkpoint separado R12A com commit `feat(i18n): R12A add complete English translation`; explicar estratégia e testar troca de idioma. Caso contrário, não criar commit fictício.
 
-### R13 — Refinamento responsivo e visual (M08) — implementado, validação pendente
+### R13 — Refinamento responsivo e visual (M08) — técnico aprovado conforme relato
 - Revisar página completa em larguras representativas (360, 768, 1024, 1440 px quando possível), espaços, tipografia, navegação, contraste e transições. Resolver overflow, layouts quebrados e movimentos excessivos. Evitar reescrever seções sem justificativa.
 - Estudar: breakpoints, clamp, Grid/Flexbox, performance de animações, media queries e layout shift.
 - Validar: testes visuais reais quando houver navegador; registrar larguras efetivamente testadas e limitações.
 - Commit: `style(ui): R13 refine responsive layout and interactions`.
 
-### R14 — SEO e acessibilidade (M09) — implementado, validação pendente
+### R14 — SEO e acessibilidade (M09) — técnico aprovado conforme relato
 - Configurar title, meta description e idioma; garantir que versão de avaliação não seja publicada/indexada por decisão inadvertida; preparar revisão de indexação para publicação. Conferir landmarks, headings, alt, foco, contraste, navegação por teclado, redução de movimento.
 - Estudar: SEO de SPA e limites da renderização cliente, HTML semântico, metadados, WCAG e acessibilidade prática.
 - Validar: inspeção do HTML, teclado e ferramentas disponíveis; não alegar conformidade total sem auditoria.
 - Commit: `fix(a11y): R14 improve accessibility and metadata`.
 
-### R15 — Testes, build e documentação de execução (M09) — implementado, validação pendente
+### R15 — Testes, build e documentação de execução (M09) — técnico aprovado conforme relato
 - Consolidar testes relevantes (renderização de dados, skills, navegação e demais comportamentos conforme runner disponível). Executar instalação limpa quando possível, testes e build de produção. Verificar console, recursos locais, ausência de links externos ativos e contato fictício. Documentar comandos de instalação/execução, versões e limitações no README; registrar estado e evidências.
 - Estudar: testes de componentes, assertions, execução headless quando disponível, build de produção, bundle e diagnóstico de falhas.
 - Validar: critérios de aceite de PROJECT.md e resultados reais. Não avançar para deploy. Se não houver runner/browser, documentar o que não foi validado.
 - Commit: `test(portfolio): R15 validate V1 and document local execution`.
 - Se houver correções independentes substanciais, criar checkpoints adicionais identificados (R15A, R15B) com assuntos coerentes e registro; não misturar tudo no commit de testes.
 
-### R16 — Avaliação do proprietário (após V1)
+### R16 — Avaliação do proprietário (após V1) — em preparação final
 - Apresentar como executar, resumo das decisões, limitações, lista de checkpoints e alterações. Coletar feedback visual e registrar requisitos de refinamento antes de alterar. Para cada ajuste aprovado, criar nova etapa/commit com objetivo claro.
 - Sem commit artificial se não houver alteração; commits de feedback somente quando houver mudança real em docs/código.
 
@@ -209,6 +209,12 @@ Até R03A, o proprietário implementou manualmente no IntelliJ com orientação 
 - Revisão estática remota: 5 SVGs referenciados existem, sem ampersands XML não escapados; contraste calculado das cores texto principal, secundário e acento sobre fundo/superfície (respectivamente 16,20/14,70; 7,98/7,24; 8,31/7,54). Não é teste de renderização nem auditoria completa. Ambiente do agente sem acesso de rede ao GitHub via terminal; não executou Angular/npm ou navegador. Foto original localizada nos anexos, mantida fora do repo até upload binário pelo proprietário. Nenhuma publicação.
 - Validação local: git pull --ff-only origin main com árvore limpa, npm run validate, npm start. Verificar os 12 testes, 5 assets, build, console, teclado, navegação, habilidades, hover e mobile. Próximo R16 após evidência técnica e feedback. R17 requer autorização.
  
+### R16 — avaliação e preparação de publicação
+- Data: 2026-12-14. Após comando integrado npm run validate (5 assets, 12 testes previstos, build), proprietário confirmou que tudo passou e pediu prosseguimento. Aceite técnico conforme relato; sem transcrição detalhada do terminal, números de bundle ou auditoria visual independente. Feedback anterior positivo.
+- Preparado docs/DEPLOY.md com plano verificável de release Cloudflare Workers Static Assets, sem configuração ativa nem provisionamento. Referências oficiais consultadas nesta data. Foto original WebP disponível localmente no contexto da conversa; cópia byte a byte preparada para proprietário enviar ao repo. Não foi feito upload do binário pelo agente.
+- Pendências: foto e revisão de conteúdo público; confirmar diretório de build, aceite final e autorização de deploy. Sem alteração de código nesta revisão, sem commit artificial de implementação, sem publicação. Noindex preservado.
+- Próximo: proprietário adiciona retrato no caminho documentado, ChatGPT atualiza JSON e orienta nova validação. R17 somente após autorização explícita.
+
 ### Modelo de entrada (copiar para cada etapa Rxx, em ordem)
 - Etapa e data; estado (concluída/parcial/bloqueada).
 - Objetivo e dependências: o que será resolvido e por quê.

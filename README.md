@@ -34,7 +34,7 @@ npm test -- --watch=false
 npm run build
 ```
 
-O build é gerado em dist/portfolio. R01 foi validado com npm install (npm ci é o comando recomendado para reproduzir a instalação via lockfile), servidor local, 2 testes aprovados e build de produção. [Commit R01](https://github.com/chmoreira12/portfolio/commit/116e176ff874f75f1c0b36e804372ecbd1da9b38). O starter foi substituído; R00–R15 implementados, validação integrada pendente. O site não foi publicado. Para push, usar autenticação própria autorizada; nunca incluir credenciais no repositório.
+O build é gerado em dist/portfolio. R01 foi validado com npm install (npm ci é o comando recomendado para reproduzir a instalação via lockfile), servidor local, 2 testes aprovados e build de produção. [Commit R01](https://github.com/chmoreira12/portfolio/commit/116e176ff874f75f1c0b36e804372ecbd1da9b38). O starter foi substituído; R00–R15 implementados e validação técnica integrada aprovada conforme relato do proprietário. O site não foi publicado. Para push, usar autenticação própria autorizada; nunca incluir credenciais no repositório.
 
 ## Validação integrada da V1
 Com dependências já instaladas, execute:
@@ -44,7 +44,7 @@ npm run validate
 npm start
 ```
 
-O primeiro comando verifica cinco assets locais, executa a suíte de testes (12 casos esperados) e gera o build. O resultado real deve ser registrado; não pressupor aprovação. Conferir navegador e console, desktop e mobile, navegação, teclado, habilidades, cards e contato. Foto ainda é placeholder; contatos demonstrativos, EN opcional adiado. Não há deploy e a versão mantém noindex para avaliação (não é controle de acesso). Consulte docs/CONTEXT.md.
+O primeiro comando verifica cinco assets locais, executa a suíte de testes (12 casos esperados) e gera o build. Em 2026-12-14, o proprietário confirmou aprovação do comando; logs detalhados não fornecidos. Reexecutar após alterações. Conferir navegador e console, desktop e mobile, navegação, teclado, habilidades, cards e contato. Foto ainda é placeholder; contatos demonstrativos, EN opcional adiado. Não há deploy e a versão mantém noindex para avaliação (não é controle de acesso). Consulte docs/CONTEXT.md.
 
 ## Publicação planejada
-Cloudflare Workers Static Assets + Workers Builds/GitHub, preview develop e produção main; DigitalOcean como alternativa. Ainda não há deploy. Configuração e confirmação de franquias/termos em R17, após aprovação visual. Ver PROJECT.md.
+Cloudflare Workers Static Assets + Workers Builds/GitHub, preview develop e produção main; DigitalOcean como alternativa. Ainda não há deploy. Configuração e confirmação de franquias/termos em R17, após aprovação final e autorização explícita. Ver [DEPLOY.md](docs/DEPLOY.md) e PROJECT.md.
