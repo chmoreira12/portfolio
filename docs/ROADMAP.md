@@ -6,7 +6,7 @@ Estado atual: R01 e R02 concluídos, ambiente Angular/Tailwind/Lucide validado l
 | --- | --- | --- |
 | M00 | Documentação inicial e contexto | Concluído — documentação e roteiro no Git |
 | M01 | Angular, TypeScript, Tailwind, SCSS, Lucide, scripts e Git | Concluído — R01 e R02 |
-| M02 | Tokens, tipografia, componentes reutilizáveis | Próximo — R03 |
+| M02 | Tokens, tipografia, componentes reutilizáveis | Em andamento — R03 implementado, validação pendente |
 | M03 | Navbar, hero, foto profissional | Pendente |
 | M04 | Sobre e habilidades interativas | Pendente |
 | M05 | Vitrine com Portal do Colaborador, LagoaService, BidManager, ilustrações e hover | Pendente |
@@ -17,7 +17,7 @@ Estado atual: R01 e R02 concluídos, ambiente Angular/Tailwind/Lucide validado l
 | M10 | Publicação, domínio, custo real e validação comercial | Futuro; somente após aprovação |
 
 ## Próxima execução
-R02 concluído: [68d71d4](https://github.com/chmoreira12/portfolio/commit/68d71d403816da8b4afbb2f9aef076d64f7e4b3c); validação visual, 2/2 testes e build de produção. R03 — sincronizar docs e iniciar design system, um subpasso por vez. Consultar DESIGN-SYSTEM.md e ROTEIRO.md. Sem deploy.
+R03A confirmado (2bdc2f6); R03 implementado em [a3379bf](https://github.com/chmoreira12/portfolio/commit/a3379bfa413bf0735d65082bace2111a6620e849). Sincronizar clone e validar testes, build e aparência local. Após resultados, R04. M01 permanece concluído, M02 em andamento. Sem deploy.
 
 ## Pendências externas
 - Adicionar foto original ao projeto local.

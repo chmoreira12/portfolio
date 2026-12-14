@@ -33,7 +33,7 @@ Até R03A, o proprietário implementou manualmente no IntelliJ com orientação 
 - Validar: build e renderização de uma classe utilitária e ícone quando possível.
 - Commit: `chore(setup): R02 configure Tailwind and Lucide`.
 
-### R03 — Design system (M02)
+### R03 — Design system (M02) — implementado, validação pendente
 - Definir tokens de cores, tipografia, espaçamentos, raios, superfícies, estilos base e foco. Estabelecer layout container e padrões de títulos/botões/cards somente quando reutilizados. Configurar redução de movimento.
 - Estudar: variáveis CSS, SCSS, cascata, especificidade, contraste, unidades responsivas e composição com Tailwind.
 - Validar: build, contraste e consistência visual dos elementos existentes.
@@ -173,6 +173,13 @@ Até R03A, o proprietário implementou manualmente no IntelliJ com orientação 
 - Revisão remota: SHA, lista de arquivos, package.json, .postcssrc.json, styles.scss e início do lockfile conferidos. Testes e build foram executados pelo proprietário, não pelo mentor; testes unitários originais não cobrem diretamente as bibliotecas, validadas visualmente por capturas. Sem deploy.
 - Reprodução: npm ci (recomendado, não executado neste checkpoint), npm start, repetir bloco demonstrativo acima se necessário e remover; npm test -- --watch=false e npm run build.
 - Próximo: sincronizar docs remotos e iniciar R03 — Design system. M01 concluído.
+
+### R03A / R03 — Design system — implementação remota, validação pendente
+- Data: 2026-12-14. Proprietário sincronizou docs (a4a13f6) e criou src/styles/_tokens.scss, _base.scss e imports em src/styles.scss; commit [2bdc2f6](https://github.com/chmoreira12/portfolio/commit/2bdc2f6e548b73d9d6526e3787aa2b95a36563f0) confirmado. Não substituiu app.html nessa fase.
+- Alteração de método: proprietário autorizou ChatGPT a implementar diretamente no GitHub; validação local continua com proprietário. Regras registradas em 99a5e1d. 
+- Implementação R03: [a3379bf](https://github.com/chmoreira12/portfolio/commit/a3379bfa413bf0735d65082bace2111a6620e849), `feat(theme): R03 establish design system`. Preservados os tokens de cor, fonte, espaçamento, raio e container do proprietário; adicionados duração/easing de transição. _base.scss aplica cores/tipografia, seleção, foco visível, rolagem suave e alternativa prefers-reduced-motion. _layout.scss define site-container (largura responsiva), site-section, eyebrow, section-title, muted-text, surface-panel e site-button. styles.scss agrega partials. app.html substitui o starter por composição inicial com título, painel e âncora para visão geral; app.scss define grid responsivo e escala tipográfica fluida; app.ts remove signal não utilizado. app.spec.ts atualiza teste de título e adiciona verificação de âncora e destino. Sem novas dependências.
+- Conceitos: CSS custom properties compartilhadas; partials Sass e @use; escalas rem/clamp, Grid, responsividade, contraste e foco; classes de componentes reutilizáveis. Inter ainda não fornecida localmente, fallback system-ui. Bordas decorativas não substituem indicadores de foco. Tela inicial é validação do tema, não o hero final.
+- Validação pendente: revisão estática e commit remoto; não executados testes/build pelo ChatGPT. Proprietário deve sincronizar clone, executar npm test -- --watch=false (3 testes esperados), npm run build e npm start, confirmar aparência desktop/mobile e foco/âncora quando possível. Registrar resultados antes de marcar R03 concluído. Próximo após validação: R04.
 
 ### Modelo de entrada (copiar para cada etapa Rxx, em ordem)
 - Etapa e data; estado (concluída/parcial/bloqueada).

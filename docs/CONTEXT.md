@@ -11,7 +11,7 @@
 - Primeira versão completa antes da avaliação; contatos fictícios, sem links externos ativos, sem publicação.
 - Publicação aprovada em planejamento para R17: Cloudflare Workers Static Assets + Workers Builds/GitHub, preview develop no mesmo projeto, produção main, testes antes do deploy, DigitalOcean alternativa. Domínio .br R$ 40/ano e hospedagem R$ 0 são premissas sujeitas a limites/termos; validar antes de vender. Nenhum deploy/configuração realizado. Ver PROJECT.md.
 
-- Roteiro pedagógico obrigatório. Desde 2026-12-13, mentoria manual no ChatGPT, sem Codex por padrão: proprietário implementa/testa/commita/faz push no IntelliJ local; ChatGPT orienta um subpasso por vez, revisa código remoto e atualiza documentação diretamente no repo. Commits de código e docs separados, preservando histórico para estudo. V1 completa é meta, não uma única execução. Ver HANDOFF.md.
+- Desde 2026-12-14, após R03A, proprietário autorizou implementação direta de código e documentação pelo ChatGPT no GitHub. Proprietário sincroniza e valida localmente; prioridade é concluir e publicar após aprovação, estudo posterior pelo histórico. Sem Codex por padrão. Ver HANDOFF.md.
 
 ## Estado observado
 - R01 concluído: [116e176](https://github.com/chmoreira12/portfolio/commit/116e176ff874f75f1c0b36e804372ecbd1da9b38), commit de implementação confirmado no GitHub na main, 18 arquivos. Ambiente Linux x64/IntelliJ, Node 24.18.1, npm 11.16.0, Git 2.53.0, Angular CLI 22.3.1 via npx, Angular 22.x, TypeScript 6.0.x. Push via SSH já configurado e validado pelo proprietário.
@@ -20,13 +20,16 @@
 
 - R02 concluído: [68d71d4](https://github.com/chmoreira12/portfolio/commit/68d71d403816da8b4afbb2f9aef076d64f7e4b3c), commit confirmado na main; quatro arquivos (.postcssrc.json, package.json, package-lock.json, src/styles.scss). Tailwind ^4.3.5, plugin ^4.3.5, PostCSS ^8.5.35, @lucide/angular ^1.91.0; validação visual dos dois por capturas, demonstração removida. Testes locais 2/2, build 129,60 kB bruto / 38,51 kB transferência estimada, 1,911 s. Revisão estática pelo mentor, sem execução independente. Avisos npm allow-scripts conhecidos; 0 vulnerabilidades reportadas na instalação. Nenhum bloqueio.
 
+- R03A: [2bdc2f6](https://github.com/chmoreira12/portfolio/commit/2bdc2f6e548b73d9d6526e3787aa2b95a36563f0), tokens e estilos base criados pelo proprietário; commit remoto conferido.
+- R03 implementado remotamente em [a3379bf](https://github.com/chmoreira12/portfolio/commit/a3379bfa413bf0735d65082bace2111a6620e849): tokens preservados, layout global reutilizável, foco e movimento reduzido, substituição do starter por composição visual inicial e 3 testes do App (criação, título profissional e âncora). Validação local ainda pendente. Não é o hero final; sem foto, sem navegação definitiva. Nenhum deploy.
+
 ## Ponto exato de retomada
-- Último checkpoint concluído: R02. Último marco concluído: M01 — ambiente e ferramentas.
-- Próximo: R03 — Design system (M02), subpasso 01: sincronizar clone após docs remotos. Executar `git status`; se main limpa, orientar `git pull --ff-only origin main`. Depois consultar DESIGN-SYSTEM.md e orientar primeiro pequeno passo de tokens/estilos globais. Não avançar sem confirmação do proprietário.
-- Commit previsto: `feat(theme): R03 establish design system`. Preservar histórico, não reinstalar ferramentas nem repetir R01/R02. Foto ainda pendente; sem deploy até R17.
+- Último checkpoint validado: R02 (M01). R03/M02 implementado no GitHub, aguardando validação.
+- Proprietário: `git status`; se main limpa, `git pull --ff-only origin main`; depois `npm test -- --watch=false`, `npm run build`, `npm start` e captura do navegador em localhost:4200. Esperado: 3 testes aprovados, build sem erros e interface escura com nome, painel de especialização e âncora. Validar também largura móvel, foco por teclado quando possível. Não é necessário reinstalar dependências (inalteradas).
+- ChatGPT: receber evidências, corrigir se necessário, registrar resultado real e avançar R04 (modelos, dados e estrutura) após validação. Não pedir implementação manual arquivo por arquivo. Foto original ainda pendente. Sem deploy até R17.
 
 ## Registro para as próximas sessões
-Após o push de cada checkpoint, o mentor revisa o commit de código, registra o diário do ROTEIRO.md e faz commits de documentação remotos separados. A cada pausa relevante, atualizar o ponto exato de retomada acima e comunicar necessidade de sincronização. Ao terminar uma tarefa, adicionar entrada com data, escopo, arquivos/commits, comandos e resultados efetivos, limitações, decisões alteradas, próximo passo. Não registrar segredos ou contatos reais. Se mudanças locais não estiverem no GitHub, distinguir explicitamente.
+ChatGPT implementa código e docs diretamente por checkpoints, registra SHAs e diário; proprietário sincroniza, testa e avalia. Atualizar CONTEXT/ROADMAP/ROTEIRO com evidências reais e pendências; preservar histórico, não sobrescrever trabalho local e não registrar segredos. Em pausas, indicar próximo comando e diferença entre implementação remota e validação local.
 
 ## Histórico inicial
 - 2026-12-11 — requisitos, diretrizes do agente, design e roadmap definidos; implementação pendente.
@@ -35,3 +38,4 @@ Após o push de cada checkpoint, o mentor revisa o commit de código, registra o
 - 2026-12-13 — clone concluído após tornar repositório público; ambiente local relatado e Angular 22.x selecionado. Aguardando verificação do CLI via npx. Nenhum build ou commit de implementação confirmado.
 - 2026-12-13 — R01 concluído, testes/build locais validados pelo proprietário e commit 116e176ff874f75f1c0b36e804372ecbd1da9b38 conferido remotamente. ROTEIRO, ROADMAP e README atualizados; próximo R02, sincronização de docs. Nenhum código alterado pelo mentor.
 - 2026-12-14 — R02 concluído (68d71d403816da8b4afbb2f9aef076d64f7e4b3c), documentação atualizada, estratégia Cloudflare aprovada em planejamento; próximo R03. Mentor não alterou código.
+- 2026-12-14 — R03A enviado pelo proprietário; novo método autorizado, registrado em AGENTS/HANDOFF (99a5e1d). R03 implementado pelo ChatGPT em a3379bfa413bf0735d65082bace2111a6620e849; aguardando validação local.
