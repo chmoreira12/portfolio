@@ -31,7 +31,7 @@ Não juntar toda a V1 em um commit; não criar commits vazios, retrospectivos ou
 - Validar: instalar dependências e executar servidor local quando possível e build de produção; registrar comandos reais.
 - Commit: `chore(setup): R01 initialize Angular application`.
 
-### R02 — Tailwind e Lucide (M01)
+### R02 — Tailwind e Lucide (M01) — concluído
 - Configurar Tailwind de acordo com a versão instalada e integração compatível com Angular/SCSS. Instalar Lucide para Angular, importar somente ícones necessários; demonstrar uso mínimo verificável. Não adicionar outras libs sem motivo.
 - Estudar: pipeline CSS/PostCSS conforme versão, classes utilitárias, escopo de estilos, tree shaking.
 - Validar: build e renderização de uma classe utilitária e ícone quando possível.
@@ -122,7 +122,7 @@ Não juntar toda a V1 em um commit; não criar commits vazios, retrospectivos ou
 - Sem commit artificial se não houver alteração; commits de feedback somente quando houver mudança real em docs/código.
 
 ### R17 — Publicação (M10, futuro)
-- Somente com autorização: revisar contatos, currículo, dados institucionais, hospedagem, domínio, custos, SEO e processo de deploy. Definir subetapas e commits antes de começar. Não pertence à primeira entrega.
+- Somente com autorização: revisar contatos, currículo, dados institucionais, hospedagem, domínio, custos, SEO e processo de deploy. Seguir estratégia aprovada em PROJECT.md (Cloudflare Workers Static Assets, Workers Builds, preview develop, produção main); revalidar termos/franquias e configurar testes antes do deploy. Definir subetapas e commits antes de começar. Não pertence à primeira entrega.
 
 ## Diário real de implementação (preencher durante o trabalho, não depois)
 
@@ -159,6 +159,24 @@ Não juntar toda a V1 em um commit; não criar commits vazios, retrospectivos ou
 - Revisão e limitações: inspeção remota de package.json, início do lockfile, angular.json, .gitignore, main.ts, app.ts, app.config.ts, app.spec.ts e tsconfig.json. Não foram executados testes pelo mentor; resultados são evidências locais relatadas. Nenhum bloqueio identificado. angular.json inclui identificador pseudônimo de analytics por opção do proprietário; avaliar desativação/remoção do identificador versionado antes de futuras alterações, sem mudar preferência sem acordo. Links e branding do starter ainda não representam a V1; serão substituídos na implementação. Não foi realizado deploy.
 - Reprodução: em clone atualizado deste checkpoint, usar Node compatível (ambiente validado acima), `npm ci`, `npm start`, acessar localhost:4200; parar servidor e executar `npm test -- --watch=false` e `npm run build`. Esses são comandos de reprodução; npm ci não foi testado neste checkpoint.
 - Próximo: sincronizar commits remotos de documentação (git status e git pull --ff-only origin main se limpo); R02 — Tailwind CSS e Lucide, um subpasso por vez. Não iniciar R03 antes de R02 validado e revisado.
+
+### R02 — Tailwind e Lucide — concluído
+- Data: 2026-12-14. Commit de implementação [68d71d4](https://github.com/chmoreira12/portfolio/commit/68d71d403816da8b4afbb2f9aef076d64f7e4b3c): `chore(setup): R02 configure Tailwind and Lucide`. Push confirmado na main; quatro arquivos alterados.
+- Objetivo: integrar estilização utilitária e ícones SVG antes do design system, sem dependências de backend.
+- Comandos e passos realizados:
+  1. `git status` confirmou main limpa; `git pull --ff-only origin main` trouxe documentação R01 até f65084f.
+  2. `npm install -D tailwindcss@4 @tailwindcss/postcss@4 postcss@8`: 12 pacotes adicionados, 311 auditados, 0 vulnerabilidades reportadas. Avisos allow-scripts já conhecidos de @parcel/watcher, esbuild, lmdb e msgpackr-extract; nenhuma aprovação indiscriminada.
+  3. Criou .postcssrc.json na raiz, com plugin @tailwindcss/postcss. Em src/styles.scss, acrescentou `@use "tailwindcss";`. Integração manual escolhida para estudo.
+  4. Em app.html, adicionou temporariamente div com bg-slate-900, p-8, text-center e h2 text-4xl font-bold text-emerald-400. `npm start` e captura do navegador confirmaram Tailwind.
+  5. Encerrou servidor e executou `npm install @lucide/angular`: 1 pacote adicionado, 312 auditados, 0 vulnerabilidades reportadas; mesmos avisos de scripts.
+  6. Importou temporariamente LucideCircleCheck de @lucide/angular no app.ts, incluindo-o em imports do componente standalone. No template utilizou svg com atributo lucideCircleCheck, bindings [size]="40" e [strokeWidth]="2", classe text-emerald-400; flex, items-center, justify-center e gap-4 para alinhar ícone e mensagem. `npm start` e captura confirmaram renderização conjunta.
+  7. Removeu demonstração do app.ts e app.html; na primeira tentativa de limpeza restou div/svg temporário no HTML, identificado pelo mentor ao conferir texto enviado e removido pelo proprietário. Preservou starter e teste original.
+  8. `npm test -- --watch=false`: Vitest 5.1.2, 1 arquivo, 2/2 testes aprovados, 1,75 s. `npm run build`: 1,911 s, JavaScript 124,64 kB (mesmo hash main-VT5LVPQC.js), CSS 4,96 kB, total 129,60 kB, transferência estimada 38,51 kB; saída dist/portfolio. Aumento bruto de 3,98% em relação ao R01, decorrente do CSS gerado. Medição pontual, não benchmark de desempenho. 
+  9. `git status --short`: AM .postcssrc.json, M package-lock.json, M package.json e M src/styles.scss. Orientado git add . após revisão da lista; proprietário confirmou commit e push. Primeira consulta remota ainda apontava f65084f; nova consulta confirmou o SHA R02 acima e quatro arquivos esperados.
+- Arquivos e conceitos: .postcssrc.json configura transformação CSS; styles.scss importa Tailwind globalmente; classes utilitárias compõem layout e estilos, enquanto SCSS atende estilos específicos. package.json declara Tailwind e plugin ^4.3.5 e PostCSS ^8.5.35 como devDependencies; @lucide/angular ^1.91.0 em dependencies. Lockfile versionado, resolução reproduzível. Importação seletiva dos ícones permite tree shaking; igualdade do JS após remoção do ícone é consistente com ausência de código extra no bundle, não prova isolada de tree shaking. Não há tailwind.config obrigatório para este teste Tailwind 4.
+- Revisão remota: SHA, lista de arquivos, package.json, .postcssrc.json, styles.scss e início do lockfile conferidos. Testes e build foram executados pelo proprietário, não pelo mentor; testes unitários originais não cobrem diretamente as bibliotecas, validadas visualmente por capturas. Sem deploy.
+- Reprodução: npm ci (recomendado, não executado neste checkpoint), npm start, repetir bloco demonstrativo acima se necessário e remover; npm test -- --watch=false e npm run build.
+- Próximo: sincronizar docs remotos e iniciar R03 — Design system. M01 concluído.
 
 ### Modelo de entrada (copiar para cada etapa Rxx, em ordem)
 - Etapa e data; estado (concluída/parcial/bloqueada).
