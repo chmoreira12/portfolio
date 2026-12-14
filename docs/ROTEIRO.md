@@ -215,6 +215,10 @@ Até R03A, o proprietário implementou manualmente no IntelliJ com orientação 
 - Pendências: foto e revisão de conteúdo público; confirmar diretório de build, aceite final e autorização de deploy. Sem alteração de código nesta revisão, sem commit artificial de implementação, sem publicação. Noindex preservado.
 - Próximo: proprietário adiciona retrato no caminho documentado, ChatGPT atualiza JSON e orienta nova validação. R17 somente após autorização explícita.
 
+### R16 — integração da fotografia profissional
+- Proprietário enviou public/images/profile/carlos.webp em [f3213f2](https://github.com/chmoreira12/portfolio/commit/f3213f2355dd57f270aad02481716aab39a2b70a); ChatGPT integrou imagem via JSON e dimensões HTML em [43bf73e](https://github.com/chmoreira12/portfolio/commit/43bf73e36d21069544cd6602de0c7cfc7c435a10). Blob remoto de 90678 bytes coincide com git hash-object do original local (5af6595652dec393ddbe4b9cabe62492bc4856ee). Nenhuma transformação da foto. Placeholder permanece como recurso não utilizado.
+- Validação estática remota e verificação de integridade concluídas. Novo npm run validate e visual do hero ainda pendentes. Revisar dados e contatos públicos antes de autorizar deploy.
+
 ### Modelo de entrada (copiar para cada etapa Rxx, em ordem)
 - Etapa e data; estado (concluída/parcial/bloqueada).
 - Objetivo e dependências: o que será resolvido e por quê.

@@ -34,3 +34,5 @@ R05–R08: cabeçalho sticky, hero editorial, imagem placeholder local, sobre em
 R09–R12: ilustrações vetoriais conceituais locais com legenda, cards em grid de 3/2/1 colunas, conteúdo elevado 12px e imagem escalada 1,035 no hover com ponteiro fino e movimento permitido. Nenhuma informação depende de hover. Timeline, formação em painéis, contato demonstrativo sem ação e footer com retorno ao início. Navbar mobile até 960px. Validação visual e contraste finais pendentes.
 
 R13–R14: container com calc e max-width, títulos balanceados, ajustes hero/menu/skills para mobile, controles de navegação com 44px mínimos, Escape devolve foco ao botão e seleção de âncora do menu aberto transfere foco à seção. Contraste calculado dos tokens de texto/acento sobre superfícies sólidas: 7,24 a 16,20:1. Não representa auditoria de todos os estados, imagens ou dispositivos. Validar visualmente antes do aceite.
+
+R16: foto original integrada em public/images/profile/carlos.webp; hash do blob remoto coincide com original. Validar corte responsivo (object-fit: cover) e enquadramento localmente antes do aceite final.

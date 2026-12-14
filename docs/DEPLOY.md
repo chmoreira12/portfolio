@@ -3,7 +3,7 @@
 Revisão: 2026-12-14. **Plano, não configuração ativa.** Sem Worker, DNS, domínio ou deploy criados. R00–R15: proprietário relatou validação integrada aprovada; detalhes dos logs não recebidos.
 
 ## Gate de release
-1. Integrar foto original em public/images/profile/carlos.webp e apontar profile.portrait no JSON; confirmar renderização.
+1. Foto original integrada em public/images/profile/carlos.webp; JSON atualizado. Confirmar renderização e enquadramento após sincronização.
 2. Revisar nome, dados profissionais (datas/formação), contato/links públicos autorizados; manter métricas e nomes de projetos institucionais não autorizados fora da aplicação. Currículo público é opcional. Não divulgar o endereço demonstrativo como real.
 3. Executar npm run validate e conferir saída estática: `test -f dist/portfolio/browser/index.html`. Verificar desktop/mobile, console, menu e teclado.
 4. Proprietário aprova visual e autoriza explicitamente deploy. Noindex não protege acesso; manter durante avaliação. Planejar indexação e proteção de previews conforme necessidade.

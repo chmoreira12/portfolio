@@ -7,7 +7,7 @@ Estado atual: R00–R15 implementados e tecnicamente validados conforme relato d
 | M00 | Documentação inicial e contexto | Concluído — documentação e roteiro no Git |
 | M01 | Angular, TypeScript, Tailwind, SCSS, Lucide, scripts e Git | Concluído — R01 e R02 |
 | M02 | Tokens, tipografia, componentes reutilizáveis | R03–R04 técnico aprovado conforme relato |
-| M03 | Navbar, hero, foto profissional | R05–R06 técnico aprovado; foto definitiva pendente |
+| M03 | Navbar, hero, foto profissional | R05–R06 técnico aprovado; foto definitiva integrada; revisar enquadramento |
 | M04 | Sobre e habilidades interativas | R07–R08 técnico aprovado conforme relato |
 | M05 | Vitrine com Portal do Colaborador, LagoaService, BidManager, ilustrações e hover | R09–R10 técnico aprovado conforme relato |
 | M06 | Experiência, formação e projetos profissionais | R11 técnico aprovado; revisar conteúdo público |
@@ -17,10 +17,10 @@ Estado atual: R00–R15 implementados e tecnicamente validados conforme relato d
 | M10 | Publicação, domínio, custo real e validação comercial | Futuro; somente após aprovação |
 
 ## Próxima execução
-R16: incluir retrato original, revisar conteúdo público e obter aceite de publicação. R17: seguir [DEPLOY.md](DEPLOY.md) após autorização explícita; preparar Wrangler, Workers Builds, preview develop, produção main e domínio. Nenhuma infraestrutura ativada. O proprietário relatou que todas as validações passaram; logs detalhados não fornecidos.
+R16: retrato original integrado; validar novo build, enquadramento e conteúdo público e obter aceite de publicação. R17: seguir [DEPLOY.md](DEPLOY.md) após autorização explícita; preparar Wrangler, Workers Builds, preview develop, produção main e domínio. Nenhuma infraestrutura ativada. O proprietário relatou que todas as validações passaram; logs detalhados não fornecidos.
 
 ## Pendências externas
-- Adicionar foto original ao projeto local.
+- Confirmar visual do retrato original já integrado.
 - Validar contatos e links antes de ativá-los; obter currículo autorizado para download.
 - Confirmar autorização para divulgar projetos/métricas institucionais.
 - Avaliar se tradução EN será incluída já na V1 ou no refinamento; manter estrutura preparada.
