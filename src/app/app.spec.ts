@@ -80,14 +80,26 @@ describe('App', () => {
     expect(page.querySelector('#experiencia')?.textContent).toContain(portfolio.experience[0].organization);
   });
 
-  it('should identify contact as demonstrative and avoid external actions', async () => {
+  it('should expose the approved contact links and only show the resume when configured', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const page = fixture.nativeElement as HTMLElement;
     const contact = page.querySelector('#contato')!;
-    expect(contact.textContent).toContain('E-mail demonstrativo');
+    expect(contact.textContent).not.toContain('E-mail demonstrativo');
     expect(contact.textContent).toContain(portfolio.contact.email);
-    expect(contact.querySelector('a, form, button')).toBeNull();
+    expect(contact.querySelector('a[href^="mailto:"]')?.getAttribute('href')).toBe('mailto:' + portfolio.contact.email);
+    const profiles = Array.from(contact.querySelectorAll<HTMLAnchorElement>('a[target="_blank"]'));
+    expect(profiles.map(link => link.getAttribute('href'))).toEqual([portfolio.contact.linkedin, portfolio.contact.github]);
+    for (const link of profiles) {
+      expect(link.getAttribute('rel')).toContain('noopener');
+      expect(link.getAttribute('rel')).toContain('noreferrer');
+    }
+    const resume = contact.querySelector('a[download]');
+    if (portfolio.contact.resume) {
+      expect(resume?.getAttribute('href')).toBe(portfolio.contact.resume);
+    } else {
+      expect(resume).toBeNull();
+    }
     expect(page.querySelector('footer a[href="#inicio"]')).toBeTruthy();
   });
 
@@ -106,19 +118,25 @@ describe('App', () => {
     }
   });
 
-  it('should have unique ids and no external active links', async () => {
+  it('should have unique ids and only approved contact destinations', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const page = fixture.nativeElement as HTMLElement;
     const ids = Array.from(page.querySelectorAll('[id]'), item => item.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const link of page.querySelectorAll('a[href]')) {
-      expect(link.getAttribute('href')).toMatch(/^#[a-z-]+$/);
+      const href = link.getAttribute('href')!;
+      if (href.startsWith('#')) {
+        expect(href).toMatch(/^#[a-z-]+$/);
+      } else {
+        expect(link.closest('#contato')).toBeTruthy();
+        expect(['mailto:' + portfolio.contact.email, portfolio.contact.linkedin, portfolio.contact.github, portfolio.contact.resume].filter(Boolean)).toContain(href);
+      }
     }
     for (const image of page.querySelectorAll('img')) {
       expect(image.getAttribute('src')).toMatch(/^images\//);
       expect(image.hasAttribute('alt')).toBe(true);
-      if (!image.classList.contains('skill-icon')) expect(image.getAttribute('alt')).toBeTruthy();
+      if (!image.classList.contains('skill-icon') && !image.classList.contains('github-icon')) expect(image.getAttribute('alt')).toBeTruthy();
       expect(image.getAttribute('width')).toBeTruthy();
       expect(image.getAttribute('height')).toBeTruthy();
     }

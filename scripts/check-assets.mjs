@@ -7,6 +7,7 @@ const assets = [...new Set([
   data.profile.portrait,
   ...data.projects.map(project => project.image),
   ...data.skills.flatMap(category => category.skills.map(skill => skill.icon)),
+  ...(data.contact.resume ? [data.contact.resume] : []),
   'favicon.svg',
   'images/skills/LICENSE-devicon.txt',
 ])];

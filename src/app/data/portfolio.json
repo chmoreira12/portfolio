@@ -281,8 +281,10 @@
     }
   ],
   "contact": {
-    "message": "Informações de contato serão disponibilizadas após a aprovação da versão final.",
-    "email": "contato@example.com"
+    "message": "Disponível para novas oportunidades profissionais, projetos e conexões.",
+    "email": "chmoreira12@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/chmoreira12/",
+    "github": "https://github.com/chmoreira12"
   },
   "professionalAreas": [
     {

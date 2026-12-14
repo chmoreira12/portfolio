@@ -1,15 +1,32 @@
 <section class="site-section contact" id="contato" tabindex="-1" aria-labelledby="contact-title">
   <div class="surface-panel contact-panel">
-    <div>
+    <div class="contact-intro">
       <p class="eyebrow">04 / Contato</p>
-      <h2 class="section-title" id="contact-title">Vamos construir algo relevante.</h2>
-      <p class="muted-text">Aberto a conversas sobre tecnologia, projetos e novas oportunidades profissionais.</p>
+      <h2 class="section-title" id="contact-title">Vamos conversar.</h2>
+      <p class="muted-text">{{ contact().message }}</p>
+      @if (contact().resume; as resume) {
+        <a class="resume-link" [href]="resume" download="Carlos-Henrique-Moreira-Curriculo.pdf">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+          Baixar currículo (PDF)
+        </a>
+      }
     </div>
     <div class="contact-details">
-      <div class="contact-icon"><svg lucideMail [size]="22" aria-hidden="true"></svg></div>
-      <p class="eyebrow">E-mail demonstrativo</p>
-      <p class="email">{{ contact().email }}</p>
-      <p class="muted-text note">{{ contact().message }}</p>
+      <a class="contact-link" [href]="'mailto:' + contact().email">
+        <span class="contact-icon"><svg lucideMail [size]="22" aria-hidden="true"></svg></span>
+        <span class="contact-label"><strong>E-mail</strong><small>{{ contact().email }}</small></span>
+        <span class="contact-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="contact-link" [href]="contact().linkedin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Carlos Henrique (abre em nova aba)">
+        <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM3 10h4v11H3V10Zm6 0h4v1.5c.8-1.3 2-1.8 3.6-1.8 3 0 4.4 1.9 4.4 5V21h-4v-5.8c0-1.4-.4-2.4-1.9-2.4-1.4 0-2.1 1-2.1 2.4V21H9V10Z"/></svg></span>
+        <span class="contact-label"><strong>LinkedIn</strong><small>{{ contact().linkedin.replace('https://www.', '') }}</small></span>
+        <span class="contact-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="contact-link" [href]="contact().github" target="_blank" rel="noopener noreferrer" aria-label="GitHub de Carlos Henrique (abre em nova aba)">
+        <span class="contact-icon" aria-hidden="true"><img src="images/skills/github.svg" class="github-icon" width="22" height="22" alt=""></span>
+        <span class="contact-label"><strong>GitHub</strong><small>{{ contact().github.replace('https://', '') }}</small></span>
+        <span class="contact-arrow" aria-hidden="true">↗</span>
+      </a>
     </div>
   </div>
 </section>
