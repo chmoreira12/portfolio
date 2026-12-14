@@ -94,19 +94,19 @@ Até R03A, o proprietário implementou manualmente no IntelliJ com orientação 
 - Commit: `feat(contact): R12 add placeholder contact and footer`.
 - Se implementar tradução real, usar checkpoint separado R12A com commit `feat(i18n): R12A add complete English translation`; explicar estratégia e testar troca de idioma. Caso contrário, não criar commit fictício.
 
-### R13 — Refinamento responsivo e visual (M08)
+### R13 — Refinamento responsivo e visual (M08) — implementado, validação pendente
 - Revisar página completa em larguras representativas (360, 768, 1024, 1440 px quando possível), espaços, tipografia, navegação, contraste e transições. Resolver overflow, layouts quebrados e movimentos excessivos. Evitar reescrever seções sem justificativa.
 - Estudar: breakpoints, clamp, Grid/Flexbox, performance de animações, media queries e layout shift.
 - Validar: testes visuais reais quando houver navegador; registrar larguras efetivamente testadas e limitações.
 - Commit: `style(ui): R13 refine responsive layout and interactions`.
 
-### R14 — SEO e acessibilidade (M09)
+### R14 — SEO e acessibilidade (M09) — implementado, validação pendente
 - Configurar title, meta description e idioma; garantir que versão de avaliação não seja publicada/indexada por decisão inadvertida; preparar revisão de indexação para publicação. Conferir landmarks, headings, alt, foco, contraste, navegação por teclado, redução de movimento.
 - Estudar: SEO de SPA e limites da renderização cliente, HTML semântico, metadados, WCAG e acessibilidade prática.
 - Validar: inspeção do HTML, teclado e ferramentas disponíveis; não alegar conformidade total sem auditoria.
 - Commit: `fix(a11y): R14 improve accessibility and metadata`.
 
-### R15 — Testes, build e documentação de execução (M09)
+### R15 — Testes, build e documentação de execução (M09) — implementado, validação pendente
 - Consolidar testes relevantes (renderização de dados, skills, navegação e demais comportamentos conforme runner disponível). Executar instalação limpa quando possível, testes e build de produção. Verificar console, recursos locais, ausência de links externos ativos e contato fictício. Documentar comandos de instalação/execução, versões e limitações no README; registrar estado e evidências.
 - Estudar: testes de componentes, assertions, execução headless quando disponível, build de produção, bundle e diagnóstico de falhas.
 - Validar: critérios de aceite de PROJECT.md e resultados reais. Não avançar para deploy. Se não houver runner/browser, documentar o que não foi validado.
@@ -200,6 +200,14 @@ Até R03A, o proprietário implementou manualmente no IntelliJ com orientação 
 - R12 [4916652](https://github.com/chmoreira12/portfolio/commit/4916652979c62ca2cf419b5bdeb916de54c6267b) (Contato e rodapé): Contact e Footer standalone; e-mail demonstrativo contato@example.com sem mailto, formulário ou links externos. Rodapé com âncora de retorno. Navbar com seis destinos reais e breakpoint 960px para acomodar os links. App.spec.ts ampliado para 8 casos (incluindo experiência/formação e contato sem falsas ações).
 - Decisões: sem dependências novas, SVGs locais em vez de imagens externas, dados centralizados em JSON, SCSS/tokens para interação. EN adiado como opcional. Foto permanece placeholder. Sem publicação.
 - Validação: commits remotos confirmados, revisão estática; ainda não executados os testes/build deste ciclo. Sincronizar main limpa, npm test -- --watch=false (8 casos esperados), npm run build, npm start e verificar viewport desktop/mobile, hover, navegação e dados. Próximo R13–R15 após validação.
+ 
+### R13–R15 — refinamento e qualidade — implementação remota, validação final pendente
+- Data: 2026-12-14. Feedback positivo do proprietário R09–R12 e autorização de continuidade; não foram recebidos logs técnicos posteriores a R03.
+- R13 [0272d37](https://github.com/chmoreira12/portfolio/commit/0272d3775d700bf34fc18555e1805278a1f64d78): ajustes de largura do container, espaçamento e tipografia fluida, hero em telas pequenas, dimensões dos controles mobile, menu com rolagem quando necessário, quebra de texto em cards e formação. Efeito de hover preservado, com preenchimento visual inferior. Sem alterar conteúdo aprovado.
+- R14 [47b4464](https://github.com/chmoreira12/portfolio/commit/47b4464d0aa8d447f5744d22276e67377fecdf84): Navbar usa viewChild para devolver foco ao botão no Escape; links do menu aberto fecham e focam a seção de destino, tabindex=-1 nas seções; metadados theme-color, noscript e noindex mantido até publicação autorizada. Sem afirmar conformidade WCAG integral.
+- R15 [1d969ab](https://github.com/chmoreira12/portfolio/commit/1d969ab9ccc6eae94e23906bb0c7134307b4d999): 12 casos de App.spec.ts (8 anteriores + landmarks/heading, IDs/links/imagens, Escape, seleção de todas as categorias). scripts/check-assets.mjs confere caminhos relativos dentro de public e existência de arquivos não vazios. npm run validate encadeia verificação de assets, testes e build. Sem novas dependências ou mudança no lockfile. Assunto efetivo: test(portfolio): R15 expand V1 checks and validation command.
+- Revisão estática remota: 5 SVGs referenciados existem, sem ampersands XML não escapados; contraste calculado das cores texto principal, secundário e acento sobre fundo/superfície (respectivamente 16,20/14,70; 7,98/7,24; 8,31/7,54). Não é teste de renderização nem auditoria completa. Ambiente do agente sem acesso de rede ao GitHub via terminal; não executou Angular/npm ou navegador. Foto original localizada nos anexos, mantida fora do repo até upload binário pelo proprietário. Nenhuma publicação.
+- Validação local: git pull --ff-only origin main com árvore limpa, npm run validate, npm start. Verificar os 12 testes, 5 assets, build, console, teclado, navegação, habilidades, hover e mobile. Próximo R16 após evidência técnica e feedback. R17 requer autorização.
  
 ### Modelo de entrada (copiar para cada etapa Rxx, em ordem)
 - Etapa e data; estado (concluída/parcial/bloqueada).

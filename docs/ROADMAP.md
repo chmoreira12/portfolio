@@ -1,6 +1,6 @@
 # Roadmap
 
-Estado atual: R01 e R02 concluídos, ambiente Angular/Tailwind/Lucide validado localmente e commits remotos conferidos. M01 concluído. A V1 completa permanece a meta; desde R03A, ChatGPT implementa diretamente no GitHub e o proprietário valida localmente. O [ROTEIRO.md](ROTEIRO.md) detalha os checkpoints Rxx; o [HANDOFF.md](HANDOFF.md) define a mentoria e a sincronização. O ChatGPT commita código e documentação; o proprietário sincroniza e valida antes de avançar. A avaliação visual final ocorre após a V1, com validações intermediárias.
+Estado atual: R00–R15 implementados; R03 técnico aprovado, R04–R15 aguardam validação integrada. V1 em avaliação, sem deploy. O ChatGPT implementa código e documentação; o proprietário sincroniza e valida. Ver ROTEIRO, HANDOFF e CONTEXT.
 
 | Marco | Escopo | Estado |
 | --- | --- | --- |
@@ -12,12 +12,12 @@ Estado atual: R01 e R02 concluídos, ambiente Angular/Tailwind/Lucide validado l
 | M05 | Vitrine com Portal do Colaborador, LagoaService, BidManager, ilustrações e hover | R09–R10 implementados; validação pendente |
 | M06 | Experiência, formação e projetos profissionais | R11 implementado; validação pendente |
 | M07 | Contato fictício, rodapé e preparação PT-BR/EN | R12 implementado em PT-BR; EN opcional adiado; validação pendente |
-| M08 | Refinamento visual, mobile e microinterações | Pendente |
-| M09 | Build, testes, acessibilidade, SEO e performance | Pendente |
+| M08 | Refinamento visual, mobile e microinterações | R13 implementado; validação visual pendente |
+| M09 | Build, testes, acessibilidade, SEO e performance | R14–R15 implementados; execução local pendente |
 | M10 | Publicação, domínio, custo real e validação comercial | Futuro; somente após aprovação |
 
 ## Próxima execução
-R03 técnico aprovado; feedback positivo R04–R08 sem logs novos. R09–R12 implementados: R09 [d4163c9](https://github.com/chmoreira12/portfolio/commit/d4163c920875b07a40c373b9534e90fd0e50153b) (Vitrine); R10 [5d8ad6a](https://github.com/chmoreira12/portfolio/commit/5d8ad6a0afca69b4e052386bf72d2addfa1ac609) (Animações); R11 [57b7d38](https://github.com/chmoreira12/portfolio/commit/57b7d38b752123d404e9c720cf5cce609df7a4ab) (Experiência e formação); R12 [4916652](https://github.com/chmoreira12/portfolio/commit/4916652979c62ca2cf419b5bdeb916de54c6267b) (Contato e rodapé). Validar R04–R12 integrados: git pull --ff-only origin main com árvore limpa, npm test -- --watch=false (8 esperados), npm run build, npm start; verificar interface desktop/mobile. Próximo R13–R15. Sem deploy.
+R00–R15 implementados; R13 [0272d37](https://github.com/chmoreira12/portfolio/commit/0272d3775d700bf34fc18555e1805278a1f64d78); R14 [47b4464](https://github.com/chmoreira12/portfolio/commit/47b4464d0aa8d447f5744d22276e67377fecdf84); R15 [1d969ab](https://github.com/chmoreira12/portfolio/commit/1d969ab9ccc6eae94e23906bb0c7134307b4d999). R03 último teste/build local comprovado. Sincronizar e executar npm run validate (5 assets, 12 testes e build esperados), npm start; validar interface. R16 avaliação/aprovação após evidências. R17 depende de autorização explícita, sem deploy até então.
 
 ## Pendências externas
 - Adicionar foto original ao projeto local.

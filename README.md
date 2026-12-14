@@ -5,8 +5,8 @@ Portfólio profissional Full Stack desenvolvido como projeto Angular com documen
 
 ## Documentação e continuidade
 - [AGENTS.md](AGENTS.md) — regras do projeto e responsabilidades.
-- [HANDOFF.md](docs/HANDOFF.md) — como retomar a mentoria em uma nova conversa e sincronizar Git.
-- [CONTEXT.md](docs/CONTEXT.md) — estado atual, subpasso e próximo comando.
+- [HANDOFF.md](docs/HANDOFF.md) — como retomar a implementação em uma nova conversa e sincronizar Git.
+- [CONTEXT.md](docs/CONTEXT.md) — estado atual, checkpoint e próximo comando.
 - [ROTEIRO.md](docs/ROTEIRO.md) — sequência de implementação, estudo, commits e diário real.
 - [ROADMAP.md](docs/ROADMAP.md) — marcos e progresso.
 - [PROJECT.md](docs/PROJECT.md) — escopo, stack e requisitos.
@@ -34,7 +34,17 @@ npm test -- --watch=false
 npm run build
 ```
 
-O build é gerado em dist/portfolio. R01 foi validado com npm install (npm ci é o comando recomendado para reproduzir a instalação via lockfile), servidor local, 2 testes aprovados e build de produção. [Commit R01](https://github.com/chmoreira12/portfolio/commit/116e176ff874f75f1c0b36e804372ecbd1da9b38). O projeto ainda contém o starter Angular e não foi publicado. Para push, usar autenticação própria autorizada; nunca incluir credenciais no repositório.
+O build é gerado em dist/portfolio. R01 foi validado com npm install (npm ci é o comando recomendado para reproduzir a instalação via lockfile), servidor local, 2 testes aprovados e build de produção. [Commit R01](https://github.com/chmoreira12/portfolio/commit/116e176ff874f75f1c0b36e804372ecbd1da9b38). O starter foi substituído; R00–R15 implementados, validação integrada pendente. O site não foi publicado. Para push, usar autenticação própria autorizada; nunca incluir credenciais no repositório.
+
+## Validação integrada da V1
+Com dependências já instaladas, execute:
+
+```bash
+npm run validate
+npm start
+```
+
+O primeiro comando verifica cinco assets locais, executa a suíte de testes (12 casos esperados) e gera o build. O resultado real deve ser registrado; não pressupor aprovação. Conferir navegador e console, desktop e mobile, navegação, teclado, habilidades, cards e contato. Foto ainda é placeholder; contatos demonstrativos, EN opcional adiado. Não há deploy e a versão mantém noindex para avaliação (não é controle de acesso). Consulte docs/CONTEXT.md.
 
 ## Publicação planejada
 Cloudflare Workers Static Assets + Workers Builds/GitHub, preview develop e produção main; DigitalOcean como alternativa. Ainda não há deploy. Configuração e confirmação de franquias/termos em R17, após aprovação visual. Ver PROJECT.md.
