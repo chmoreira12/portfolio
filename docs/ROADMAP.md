@@ -5,7 +5,7 @@ Estado inicial: documentação criada; implementação Angular ainda não inicia
 | Marco | Escopo | Estado |
 | --- | --- | --- |
 | M00 | Documentação inicial e contexto | Concluído — documentação e roteiro no Git |
-| M01 | Angular, TypeScript, Tailwind, SCSS, Lucide, scripts e Git | Em andamento — R01, verificação do ambiente |
+| M01 | Angular, TypeScript, Tailwind, SCSS, Lucide, scripts e Git | Em andamento — R01, seleção e verificação do Angular CLI |
 | M02 | Tokens, tipografia, componentes reutilizáveis | Pendente |
 | M03 | Navbar, hero, foto profissional | Pendente |
 | M04 | Sobre e habilidades interativas | Pendente |
@@ -17,7 +17,7 @@ Estado inicial: documentação criada; implementação Angular ainda não inicia
 | M10 | Publicação, domínio, custo real e validação comercial | Futuro; somente após aprovação |
 
 ## Próxima execução
-R01, subpasso 01: verificar versões locais de Node, npm, Angular CLI e Git; aguardar a saída do proprietário antes de instalar dependências. Depois, seguir R01–R15 (M01–M09) em mentoria manual para criar V1 navegável completa para avaliação, sem deploy. Priorizar coerência visual e funcional, não funcionalidades extras. Se a foto não estiver disponível, usar placeholder e indicar a troca pendente.
+R01, subpasso 02: ambiente verificado pelo proprietário (Node 24.18.1, npm 11.16.0, Git 2.53.0, ng ausente no PATH); Angular 22.x selecionado por compatibilidade. Verificar CLI via npx sem instalação global e aguardar saída antes do bootstrap. Depois, seguir R01–R15 (M01–M09) em mentoria manual para criar V1 navegável completa para avaliação, sem deploy. Priorizar coerência visual e funcional, não funcionalidades extras. Se a foto não estiver disponível, usar placeholder e indicar a troca pendente.
 
 ## Pendências externas
 - Adicionar foto original ao projeto local.
