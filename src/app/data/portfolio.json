@@ -13,7 +13,7 @@
       "Angular"
     ],
     "portrait": "images/profile/carlos.webp",
-    "about": "Desenvolvedor backend com foco em Java e Spring Boot. Experiência no desenvolvimento de APIs REST, em arquitetura de microsserviços e na integração de sistemas via mensageria com Apache Kafka. Atuação com conteinerização usando Docker e orquestração de contêineres com Kubernetes.",
+    "about": "Desenvolvedor Full Stack com foco em Java, Spring Boot e Angular. Experiência no desenvolvimento de APIs REST, interfaces web, arquitetura de microsserviços e integração de sistemas via mensageria com Apache Kafka. Atuação com conteinerização usando Docker e orquestração de contêineres com Kubernetes.",
     "brand": {
       "initials": "CH",
       "surname": "Moreira"
