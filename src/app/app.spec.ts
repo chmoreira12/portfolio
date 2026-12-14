@@ -90,4 +90,69 @@ describe('App', () => {
     expect(contact.querySelector('a, form, button')).toBeNull();
     expect(page.querySelector('footer a[href="#inicio"]')).toBeTruthy();
   });
+
+  it('should have one main landmark and a single primary heading', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const page = fixture.nativeElement as HTMLElement;
+    expect(page.querySelectorAll('main').length).toBe(1);
+    expect(page.querySelectorAll('h1').length).toBe(1);
+    expect(page.querySelectorAll('header, footer').length).toBe(2);
+    expect(page.querySelector('a[href="#conteudo"]')).toBeTruthy();
+    for (const section of page.querySelectorAll('main section')) {
+      const label = section.getAttribute('aria-labelledby');
+      expect(label).toBeTruthy();
+      expect(section.querySelector('#' + label)).toBeTruthy();
+    }
+  });
+
+  it('should have unique ids and no external active links', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const page = fixture.nativeElement as HTMLElement;
+    const ids = Array.from(page.querySelectorAll('[id]'), item => item.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const link of page.querySelectorAll('a[href]')) {
+      expect(link.getAttribute('href')).toMatch(/^#[a-z-]+$/);
+    }
+    for (const image of page.querySelectorAll('img')) {
+      expect(image.getAttribute('src')).toMatch(/^images\//);
+      expect(image.getAttribute('alt')).toBeTruthy();
+      expect(image.getAttribute('width')).toBeTruthy();
+      expect(image.getAttribute('height')).toBeTruthy();
+    }
+  });
+
+  it('should close the mobile menu with Escape', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const page = fixture.nativeElement as HTMLElement;
+    const button = page.querySelector<HTMLButtonElement>('.menu-toggle')!;
+    button.click();
+    await fixture.whenStable();
+    expect(button.getAttribute('aria-expanded')).toBe('true');
+    button.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+    await fixture.whenStable();
+    expect(button.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('should expose every skill category through its selection control', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const page = fixture.nativeElement as HTMLElement;
+    const buttons = Array.from(page.querySelectorAll<HTMLButtonElement>('.category'));
+    expect(buttons.length).toBe(portfolio.skills.length);
+    for (const category of portfolio.skills) {
+      const button = buttons.find(item => item.textContent?.includes(category.label))!;
+      button.click();
+      await fixture.whenStable();
+      expect(button.getAttribute('aria-pressed')).toBe('true');
+      expect(page.querySelectorAll('.category[aria-pressed="true"]').length).toBe(1);
+      const panel = page.querySelector('#skills-panel')!;
+      expect(panel.querySelector('h3')?.textContent).toBe(category.label);
+      for (const skill of category.skills) {
+        expect(panel.textContent).toContain(skill.name);
+      }
+    }
+  });
 });
