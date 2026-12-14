@@ -9,15 +9,15 @@ Estado atual: R01 e R02 concluídos, ambiente Angular/Tailwind/Lucide validado l
 | M02 | Tokens, tipografia, componentes reutilizáveis | R03 técnico aprovado; R04 implementado, validação integrada pendente |
 | M03 | Navbar, hero, foto profissional | Implementado R05–R06; foto e validação pendentes |
 | M04 | Sobre e habilidades interativas | Implementado R07–R08; validação pendente |
-| M05 | Vitrine com Portal do Colaborador, LagoaService, BidManager, ilustrações e hover | Pendente |
-| M06 | Experiência, formação e projetos profissionais | Pendente |
-| M07 | Contato fictício, rodapé e preparação PT-BR/EN | Pendente |
+| M05 | Vitrine com Portal do Colaborador, LagoaService, BidManager, ilustrações e hover | R09–R10 implementados; validação pendente |
+| M06 | Experiência, formação e projetos profissionais | R11 implementado; validação pendente |
+| M07 | Contato fictício, rodapé e preparação PT-BR/EN | R12 implementado em PT-BR; EN opcional adiado; validação pendente |
 | M08 | Refinamento visual, mobile e microinterações | Pendente |
 | M09 | Build, testes, acessibilidade, SEO e performance | Pendente |
 | M10 | Publicação, domínio, custo real e validação comercial | Futuro; somente após aprovação |
 
 ## Próxima execução
-R03 aprovado em testes/build/serve locais, visual integrado pendente. R04–R08 implementados: R04 [d9aa3f2](https://github.com/chmoreira12/portfolio/commit/d9aa3f2e7afa6e38e5e3c7a54e8f1a9849409158) (Modelos e conteúdo JSON); R05 [9f780f2](https://github.com/chmoreira12/portfolio/commit/9f780f25c5fa31e4366d415018270fe47e58d528) (Navbar responsiva); R06 [e596e13](https://github.com/chmoreira12/portfolio/commit/e596e130827e8fdb63af9b867d65d52038386459) (Hero); R07 [1fc1988](https://github.com/chmoreira12/portfolio/commit/1fc1988581456bcd8e1b636c1443b2338bd56d81) (Sobre); R08 [6170dd5](https://github.com/chmoreira12/portfolio/commit/6170dd5effc994e2ea710e8571bd94880ee4dc83) (Habilidades). Sincronizar clone e validar testes (5 esperados), build, interface, menu e habilidades. Após validação, implementar R09–R12. Sem deploy.
+R03 técnico aprovado; feedback positivo R04–R08 sem logs novos. R09–R12 implementados: R09 [d4163c9](https://github.com/chmoreira12/portfolio/commit/d4163c920875b07a40c373b9534e90fd0e50153b) (Vitrine); R10 [5d8ad6a](https://github.com/chmoreira12/portfolio/commit/5d8ad6a0afca69b4e052386bf72d2addfa1ac609) (Animações); R11 [57b7d38](https://github.com/chmoreira12/portfolio/commit/57b7d38b752123d404e9c720cf5cce609df7a4ab) (Experiência e formação); R12 [4916652](https://github.com/chmoreira12/portfolio/commit/4916652979c62ca2cf419b5bdeb916de54c6267b) (Contato e rodapé). Validar R04–R12 integrados: git pull --ff-only origin main com árvore limpa, npm test -- --watch=false (8 esperados), npm run build, npm start; verificar interface desktop/mobile. Próximo R13–R15. Sem deploy.
 
 ## Pendências externas
 - Adicionar foto original ao projeto local.

@@ -69,25 +69,25 @@ Até R03A, o proprietário implementou manualmente no IntelliJ com orientação 
 - Validar: todas as categorias, estado ativo, teclado/toque quando disponível; teste de seleção e build.
 - Commit: `feat(skills): R08 implement interactive skill categories`.
 
-### R09 — Vitrine de projetos (M05)
+### R09 — Vitrine de projetos (M05) — implementado, validação pendente
 - Criar componente de card reutilizável e seção com Portal do Colaborador, LagoaService, BidManager, status e descrições; ilustrações locais originais/licenciadas, identificadas como conceituais. Não adicionar links.
 - Estudar: inputs tipados, composição de componentes, loops, reutilização e renderização de assets.
 - Validar: três cards, imagens, status honestos e ausência de navegação externa; build.
 - Commit: `feat(projects): R09 add illustrated project showcase`.
 
-### R10 — Efeito de elevação dos projetos (M05)
+### R10 — Efeito de elevação dos projetos (M05) — implementado, validação pendente
 - Implementar bloco de texto que se eleva sobre a imagem ao hover, escala discreta, sombra e transição. Conteúdo sempre visível em toque/teclado; sem fake buttons; reduzir movimento quando solicitado.
 - Estudar: posicionamento, overflow, stacking context, transform, transition, media queries hover/pointer e prefers-reduced-motion.
 - Validar: hover, layout estável, toque, texto legível e redução de movimento; build.
 - Commit: `feat(projects): R10 add accessible project hover effect`.
 
-### R11 — Experiência e formação (M06)
+### R11 — Experiência e formação (M06) — implementado, validação pendente
 - Criar timeline de experiência, formação e apresentação de projetos profissionais separada dos pessoais, respeitando restrições de divulgação descritas em PROJECT.md.
 - Estudar: renderização orientada a dados, composição, listas semânticas, datas e separação de domínios.
 - Validar: conteúdo fiel à especificação, sem dados institucionais não autorizados; build.
 - Commit: `feat(career): R11 add experience and education sections`.
 
-### R12 — Contato e rodapé (M07)
+### R12 — Contato e rodapé (M07) — implementado, validação pendente
 - Exibir placeholders claramente fictícios, sem links externos ativos, formulário falso ou download inexistente. Finalizar rodapé e navegação interna. Preparar textos para internacionalização; inglês somente se for viável dentro do escopo e completo, senão registrar pendência.
 - Estudar: componentes de layout, estrutura de dados de contato, preparação i18n e semântica.
 - Validar: ausência de dados reais e links externos; navegação interna; build.
@@ -192,6 +192,15 @@ Até R03A, o proprietário implementou manualmente no IntelliJ com orientação 
 - Validação: revisão estática e commits remotos via integração GitHub; testes/build das novas etapas ainda não executados. Proprietário deve sincronizar e executar npm test -- --watch=false, npm run build, npm start. Conferir título, navegação, menu mobile, seleção de habilidades, largura 360/768/1440 quando possível. Foto e fonte Inter local ainda pendentes. Não alegar conformidade total de acessibilidade. Sem deploy.
 - Próximo após validação: R09–R12.
 
+### R09–R12 — vitrine, experiência, formação e contato — implementação remota, validação pendente
+- Data: 2026-12-14. Proprietário reagiu positivamente ao ciclo R04–R08 e autorizou prosseguir. Não foram fornecidos logs/captura novos; não registrar testes como aprovados.
+- R09 [d4163c9](https://github.com/chmoreira12/portfolio/commit/d4163c920875b07a40c373b9534e90fd0e50153b) (Vitrine): Projects standalone com input tipado, dados de imagem/alt no JSON e modelo. Três SVGs originais em public/images/projects (portal, lagoa e bid), conceituais e explicitamente identificados; sem capturas reais simuladas como entregas. Cards sem links, status Em desenvolvimento/Planejado, tags, imagem lazy e grid adaptável.
+- R10 [5d8ad6a](https://github.com/chmoreira12/portfolio/commit/5d8ad6a0afca69b4e052386bf72d2addfa1ac609) (Animações): project-content com sobreposição inicial e translateY(-12px) no hover, imagem scale(1.035), sombra/borda discretas, somente em hover com ponteiro fino e sem preferência de movimento reduzido. Conteúdo integral em touch/teclado sem controles falsos. Correção de escape XML em lagoa.svg. Teste verifica 3 cards, status, imagens/alt, ausência de links/botões.
+- R11 [57b7d38](https://github.com/chmoreira12/portfolio/commit/57b7d38b752123d404e9c720cf5cce609df7a4ab) (Experiência e formação): Experience standalone recebe experiência, formação e áreas profissionais tipadas; timeline e duas colunas adaptáveis. Nome da organização conforme currículo documentado; sem nome de sistemas internos, imagens ou métricas institucionais. Formação conforme PROJECT.md. Confirmar datas/dados antes da publicação.
+- R12 [4916652](https://github.com/chmoreira12/portfolio/commit/4916652979c62ca2cf419b5bdeb916de54c6267b) (Contato e rodapé): Contact e Footer standalone; e-mail demonstrativo contato@example.com sem mailto, formulário ou links externos. Rodapé com âncora de retorno. Navbar com seis destinos reais e breakpoint 960px para acomodar os links. App.spec.ts ampliado para 8 casos (incluindo experiência/formação e contato sem falsas ações).
+- Decisões: sem dependências novas, SVGs locais em vez de imagens externas, dados centralizados em JSON, SCSS/tokens para interação. EN adiado como opcional. Foto permanece placeholder. Sem publicação.
+- Validação: commits remotos confirmados, revisão estática; ainda não executados os testes/build deste ciclo. Sincronizar main limpa, npm test -- --watch=false (8 casos esperados), npm run build, npm start e verificar viewport desktop/mobile, hover, navegação e dados. Próximo R13–R15 após validação.
+ 
 ### Modelo de entrada (copiar para cada etapa Rxx, em ordem)
 - Etapa e data; estado (concluída/parcial/bloqueada).
 - Objetivo e dependências: o que será resolvido e por quê.
