@@ -1,0 +1,25 @@
+<section class="site-section projects" id="projetos" aria-labelledby="projects-title">
+  <div class="section-heading">
+    <p class="eyebrow">03 / Projetos</p>
+    <h2 class="section-title" id="projects-title">Ideias que ganham forma.</h2>
+    <p class="muted-text">Projetos pessoais voltados a problemas reais, da gestão corporativa a novos negócios digitais.</p>
+  </div>
+  <div class="project-grid">
+    @for (project of projects(); track project.id) {
+      <article class="project-card surface-panel">
+        <figure class="project-visual">
+          <img [src]="project.image" [alt]="project.imageAlt" width="720" height="440" loading="lazy" decoding="async">
+          <figcaption>Ilustração conceitual</figcaption>
+        </figure>
+        <div class="project-content">
+          <p class="project-status" [class.in-progress]="project.status === 'Em desenvolvimento'"><span aria-hidden="true"></span>{{ project.status }}</p>
+          <h3>{{ project.name }}</h3>
+          <p class="muted-text description">{{ project.description }}</p>
+          <ul class="tags" aria-label="Tecnologias e temas">
+            @for (tag of project.tags; track tag) { <li>{{ tag }}</li> }
+          </ul>
+        </div>
+      </article>
+    }
+  </div>
+</section>

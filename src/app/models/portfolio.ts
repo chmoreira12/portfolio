@@ -26,6 +26,8 @@ export interface PersonalProject {
   description: string;
   status: 'Em desenvolvimento' | 'Planejado';
   tags: string[];
+  image: string;
+  imageAlt: string;
 }
 export interface Experience {
   title: string;

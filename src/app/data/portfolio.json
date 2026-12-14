@@ -190,7 +190,9 @@
         "Spring Boot",
         "Angular",
         "PostgreSQL"
-      ]
+      ],
+      "image": "images/projects/portal.svg",
+      "imageAlt": "Ilustração conceitual de gestão de colaboradores"
     },
     {
       "id": "lagoa",
@@ -200,7 +202,9 @@
       "tags": [
         "Marketplace",
         "Serviços locais"
-      ]
+      ],
+      "image": "images/projects/lagoa.svg",
+      "imageAlt": "Ilustração conceitual de descoberta de serviços"
     },
     {
       "id": "bid",
@@ -210,7 +214,9 @@
       "tags": [
         "Gestão",
         "Licitações"
-      ]
+      ],
+      "image": "images/projects/bid.svg",
+      "imageAlt": "Ilustração conceitual de organização de licitações"
     }
   ],
   "experience": [
