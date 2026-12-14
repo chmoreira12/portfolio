@@ -9,7 +9,7 @@ import { portfolio } from '../../data/portfolio';
   styleUrl: './navbar.scss',
 })
 export class Navbar {
-  protected readonly name = portfolio.profile.shortName;
+  protected readonly profile = portfolio.profile;
   protected readonly menuOpen = signal(false);
   private readonly menuButton = viewChild<ElementRef<HTMLButtonElement>>('menuButton');
   protected readonly links = [

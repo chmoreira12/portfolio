@@ -1,7 +1,7 @@
 {
   "profile": {
-    "name": "Carlos Henrique da Silva Moreira",
-    "shortName": "Carlos Moreira",
+    "name": "Carlos Henrique Moreira",
+    "shortName": "Carlos Henrique",
     "role": "Desenvolvedor Full Stack",
     "location": "Lagoa Santa, MG · Brasil",
     "headline": "Construindo soluções digitais de ponta a ponta.",
@@ -29,7 +29,11 @@
         "title": "Experiência do usuário",
         "description": "Interfaces claras, responsivas e centradas no propósito do produto."
       }
-    ]
+    ],
+    "brand": {
+      "initials": "CH",
+      "surname": "Moreira"
+    }
   },
   "skills": [
     {

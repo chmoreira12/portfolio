@@ -9,5 +9,5 @@ import { portfolio } from '../../data/portfolio';
   styleUrl: './footer.scss',
 })
 export class Footer {
-  protected readonly name = portfolio.profile.shortName;
+  protected readonly name = portfolio.profile.name;
 }

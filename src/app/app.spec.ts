@@ -15,7 +15,7 @@ describe('App', () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const page = fixture.nativeElement as HTMLElement;
-    expect(page.querySelector('h1')?.textContent).toContain(portfolio.profile.name);
+    expect(page.querySelector('h1')?.textContent).toContain(portfolio.profile.shortName);
   });
 
   it('should link to existing sections', async () => {
@@ -154,5 +154,15 @@ describe('App', () => {
         expect(panel.textContent).toContain(skill.name);
       }
     }
+  });
+
+  it('should use the CH Moreira brand and the concise hero name', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const page = fixture.nativeElement as HTMLElement;
+    expect(page.querySelector('.monogram')?.textContent?.trim()).toBe('CH.');
+    expect(page.querySelector('.brand-name')?.textContent?.trim()).toBe('Moreira');
+    expect(page.querySelector('.wordmark')?.getAttribute('aria-label')).toBe(portfolio.profile.name + ', início');
+    expect(page.querySelector('#hero-title')?.textContent?.trim()).toBe('Carlos Henrique.');
   });
 });

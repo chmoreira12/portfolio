@@ -9,8 +9,8 @@
 .hero-copy { min-width: 0; }
 .role { display: flex; align-items: center; gap: .65rem; }
 .role span { width: 1.5rem; height: 1px; background: var(--color-primary); }
-h1 { margin-block: 1.25rem; font-size: clamp(2.55rem, 5.4vw, 4.7rem); font-weight: 600; line-height: 1.06; letter-spacing: -.055em; overflow-wrap: break-word; text-wrap: balance; }
-h1 span { color: var(--color-primary); }
+h1 { margin-block: 1.25rem; font-size: clamp(2.55rem, 5.4vw, 4.7rem); font-weight: 700; line-height: 1.04; text-transform: uppercase; letter-spacing: -.055em; overflow-wrap: break-word; text-wrap: balance; }
+h1 .hero-dot { color: var(--color-accent); }
 .headline { font-size: clamp(1.15rem, 2vw, 1.5rem); font-weight: 500; line-height: 1.4; }
 .summary { max-width: 36rem; margin-top: 1rem; }
 .stack { display: flex; gap: .6rem; flex-wrap: wrap; margin-block: 1.5rem 2rem; }

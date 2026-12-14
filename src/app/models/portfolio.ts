@@ -1,6 +1,7 @@
 export interface Profile {
   name: string;
   shortName: string;
+  brand: { initials: string; surname: string };
   role: string;
   location: string;
   headline: string;

@@ -1,10 +1,10 @@
 :host { display: block; position: sticky; top: 0; z-index: 20; }
 .site-header { background: var(--color-background); background: color-mix(in srgb, var(--color-background) 94%, transparent); backdrop-filter: blur(16px); border-bottom: 1px solid var(--color-border); }
 .nav-inner { min-height: 4.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; position: relative; }
-.wordmark { display: inline-flex; gap: .8rem; align-items: center; text-decoration: none; white-space: nowrap; font-weight: 600; }
-.monogram { font-size: 1.5rem; font-weight: 700; letter-spacing: -.08em; }
-.monogram span { color: var(--color-primary); }
-.brand-name { font-size: .875rem; }
+.wordmark { display: inline-flex; gap: .5rem; align-items: baseline; text-decoration: none; white-space: nowrap; font-weight: 600; }
+.monogram { font-size: 1.65rem; font-weight: 700; letter-spacing: -.075em; line-height: 1; }
+.brand-dot { color: var(--color-accent); }
+.brand-name { font-size: .78rem; text-transform: uppercase; letter-spacing: .13em; font-weight: 600; }
 nav { display: flex; gap: clamp(.85rem, 1.65vw, 1.65rem); align-items: center; }
 nav a { color: var(--color-text-muted); font-size: .875rem; text-decoration: none; padding-block: .65rem; transition: color var(--transition-duration); }
 nav a:hover, nav a:focus-visible { color: var(--color-primary); }

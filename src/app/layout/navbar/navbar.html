@@ -1,8 +1,8 @@
 <header class="site-header" (keydown.escape)="onEscape($event)">
   <div class="site-container nav-inner">
-    <a class="wordmark" href="#inicio" (click)="navigate($event)" aria-label="Carlos Moreira, início">
-      <span class="monogram" aria-hidden="true">CM<span>.</span></span>
-      <span class="brand-name">{{ name }}</span>
+    <a class="wordmark" href="#inicio" (click)="navigate($event)" [attr.aria-label]="profile.name + ', início'">
+      <span class="monogram" aria-hidden="true">{{ profile.brand.initials }}<span class="brand-dot">.</span></span>
+      <span class="brand-name">{{ profile.brand.surname }}</span>
     </a>
     <button #menuButton type="button" class="menu-toggle" aria-controls="primary-nav"
       [attr.aria-expanded]="menuOpen()" [attr.aria-label]="menuOpen() ? 'Fechar menu' : 'Abrir menu'"
