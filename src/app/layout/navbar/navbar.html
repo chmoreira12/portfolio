@@ -1,0 +1,22 @@
+<header class="site-header" (keydown.escape)="closeMenu()">
+  <div class="site-container nav-inner">
+    <a class="wordmark" href="#inicio" (click)="closeMenu()" aria-label="Carlos Moreira, início">
+      <span class="monogram" aria-hidden="true">CM<span>.</span></span>
+      <span class="brand-name">{{ name }}</span>
+    </a>
+    <button type="button" class="menu-toggle" aria-controls="primary-nav"
+      [attr.aria-expanded]="menuOpen()" [attr.aria-label]="menuOpen() ? 'Fechar menu' : 'Abrir menu'"
+      (click)="menuOpen.set(!menuOpen())">
+      @if (menuOpen()) {
+        <svg lucideX [size]="24" aria-hidden="true"></svg>
+      } @else {
+        <svg lucideMenu [size]="24" aria-hidden="true"></svg>
+      }
+    </button>
+    <nav id="primary-nav" aria-label="Navegação principal" [class.is-open]="menuOpen()">
+      @for (link of links; track link.href) {
+        <a [href]="link.href" (click)="closeMenu()">{{ link.label }}</a>
+      }
+    </nav>
+  </div>
+</header>
