@@ -50,5 +50,5 @@ export interface Portfolio {
   experience: Experience[];
   professionalAreas: { title: string; description: string }[];
   education: Education[];
-  contact: { message: string; email: string; linkedin: string; github: string; resume?: string };
+  contact: { message: string; email: string; linkedin: string; github: string; whatsapp: { number: string; message: string }; resume?: string };
 }

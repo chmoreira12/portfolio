@@ -23,7 +23,7 @@
     {
       "id": "backend",
       "label": "Backend",
-      "description": "Construção de APIs, regras de negócio, segurança e persistência.",
+      "description": "Construção de APIs, regras de negócio e persistência.",
       "skills": [
         {
           "name": "Java",
@@ -46,16 +46,8 @@
           "icon": "images/skills/hibernate.svg"
         },
         {
-          "name": "Spring Security",
-          "icon": "images/skills/spring.svg"
-        },
-        {
           "name": "REST",
           "icon": "images/skills/rest.svg"
-        },
-        {
-          "name": "JWT",
-          "icon": "images/skills/jwt.svg"
         }
       ]
     },
@@ -144,6 +136,29 @@
         {
           "name": "JSON",
           "icon": "images/skills/json.svg"
+        }
+      ]
+    },
+    {
+      "id": "seguranca",
+      "label": "Segurança",
+      "description": "Autenticação, autorização e proteção de APIs.",
+      "skills": [
+        {
+          "name": "Spring Security",
+          "icon": "images/skills/spring.svg"
+        },
+        {
+          "name": "JWT",
+          "icon": "images/skills/jwt.svg"
+        },
+        {
+          "name": "Autenticação",
+          "icon": "images/skills/authentication.svg"
+        },
+        {
+          "name": "Controle de acesso",
+          "icon": "images/skills/access-control.svg"
         }
       ]
     },
@@ -285,7 +300,11 @@
     "email": "chmoreira12@gmail.com",
     "linkedin": "https://www.linkedin.com/in/chmoreira12/",
     "github": "https://github.com/chmoreira12",
-    "resume": "curriculo.pdf"
+    "resume": "curriculo.pdf",
+    "whatsapp": {
+      "number": "5521988981412",
+      "message": "Olá, Carlos! Conheci seu portfólio e gostaria de conversar com você."
+    }
   },
   "professionalAreas": [
     {

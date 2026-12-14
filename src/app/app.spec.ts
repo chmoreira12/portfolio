@@ -129,8 +129,12 @@ describe('App', () => {
       if (href.startsWith('#')) {
         expect(href).toMatch(/^#[a-z-]+$/);
       } else {
-        expect(link.closest('#contato')).toBeTruthy();
-        expect(['mailto:' + portfolio.contact.email, portfolio.contact.linkedin, portfolio.contact.github, portfolio.contact.resume].filter(Boolean)).toContain(href);
+        if (link.classList.contains('whatsapp-float')) {
+          expect(href).toBe('https://wa.me/' + portfolio.contact.whatsapp.number + '?text=' + encodeURIComponent(portfolio.contact.whatsapp.message));
+        } else {
+          expect(link.closest('#contato')).toBeTruthy();
+          expect(['mailto:' + portfolio.contact.email, portfolio.contact.linkedin, portfolio.contact.github, portfolio.contact.resume].filter(Boolean)).toContain(href);
+        }
       }
     }
     for (const image of page.querySelectorAll('img')) {
@@ -225,6 +229,39 @@ describe('App', () => {
         expect(image.getAttribute('src')).toBe(skill.icon);
         expect(image.getAttribute('alt')).toBe('');
       });
+    }
+  });
+
+  it('should expose an accessible floating WhatsApp link with the approved number and message', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const page = fixture.nativeElement as HTMLElement;
+    const link = page.querySelector<HTMLAnchorElement>('.whatsapp-float')!;
+    const url = new URL(link.getAttribute('href')!);
+    expect(url.origin).toBe('https://wa.me');
+    expect(url.pathname).toBe('/' + portfolio.contact.whatsapp.number);
+    expect(url.searchParams.get('text')).toBe(portfolio.contact.whatsapp.message);
+    expect(link.getAttribute('target')).toBe('_blank');
+    expect(link.getAttribute('rel')).toContain('noopener');
+    expect(link.getAttribute('rel')).toContain('noreferrer');
+    expect(link.getAttribute('aria-label')).toContain('WhatsApp');
+  });
+
+  it('should show the Security category immediately after Architecture and group its skills', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const page = fixture.nativeElement as HTMLElement;
+    const buttons = Array.from(page.querySelectorAll<HTMLButtonElement>('.category'));
+    const architecture = buttons.findIndex(button => button.textContent?.includes('Arquitetura'));
+    const security = buttons.findIndex(button => button.textContent?.includes('Segurança'));
+    expect(architecture).toBeGreaterThanOrEqual(0);
+    expect(security).toBe(architecture + 1);
+    buttons[security].click();
+    await fixture.whenStable();
+    expect(buttons[security].getAttribute('aria-pressed')).toBe('true');
+    const panel = page.querySelector('#skills-panel')!;
+    for (const skill of ['Spring Security', 'JWT', 'Autenticação', 'Controle de acesso']) {
+      expect(panel.textContent).toContain(skill);
     }
   });
 });
