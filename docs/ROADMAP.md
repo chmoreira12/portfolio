@@ -1,6 +1,6 @@
 # Roadmap
 
-Estado atual: R00–R15 aprovados conforme relato; R16 aprovado visualmente; R17A contatos, currículo e WhatsApp integrados, R17B SEO e verificação de build implementados. Validação integrada da versão final pendente; sem deploy.
+Estado atual: R00–R15 aprovados conforme relato; R16 aprovado visualmente; R17A contatos, currículo e WhatsApp integrados, R17B SEO e verificação de build implementados. Validação integrada R17B aprovada pelo log do proprietário; sem deploy.
 
 | Marco | Escopo | Estado |
 | --- | --- | --- |
@@ -13,11 +13,11 @@ Estado atual: R00–R15 aprovados conforme relato; R16 aprovado visualmente; R17
 | M06 | Experiência, formação e projetos profissionais | R11 técnico aprovado; revisar conteúdo público |
 | M07 | Contatos, currículo, WhatsApp, rodapé e PT-BR/EN | R17A implementado e aprovado visualmente; EN opcional adiado |
 | M08 | Refinamento visual, mobile e microinterações | R16 aprovado visualmente pelo proprietário |
-| M09 | Build, testes, acessibilidade, SEO e performance | R17B implementado; nova validação integrada pendente |
+| M09 | Build, testes, acessibilidade, SEO e performance | R17B validado (18 testes, build e check:build aprovados) |
 | M10 | Publicação, domínio, custo real e validação comercial | Futuro; somente após aprovação |
 
 ## Próxima execução
-Sincronizar R17B; executar npm run validate (40 assets locais, 18 testes previstos, build e verificação estática da saída). Validar download e links no navegador. Depois R17C: infraestrutura Cloudflare, com autorização específica e gate de publicação.
+R17B aprovado tecnicamente. Próximo R17C: infraestrutura Cloudflare, com autorização específica e gate de publicação. Verificar download e contatos no navegador, origem pública e SEO de release antes do deploy.
 
 ## Pendências externas
 - Confirmar visual do retrato original já integrado.
@@ -52,3 +52,8 @@ R16D [22b571c](https://github.com/chmoreira12/portfolio/commit/22b571cd2d5338585
 - noindex, nofollow mantido no HTML da avaliação; não é controle de acesso, não protege o PDF nem arquivos do repositório público. Não bloquear crawl por robots.txt para que buscadores possam ler noindex. Em produção, definir origem HTTPS real, canonical, og:url, imagem de compartilhamento raster com URL absoluta, sitemap e política robots; manter previews não indexáveis, preferencialmente protegidos quando necessário. Considerar X-Robots-Tag: noindex específico para PDF público; decidir antes do deploy. Nenhuma URL de domínio inventada; não prometer ranking ou rich result.
 - scripts/check-build.mjs usa jsdom já presente: confere dist/portfolio/browser/index.html, metadados e consistência do perfil, gate noindex, existência de 40 assets no build, assinatura PDF e bundles JS/CSS locais. npm run validate executa assets, 18 testes previstos, build e check:build. Sem dependências novas, sem alteração visual. Revisão remota estática: 40 assets da origem presentes e JSON-LD consistente. Testes/build reais pendentes.
 - Próximo: proprietário sincroniza e executa npm run validate, confere visual, contatos, WhatsApp e download. R17C infraestrutura apenas após autorização específica; R17D release e validação HTTPS/indexação. Imagem/URL social e SEO de publicação dependem da origem definitiva. Sem deploy.
+
+### R17B — validação integrada aprovada em 2026-12-14
+- Evidência: proprietário forneceu a saída de npm run validate, com 1 arquivo de testes aprovado, 18/18 testes aprovados (21,87 s), build concluído em 6,484 s e check:build OK (metadados, dados estruturados, noindex de avaliação, PDF, 40 recursos locais e 3 bundles referenciados).
+- Build em dist/portfolio; saída estática dist/portfolio/browser confirmada pelo check:build. Bundle inicial main-TACDQ4TR.js 200,49 kB (transferência estimada 51,39 kB), styles-2G5GLOUW.css 8,57 kB (2,41 kB estimados); total 209,06 kB bruto, 53,80 kB transferência estimada. Abaixo do orçamento inicial de alerta de 500 kB; não corresponde ao peso de todos os assets nem a uma medição Lighthouse.
+- R17B aprovado tecnicamente pelo log do proprietário. Próximo R17C: preparar infraestrutura Cloudflare Workers Static Assets e Workers Builds; confirmar autorização antes de provisionamento/conexão/deploy. Domínio, imagem social, canonical e indexação final pendentes. Nenhum deploy realizado.

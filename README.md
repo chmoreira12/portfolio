@@ -44,9 +44,14 @@ npm run validate
 npm start
 ```
 
-O comando integrado verifica 40 recursos locais, executa a suíte de testes (18 casos previstos), gera o build e executa `npm run check:build` para conferir HTML, metadados, dados estruturados, PDF e arquivos estáticos em dist/portfolio/browser. R15 foi aprovado conforme relato anterior; a validação integrada final R17B ainda é pendente. R16 aprovado visualmente, R17A integra contatos, currículo e WhatsApp. Conferir navegador, console, desktop/mobile, teclado, habilidades e links. Sem deploy; noindex de avaliação preservado (não é controle de acesso). URLs canônicas e imagem social serão configuradas quando houver origem pública confirmada. Consulte docs/CONTEXT.md.
+O comando integrado verifica 40 recursos locais, executa a suíte de testes (18 casos previstos), gera o build e executa `npm run check:build` para conferir HTML, metadados, dados estruturados, PDF e arquivos estáticos em dist/portfolio/browser. R15 foi aprovado conforme relato anterior; a validação integrada final R17B foi aprovada pelo log do proprietário em 2026-12-14 (18/18 testes, build e check:build OK). R16 aprovado visualmente, R17A integra contatos, currículo e WhatsApp. Conferir navegador, console, desktop/mobile, teclado, habilidades e links. Sem deploy; noindex de avaliação preservado (não é controle de acesso). URLs canônicas e imagem social serão configuradas quando houver origem pública confirmada. Consulte docs/CONTEXT.md.
 
 ## Publicação planejada
 Cloudflare Workers Static Assets + Workers Builds/GitHub, preview develop e produção main; DigitalOcean como alternativa. Ainda não há deploy. Configuração e confirmação de franquias/termos em R17, após aprovação final e autorização explícita. Ver [DEPLOY.md](docs/DEPLOY.md) e PROJECT.md.
 
 Habilidades: SVGs locais em public/images/skills, com atribuição e licença Devicon. Símbolos conceituais próprios não representam logos oficiais.
+
+### R17B — validação integrada aprovada em 2026-12-14
+- Evidência: proprietário forneceu a saída de npm run validate, com 1 arquivo de testes aprovado, 18/18 testes aprovados (21,87 s), build concluído em 6,484 s e check:build OK (metadados, dados estruturados, noindex de avaliação, PDF, 40 recursos locais e 3 bundles referenciados).
+- Build em dist/portfolio; saída estática dist/portfolio/browser confirmada pelo check:build. Bundle inicial main-TACDQ4TR.js 200,49 kB (transferência estimada 51,39 kB), styles-2G5GLOUW.css 8,57 kB (2,41 kB estimados); total 209,06 kB bruto, 53,80 kB transferência estimada. Abaixo do orçamento inicial de alerta de 500 kB; não corresponde ao peso de todos os assets nem a uma medição Lighthouse.
+- R17B aprovado tecnicamente pelo log do proprietário. Próximo R17C: preparar infraestrutura Cloudflare Workers Static Assets e Workers Builds; confirmar autorização antes de provisionamento/conexão/deploy. Domínio, imagem social, canonical e indexação final pendentes. Nenhum deploy realizado.
