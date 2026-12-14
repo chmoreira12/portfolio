@@ -223,7 +223,14 @@
     {
       "title": "Desenvolvedor de Software",
       "period": "Jul. 2021 — atual",
-      "description": "Desenvolvimento de aplicações corporativas, APIs REST, integrações, testes e interfaces web."
+      "description": "Atuação no desenvolvimento de aplicações corporativas, APIs REST, regras de negócio, integrações de sistemas e interfaces web, com atenção à qualidade e à manutenção.",
+      "organization": "Força Aérea Brasileira",
+      "highlights": [
+        "Java e Spring Boot",
+        "Persistência de dados e segurança",
+        "Testes automatizados e Docker",
+        "Integração de serviços de IA e liderança técnica"
+      ]
     }
   ],
   "education": [
@@ -251,5 +258,19 @@
   "contact": {
     "message": "Informações de contato serão disponibilizadas após a aprovação da versão final.",
     "email": "contato@example.com"
-  }
+  },
+  "professionalAreas": [
+    {
+      "title": "Sistemas corporativos",
+      "description": "Desenvolvimento de aplicações de gestão e digitalização de processos."
+    },
+    {
+      "title": "Soluções com inteligência artificial",
+      "description": "Integração de assistentes virtuais e recursos multimodais."
+    },
+    {
+      "title": "Monitoramento de sistemas",
+      "description": "Aplicações voltadas ao acompanhamento de serviços e ambientes."
+    }
+  ]
 }

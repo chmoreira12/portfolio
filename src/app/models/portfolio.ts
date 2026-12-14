@@ -31,6 +31,8 @@ export interface PersonalProject {
 }
 export interface Experience {
   title: string;
+  organization: string;
+  highlights: string[];
   period: string;
   description: string;
 }
@@ -44,6 +46,7 @@ export interface Portfolio {
   skills: SkillCategory[];
   projects: PersonalProject[];
   experience: Experience[];
+  professionalAreas: { title: string; description: string }[];
   education: Education[];
   contact: { message: string; email: string };
 }

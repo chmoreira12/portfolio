@@ -1,0 +1,48 @@
+<section class="site-section career" id="experiencia" aria-labelledby="career-title">
+  <div class="section-heading">
+    <p class="eyebrow">04 / Experiência &amp; formação</p>
+    <h2 class="section-title" id="career-title">Uma trajetória em evolução.</h2>
+    <p class="muted-text">Experiência prática em desenvolvimento de software e aprendizado contínuo.</p>
+  </div>
+  <div class="career-grid">
+    <div>
+      <h3 class="column-title">Experiência profissional</h3>
+      <div class="timeline">
+        @for (item of experience(); track item.title + item.period) {
+          <article class="timeline-item">
+            <p class="period">{{ item.period }}</p>
+            <h4>{{ item.title }}</h4>
+            <p class="organization">{{ item.organization }}</p>
+            <p class="muted-text description">{{ item.description }}</p>
+            <ul class="highlights">
+              @for (highlight of item.highlights; track highlight) {
+                <li>{{ highlight }}</li>
+              }
+            </ul>
+          </article>
+        }
+      </div>
+      <div class="professional-areas">
+        <h3 class="column-title">Áreas de atuação em projetos profissionais</h3>
+        @for (area of areas(); track area.title) {
+          <article class="area">
+            <h4>{{ area.title }}</h4>
+            <p class="muted-text">{{ area.description }}</p>
+          </article>
+        }
+      </div>
+    </div>
+    <div>
+      <h3 class="column-title">Formação acadêmica e técnica</h3>
+      <div class="education-list">
+        @for (item of education(); track item.title) {
+          <article class="education-item">
+            <p class="period">{{ item.status }}</p>
+            <h4>{{ item.title }}</h4>
+            <p class="muted-text">{{ item.institution }}</p>
+          </article>
+        }
+      </div>
+    </div>
+  </div>
+</section>

@@ -4,10 +4,11 @@ import { Hero } from '../../features/hero/hero';
 import { About } from '../../features/about/about';
 import { Skills } from '../../features/skills/skills';
 import { Projects } from '../../features/projects/projects';
+import { Experience } from '../../features/experience/experience';
 
 @Component({
   selector: 'app-home',
-  imports: [Hero, About, Skills, Projects],
+  imports: [Hero, About, Skills, Projects, Experience],
   templateUrl: './home.html',
 })
 export class Home {
