@@ -17,5 +17,5 @@
 .area h4, .education-item h4 { font-weight: 600; line-height: 1.4; margin-bottom: .35rem; }
 .area p, .education-item .muted-text { font-size: .875rem; }
 .education-list { display: grid; gap: .75rem; }
-.education-item { padding: 1.2rem 1.35rem; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }
+.education-item { overflow-wrap: anywhere; padding: 1.2rem 1.35rem; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }
 @media (max-width: 800px) { .career-grid { grid-template-columns: 1fr; } }
