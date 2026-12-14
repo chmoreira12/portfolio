@@ -14,6 +14,7 @@ export class Navbar {
   protected readonly links = [
     { label: 'Início', href: '#inicio' },
     { label: 'Sobre', href: '#sobre' },
+    { label: 'Habilidades', href: '#habilidades' },
   ];
 
   protected closeMenu(): void {

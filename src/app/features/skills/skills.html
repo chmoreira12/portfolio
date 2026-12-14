@@ -1,0 +1,35 @@
+<section class="site-section skills" id="habilidades" aria-labelledby="skills-title">
+  <div class="section-heading">
+    <p class="eyebrow">02 / Habilidades</p>
+    <h2 class="section-title" id="skills-title">Ferramentas para criar soluções.</h2>
+    <p class="muted-text">Explore as áreas de atuação e as tecnologias que fazem parte do meu trabalho e aprendizado.</p>
+  </div>
+  <div class="skills-layout">
+    <div class="category-list" role="group" aria-label="Categorias de habilidades">
+      @for (category of categories(); track category.id; let index = $index) {
+        <button type="button" class="category" [class.active]="selected()?.id === category.id"
+          [attr.aria-pressed]="selected()?.id === category.id" aria-controls="skills-panel"
+          (click)="select(category.id)">
+          <span class="category-number" aria-hidden="true">0{{ index + 1 }}</span>
+          <span>{{ category.label }}</span>
+          <span class="category-arrow" aria-hidden="true">↗</span>
+        </button>
+      }
+    </div>
+    <div class="surface-panel skill-panel" id="skills-panel" aria-live="polite">
+      @if (selected(); as category) {
+        <p class="eyebrow">Área de atuação</p>
+        <h3>{{ category.label }}</h3>
+        <p class="muted-text">{{ category.description }}</p>
+        <ul class="skill-list">
+          @for (skill of category.skills; track skill.name) {
+            <li>
+              <span class="skill-dot" aria-hidden="true"></span>
+              <div><span>{{ skill.name }}</span>@if (skill.note) { <small>{{ skill.note }}</small> }</div>
+            </li>
+          }
+        </ul>
+      }
+    </div>
+  </div>
+</section>
