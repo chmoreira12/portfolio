@@ -1,17 +1,5 @@
 <main class="site-container" id="conteudo" tabindex="-1">
-  <section class="site-section intro" id="inicio" aria-labelledby="intro-title">
-    <div>
-      <p class="eyebrow">{{ portfolio.profile.role }}</p>
-      <h1 id="intro-title">{{ portfolio.profile.name }}</h1>
-      <p class="muted-text intro-description">{{ portfolio.profile.summary }}</p>
-      <a class="site-button" href="#sobre">Conheça minha atuação</a>
-    </div>
-    <div class="surface-panel intro-panel">
-      <p class="eyebrow">Especialização</p>
-      <p class="panel-title">Backend &amp; Frontend</p>
-      <p class="muted-text">{{ portfolio.profile.focus.join(' · ') }}</p>
-    </div>
-  </section>
+  <app-hero [profile]="portfolio.profile" />
   <section class="site-section overview" id="sobre" aria-labelledby="overview-title">
     <p class="eyebrow">Sobre mim</p>
     <h2 class="section-title" id="overview-title">Tecnologia com propósito.</h2>

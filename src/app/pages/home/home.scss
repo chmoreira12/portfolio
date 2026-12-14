@@ -1,7 +1,1 @@
-.intro { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; gap: var(--spacing-3xl); min-height: 70vh; }
-h1 { margin-block: var(--spacing-lg); font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.08; font-weight: 600; letter-spacing: -.05em; }
-.intro-description { max-width: 38rem; margin-bottom: var(--spacing-2xl); }
-.intro-panel { padding: var(--spacing-2xl); }
-.panel-title { margin-block: var(--spacing-md); font-size: var(--font-size-xl); font-weight: 600; }
 .overview { border-top: 1px solid var(--color-border); }
-@media (max-width: 760px) { .intro { grid-template-columns: 1fr; min-height: auto; gap: var(--spacing-2xl); } }

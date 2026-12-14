@@ -1,8 +1,10 @@
 import { Component } from '@angular/core';
 import { portfolio } from '../../data/portfolio';
+import { Hero } from '../../features/hero/hero';
 
 @Component({
   selector: 'app-home',
+  imports: [Hero],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })

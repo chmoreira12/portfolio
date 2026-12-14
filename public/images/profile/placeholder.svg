@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 600">
+  <rect width="520" height="600" fill="#151b23"/>
+  <rect x="24" y="24" width="472" height="552" rx="12" fill="none" stroke="#28323d"/>
+  <path d="M24 420H496M24 180H496M260 24V576" stroke="#28323d" stroke-dasharray="3 10"/>
+  <circle cx="260" cy="250" r="70" fill="none" stroke="#91b0bd" stroke-opacity=".25"/>
+  <path d="M135 434a125 125 0 0 1 250 0" fill="none" stroke="#91b0bd" stroke-opacity=".25"/>
+  <text x="260" y="515" font-family="system-ui,sans-serif" font-size="16" letter-spacing="3" text-anchor="middle" fill="#9da9b6">FOTO PROFISSIONAL</text>
+</svg>

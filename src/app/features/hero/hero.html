@@ -1,0 +1,25 @@
+<section class="site-section hero" id="inicio" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <p class="eyebrow role"><span aria-hidden="true"></span>{{ profile().role }}</p>
+    <h1 id="hero-title">{{ profile().name }}<span>.</span></h1>
+    <p class="headline">{{ profile().headline }}</p>
+    <p class="muted-text summary">{{ profile().summary }}</p>
+    <ul class="stack" aria-label="Tecnologias em destaque">
+      @for (technology of profile().focus; track technology) {
+        <li>{{ technology }}</li>
+      }
+    </ul>
+    <a class="site-button" href="#sobre">
+      Conheça minha atuação
+      <svg lucideArrowDown [size]="17" aria-hidden="true"></svg>
+    </a>
+    <p class="location muted-text"><svg lucideMapPin [size]="16" aria-hidden="true"></svg>{{ profile().location }}</p>
+  </div>
+  <figure class="portrait">
+    <img [src]="profile().portrait" [alt]="profile().portrait.endsWith('placeholder.svg') ? 'Espaço reservado para foto profissional' : 'Retrato profissional de ' + profile().name" width="520" height="600" fetchpriority="high">
+    <figcaption>
+      <span class="eyebrow">Engenharia de software</span>
+      <span>Backend &amp; Frontend</span>
+    </figcaption>
+  </figure>
+</section>
