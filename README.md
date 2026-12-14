@@ -1,7 +1,7 @@
 # portfolio
 Professional Full Stack Developer Portfolio
 
-Portfólio profissional Full Stack desenvolvido como projeto de mentoria Angular, com implementação local no IntelliJ e documentação versionada. A V1 será avaliada localmente antes de publicação.
+Portfólio profissional Full Stack desenvolvido como projeto Angular com documentação versionada, implementação direta no GitHub pelo ChatGPT a partir de R03A e validação local no IntelliJ. A V1 será avaliada localmente antes de publicação.
 
 ## Documentação e continuidade
 - [AGENTS.md](AGENTS.md) — regras do projeto e responsabilidades.
@@ -12,7 +12,7 @@ Portfólio profissional Full Stack desenvolvido como projeto de mentoria Angular
 - [PROJECT.md](docs/PROJECT.md) — escopo, stack e requisitos.
 - [DESIGN-SYSTEM.md](docs/DESIGN-SYSTEM.md) — identidade visual e interação.
 
-Para retomar: informe ao ChatGPT o repositório e diga “Atualiza o contexto”. O proprietário implementa e envia código; o mentor revisa e mantém a documentação no GitHub. Consulte o HANDOFF para evitar conflitos entre commits remotos de docs e código local.
+Para retomar: informe ao ChatGPT o repositório e diga “Atualiza o contexto”. O ChatGPT implementa código e documentação diretamente no GitHub; o proprietário sincroniza e valida localmente. Consulte o HANDOFF para evitar conflitos entre commits remotos de docs e código local.
 
 ## Stack atual
 Angular 22.x, TypeScript 6.0.x, SCSS, Tailwind CSS ^4.3.5, @tailwindcss/postcss ^4.3.5, PostCSS ^8.5.35 e @lucide/angular ^1.91.0. Versões declaradas em package.json; lockfile registra resolução. R02 validado visualmente (Tailwind e Lucide), 2 testes aprovados e build de produção. [Commit R02](https://github.com/chmoreira12/portfolio/commit/68d71d403816da8b4afbb2f9aef076d64f7e4b3c).

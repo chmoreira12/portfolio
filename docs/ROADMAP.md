@@ -1,6 +1,6 @@
 # Roadmap
 
-Estado atual: R01 e R02 concluídos, ambiente Angular/Tailwind/Lucide validado localmente e commits remotos conferidos. M01 concluído. A V1 completa permanece a meta, mas será construída manualmente com o proprietário no IntelliJ, um subpasso por vez. O [ROTEIRO.md](ROTEIRO.md) detalha os checkpoints Rxx; o [HANDOFF.md](HANDOFF.md) define a mentoria e a sincronização. O proprietário valida, commita e envia código; o mentor revisa e atualiza docs no GitHub antes de avançar. A avaliação visual final ocorre após a V1, com validações intermediárias.
+Estado atual: R01 e R02 concluídos, ambiente Angular/Tailwind/Lucide validado localmente e commits remotos conferidos. M01 concluído. A V1 completa permanece a meta; desde R03A, ChatGPT implementa diretamente no GitHub e o proprietário valida localmente. O [ROTEIRO.md](ROTEIRO.md) detalha os checkpoints Rxx; o [HANDOFF.md](HANDOFF.md) define a mentoria e a sincronização. O ChatGPT commita código e documentação; o proprietário sincroniza e valida antes de avançar. A avaliação visual final ocorre após a V1, com validações intermediárias.
 
 | Marco | Escopo | Estado |
 | --- | --- | --- |
@@ -27,4 +27,4 @@ R02 concluído: [68d71d4](https://github.com/chmoreira12/portfolio/commit/68d71d
 - Hospedagem inicial escolhida: Cloudflare Workers Static Assets + Workers Builds; preview develop e produção main em R17. DigitalOcean alternativa. Definir domínio, confirmar custos/limites/termos e autorizar deploy somente após aprovação visual. Ver PROJECT.md.
 
 ## Atualização
-A cada checkpoint, o proprietário valida, commita e faz push de código. O mentor verifica o commit e registra o diário de implementação e estado, data, evidência (commit, comando/teste) e pendências em CONTEXT.md, por meio de commits docs separados. Sincronizar clone antes de avançar conforme HANDOFF. Registrar também pausas dentro de uma etapa em CONTEXT. Não marcar concluído por intenção. Após feedback, registrar mudanças de escopo e nova prioridade.
+A cada checkpoint, o ChatGPT implementa e commita código, e o proprietário sincroniza e valida. O ChatGPT registra o diário de implementação e estado, data, evidência (commit, comando/teste) e pendências em CONTEXT.md, por meio de commits docs separados. Sincronizar clone antes de avançar conforme HANDOFF. Registrar também pausas dentro de uma etapa em CONTEXT. Não marcar concluído por intenção. Após feedback, registrar mudanças de escopo e nova prioridade.

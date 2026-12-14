@@ -4,18 +4,14 @@ Este é o guia pedagógico e o registro cronológico da construção do projeto.
 
 Objetivo: o proprietário deve conseguir reconstruir o raciocínio técnico a partir deste roteiro e do histórico Git, mesmo após receber a V1 completa. Cada etapa abaixo é uma unidade de estudo e um checkpoint de commit. O estado atualizado de cada etapa consta no diário e no ROADMAP.md. A ordem é intencional; adaptações justificadas devem ser registradas, nunca ocultadas.
 
-## Protocolo obrigatório de execução — mentoria manual
+## Protocolo obrigatório — implementação direta desde R03A
 
-Desde 2026-12-13, seguir [HANDOFF.md](HANDOFF.md). A meta permanece a V1 completa, mas a construção é incremental no IntelliJ do proprietário, sem Codex por padrão.
-
-1. Mentor lê AGENTS.md, HANDOFF.md, PROJECT.md, DESIGN-SYSTEM.md, ROADMAP.md e CONTEXT.md, consulta histórico e identifica checkpoint e subpasso atual.
-2. Mentor orienta um subpasso pequeno por vez, com explicação dos conceitos, comandos, arquivos e resultado esperado. Proprietário implementa e relata o resultado; aguardar confirmação antes de avançar.
-3. Ao concluir o checkpoint, orientar revisão de diff, staging explícito, build e testes disponíveis no ambiente local. Registrar resultados relatados e limitações sem atribuí-los ao agente. Não confundir verificação estática com teste no navegador.
-4. Mentor indica o commit Rxx após validação; proprietário realiza commit local e push. Mentor verifica o SHA, código e diff no GitHub. Se houver problemas, orientar correção adicional sem reescrever o histórico.
-5. Mentor atualiza diretamente este diário com comandos efetivamente realizados, arquivos, explicações, erros/correções, validação, como reproduzir e o que estudar. Referenciar SHA real do commit de implementação. Atualizar CONTEXT e ROADMAP. Código e documentação ficam em commits separados intencionalmente. Se a sessão parar antes do checkpoint, registrar subpasso e evidências em CONTEXT sem marcar a etapa concluída.
-6. Após atualização remota de docs, orientar git status e git pull --ff-only origin main quando o clone estiver limpo na main. Se houver divergência, seguir HANDOFF sem reset/rebase/force-push. Só iniciar próximo incremento após sincronização quando necessária.
-
-Não juntar toda a V1 em um commit; não criar commits vazios, retrospectivos ou squash/amend/rebase do histórico de estudo. Não incluir segredos, node_modules ou dist. A autorização do mentor para commits diretos é restrita à documentação; o proprietário executa commits de código. Não fazer deploy nem publicar sem autorização. As etapas e mensagens Rxx abaixo permanecem válidas.
+Até R03A, o proprietário implementou manualmente no IntelliJ com orientação do ChatGPT. Em 2026-12-14 autorizou implementação direta pelo ChatGPT no GitHub, para acelerar publicação e estudar depois. Ver HANDOFF.md.
+1. Ler documentação e conferir main, checkpoint e evidências; não sobrescrever alterações locais.
+2. Implementar por checkpoints coerentes, com commits de código Rxx e documentação separada. Manter diário técnico para estudo posterior.
+3. Orientar proprietário a sincronizar com git pull --ff-only origin main (árvore limpa), executar testes/build e validar visualmente conforme etapa. Não confundir revisão estática com execução.
+4. Corrigir falhas com novos commits. Registrar resultados reais, SHA, decisões, limitações e próximo passo em ROTEIRO, CONTEXT e ROADMAP. Não marcar checkpoint concluído antes de validação.
+5. Preservar histórico (sem squash, reset destrutivo, amend ou force-push). Não incluir segredos, node_modules ou dist. Não fazer deploy sem autorização.
 
 ## Sequência planejada
 

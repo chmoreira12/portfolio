@@ -1,46 +1,26 @@
-# Guia de retomada — mentoria do portfólio
+# Guia de retomada — portfólio
 
-Última atualização: 2026-12-13.
+Última atualização: 2026-12-14.
 Repositório público: https://github.com/chmoreira12/portfolio
 Branch de referência: main.
 
-## Comece aqui em uma nova conversa
-O proprietário é Carlos Henrique da Silva Moreira. Este projeto é seu portfólio profissional Full Stack e um laboratório de aprendizado Angular. A primeira versão será avaliada localmente antes de qualquer publicação. O método atual é mentoria manual no ChatGPT, sem Codex por padrão.
+## Método vigente
+A partir do commit R03A (2bdc2f6), Carlos autorizou o ChatGPT a implementar diretamente código e documentação no GitHub. O objetivo imediato é finalizar e publicar o portfólio após avaliação; aprofundamento teórico fica para depois. A mentoria manual foi o método de R01–R03A e permanece registrada no diário. Não usar Codex por padrão.
 
-1. Acesse o repositório indicado usando a integração GitHub autorizada quando disponível (leitura pública também possível); não trate a memória do chat como fonte de verdade.
-2. Leia AGENTS.md, este HANDOFF.md, CONTEXT.md, ROADMAP.md, ROTEIRO.md (incluindo diário) e PROJECT.md e DESIGN-SYSTEM.md para requisitos e identidade visual. Confira README.md, commits recentes e os arquivos de código relevantes à etapa, se existirem.
-3. Compare o estado registrado com a branch main; identifique último commit pedagógico Rxx, checkpoint atual, subpasso, evidências de execução, pendências e próximo comando/arquivo. Se houver divergência, explique e corrija a documentação com fatos verificados, sem alterar o código.
-4. Resuma brevemente o contexto e continue exatamente do subpasso indicado. Não reinicie a aplicação, não repita passos já confirmados, não pule etapas e não solicite novamente dados já registrados.
-5. Caso haja alterações locais ainda não enviadas ou resultados de terminal desconhecidos, peça somente a evidência necessária. Não presuma que o GitHub reflete o computador do proprietário. Se não houver acesso ao repo, peça os arquivos relevantes ou a saída de git status/log, sem inventar progresso.
+## Retomada
+1. Ler AGENTS.md, CONTEXT.md, ROTEIRO.md (diário), ROADMAP.md, PROJECT.md, DESIGN-SYSTEM.md e README.md; conferir main, histórico e arquivos relevantes usando integração GitHub.
+2. Distinguir trabalho local relatado, código remoto, testes efetivamente executados e tarefas planejadas. Não reiniciar etapas nem inventar acesso/progresso. Identificar próximo checkpoint.
+3. ChatGPT implementa código e docs por etapas, commits Rxx separados por responsabilidade e diário pedagógico atualizado. Conferir o head antes de gravar; preservar alterações do proprietário.
+4. Proprietário valida no IntelliJ/Ubuntu após sincronização, com comandos objetivos (testes, build, navegador). Corrigir falhas em novos commits. Não declarar validação sem evidência. Após validação, atualizar estado e continuar.
+5. Não publicar sem aceite e autorização do proprietário. Configurar Cloudflare, preview develop e produção main somente na etapa R17.
 
-O clone HTTPS público dispensa autenticação de leitura; push ainda exige autenticação autorizada. Não registrar tokens ou chaves na documentação. Como o histórico é público, não incluir dados pessoais não autorizados nem detalhes institucionais restritos.
-
-## Divisão de responsabilidades
-- ChatGPT: mentor; explica conceitos e decisões, envia comandos/código com caminhos exatos, ajuda a depurar, indica quando commitar, confere commits e código no GitHub após push. Pode escrever diretamente no repo **somente documentação** (AGENTS.md, README.md e docs/), conforme autorização do proprietário. Não modificar código, iniciar Angular, criar commit de implementação, fazer deploy ou push de código em nome do proprietário neste modo.
-- Proprietário: executa comandos no terminal Ubuntu, cria/edita código no IntelliJ local, testa e relata resultados, faz commits de implementação e push quando orientado.
-- Codex: não usar por padrão. Se o proprietário decidir mudar o método, registrar antes a nova decisão e suas permissões.
-
-## Fluxo de cada checkpoint
-1. Mentor indica um subpasso pequeno: objetivo, conceito, comandos/caminhos e comportamento esperado. Aguardar retorno do proprietário.
-2. Proprietário executa; mentor esclarece dúvidas e corrige problemas antes de avançar. Explicar o porquê do código, sem despejar a V1 inteira.
-3. Após concluir Rxx, orientar validação local e inspeção do diff, git status e arquivos a incluir. Só indicar commit quando a etapa estiver validada; registrar limitações de teste quando existirem.
-4. Proprietário faz commit com mensagem do ROTEIRO e push; informa sucesso ou envia saída de erro. Mentor consulta o commit e revisa código/diff na branch real. Se houver problemas, orientar correção com commit adicional, sem reescrever histórico.
-5. Mentor atualiza diretamente ROTEIRO (diário real), CONTEXT (estado e próximo subpasso), ROADMAP (status do marco) e HANDOFF (se houver mudança de procedimento). Referenciar o SHA do commit de código; commits de docs separados são deliberados neste método.
-6. Antes de iniciar nova etapa de código, sincronizar a cópia local com os commits de documentação do GitHub (ver abaixo). Avançar somente após confirmação da validação e da sincronização quando necessária.
-
-## Sincronização Git (importante: dois autores)
-Preferir que o mentor escreva documentação remota após o push de código e antes do próximo incremento, para evitar divergência. Quando precisar registrar uma pausa no meio de uma etapa, avisar que houve commit remoto e orientar sincronização antes do próximo push.
-- Com árvore de trabalho limpa e branch main atual: executar `git status` e `git pull --ff-only origin main`; confirmar `git status` novamente.
-- Se houver alterações locais, commits não enviados, branch diferente ou falha de fast-forward: não executar reset, force-push, rebase, stash ou merge automaticamente. Pedir `git status`, `git branch --show-current` e `git log --oneline --graph --decorate --all -12`; orientar resolução segura conforme o estado. Nunca perder código local.
-- Evitar `git add .` sem antes revisar arquivos e ignorados; orientar staging explícito quando adequado.
-- Preservar commits de estudo. Não squashar, amendar ou reescrever histórico. Commits docs usam prefixo docs: e não substituem commits Rxx de implementação.
+## Sincronização segura (dois autores)
+- Proprietário deve manter alterações locais enviadas antes de o ChatGPT alterar os mesmos arquivos. Com main limpa: git status, git pull --ff-only origin main e git status. Se houver alterações locais ou divergência, não sobrescrever; solicitar evidências e reconciliar com segurança.
+- Não fazer reset, force-push, amend, rebase, squash ou stash automaticamente. Commits de código e documentação separados; não criar commits artificiais. Não registrar chaves, tokens ou dados não autorizados no repo público.
+- Usar npm ci quando necessário, executar npm test -- --watch=false, npm run build e npm start conforme a etapa; registrar saídas e evidências reais.
+- ChatGPT avisa sempre que publicar commits remotos e indica o próximo comando. Se execução independente não for possível, declarar revisão estática e aguardar validação local.
 
 ## Comando de retomada
-O proprietário pode abrir um novo chat e enviar:
+> Atualiza o contexto do projeto portfólio: https://github.com/chmoreira12/portfolio. Leia AGENTS.md e docs/HANDOFF.md, CONTEXT.md, ROADMAP.md, ROTEIRO.md, PROJECT.md e DESIGN-SYSTEM.md. Confira a main e continue do checkpoint registrado. Você implementa diretamente no GitHub, eu sincronizo e valido localmente. Prioridade: finalizar e publicar após aprovação.
 
-> Atualiza o contexto do projeto portfólio: https://github.com/chmoreira12/portfolio. Leia AGENTS.md, docs/HANDOFF.md, docs/CONTEXT.md, docs/ROADMAP.md, docs/ROTEIRO.md, docs/PROJECT.md e docs/DESIGN-SYSTEM.md; confira o histórico e o código atual. Continue nossa mentoria manual no IntelliJ, um subpasso por vez, do ponto registrado. Eu implemento, testo, faço commit e push; você revisa o GitHub e atualiza a documentação diretamente no repo.
-
-O comando curto “Atualiza o contexto”, quando o projeto estiver identificado, tem a mesma finalidade. Não é uma automação em segundo plano: a consulta e atualização ocorrem na conversa, com acesso disponível.
-
-## Estado dinâmico
-Consultar CONTEXT.md (fonte do próximo subpasso) e o diário de ROTEIRO.md; não duplicar todo o status aqui. Atualizar esses arquivos também em pausas relevantes, distinguindo código remoto, progresso local relatado e tarefas apenas planejadas.
+Consultar CONTEXT.md para estado dinâmico. Não há trabalho em segundo plano.
