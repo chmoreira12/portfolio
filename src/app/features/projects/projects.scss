@@ -35,8 +35,8 @@ h3 { overflow-wrap: anywhere; font-size: var(--font-size-xl); font-weight: 600; 
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .project-card:hover {
-    border-color: var(--color-primary);
-    box-shadow: 0 16px 36px #0004;
+    border-color: var(--color-border-hover);
+    box-shadow: var(--shadow-glow);
   }
   .project-card:hover .project-content { transform: translateY(-12px); box-shadow: 0 12px 0 var(--color-surface); }
   .project-card:hover .project-visual img { transform: scale(1.035); }

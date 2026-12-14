@@ -23,7 +23,7 @@
         <p class="muted-text">{{ category.description }}</p>
         <ul class="skill-list">
           @for (skill of category.skills; track skill.name) {
-            <li>
+            <li class="lift-surface">
               <span class="skill-dot" aria-hidden="true"></span>
               <div><span>{{ skill.name }}</span>@if (skill.note) { <small>{{ skill.note }}</small> }</div>
             </li>

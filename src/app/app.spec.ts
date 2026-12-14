@@ -165,4 +165,17 @@ describe('App', () => {
     expect(page.querySelector('.wordmark')?.getAttribute('aria-label')).toBe(portfolio.profile.name + ', início');
     expect(page.querySelector('#hero-title')?.textContent?.trim()).toBe('Carlos Henrique.');
   });
+
+  it('should apply decorative lift to individual about, skill and education items without fake actions', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const page = fixture.nativeElement as HTMLElement;
+    expect(page.querySelectorAll('.principle.lift-surface').length).toBe(portfolio.profile.principles.length);
+    expect(page.querySelectorAll('.education-item.lift-surface').length).toBe(portfolio.education.length);
+    expect(page.querySelectorAll('.skill-list li.lift-surface').length).toBe(portfolio.skills[0].skills.length);
+    for (const item of page.querySelectorAll('.lift-surface')) {
+      expect(item.hasAttribute('tabindex')).toBe(false);
+      expect(item.querySelector('a, button')).toBeNull();
+    }
+  });
 });

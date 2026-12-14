@@ -50,10 +50,34 @@
   font-weight: var(--font-weight-semibold);
   text-decoration: none;
   transition: background-color var(--transition-duration) var(--transition-easing),
-    color var(--transition-duration) var(--transition-easing);
+    color var(--transition-duration) var(--transition-easing),
+    box-shadow var(--transition-duration) var(--transition-easing);
 
   &:hover {
     background: transparent;
     color: var(--color-primary);
+    box-shadow: 0 0 20px #77b8dc16;
+  }
+}
+
+// Decorative interaction: no click affordance or hidden content.
+.lift-surface {
+  transition: transform var(--transition-duration) var(--transition-easing),
+    background-color var(--transition-duration) var(--transition-easing),
+    border-color var(--transition-duration) var(--transition-easing),
+    box-shadow var(--transition-duration) var(--transition-easing);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lift-surface:hover {
+    background-color: var(--color-surface-hover);
+    border-color: var(--color-border-hover);
+    box-shadow: var(--shadow-glow);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .lift-surface:hover {
+    transform: translateY(var(--lift-distance, -4px));
   }
 }
