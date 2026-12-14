@@ -15,9 +15,9 @@ Construir o portfólio profissional de Carlos Henrique da Silva Moreira, com pos
 - Preferir componentes pequenos, sem duplicação, dados fora dos templates, tokens CSS centralizados e sem dependências supérfluas. Evitar arquitetura cerimonial.
 - HTML semântico, navegação por teclado, foco visível, contraste adequado, textos alternativos, respeito a prefers-reduced-motion. Não depender exclusivamente de hover.
 - PT-BR padrão; EN como segunda opção prevista. Se implementado, traduzir conteúdo, navegação e acessibilidade, sem mistura de idiomas.
-- Não inventar experiências, tecnologias dominadas, links, métricas, datas ou resultados. Não inserir dados reais de contato nesta versão; usar placeholders explicitamente fictícios. Não incorporar currículo original nem dados institucionais restritos.
+- Não inventar experiências, tecnologias dominadas, links, métricas, datas ou resultados. Dados reais somente após autorização explícita. R17A autorizou e-mail, LinkedIn, GitHub, WhatsApp e currículo original; preservar conteúdo e não ampliar divulgação de dados institucionais restritos.
 - Imagens locais, autorizadas ou ilustrações próprias; não hotlinkar. Identificar imagens conceituais e não simular screenshots reais. Preservar a foto de perfil original.
-- Cards de projetos sem navegação externa nesta V1. Sem href="#" ou falsas ações; links internos para seções são permitidos. Não adicionar links externos ativos nem formulário que finja enviar mensagens.
+- Cards de projetos sem navegação externa nesta V1. Sem href="#" ou falsas ações; links internos para seções são permitidos. Links de contato expressamente aprovados em R17A e download local são permitidos; não adicionar outros links externos ativos nem formulário que finja enviar mensagens.
 - Sem deploy, compra de domínio, serviços pagos ou publicação de dados sem autorização.
 
 ## Fluxo atual — implementação direta com validação do proprietário (desde 2026-12-14)

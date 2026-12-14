@@ -1,6 +1,6 @@
 # Roadmap
 
-Estado atual: R00–R15 implementados e tecnicamente validados conforme relato anterior. R16A–C refinamento visual implementado, nova validação pendente; sem deploy. Ver CONTEXT, ROTEIRO e DEPLOY.
+Estado atual: R00–R15 aprovados conforme relato; R16 aprovado visualmente; R17A contatos, currículo e WhatsApp integrados, R17B SEO e verificação de build implementados. Validação integrada da versão final pendente; sem deploy.
 
 | Marco | Escopo | Estado |
 | --- | --- | --- |
@@ -11,18 +11,18 @@ Estado atual: R00–R15 implementados e tecnicamente validados conforme relato a
 | M04 | Sobre e habilidades interativas | R07–R08 técnico aprovado conforme relato |
 | M05 | Vitrine com Portal do Colaborador, LagoaService, BidManager, ilustrações e hover | R09–R10 técnico aprovado conforme relato |
 | M06 | Experiência, formação e projetos profissionais | R11 técnico aprovado; revisar conteúdo público |
-| M07 | Contato fictício, rodapé e preparação PT-BR/EN | R12 técnico aprovado; contato definitivo pendente, EN opcional adiado |
-| M08 | Refinamento visual, mobile e microinterações | R13 técnico aprovado; revisão visual final pendente |
-| M09 | Build, testes, acessibilidade, SEO e performance | R14–R15 técnico aprovado conforme relato; auditoria visual/teclado não comprovada |
+| M07 | Contatos, currículo, WhatsApp, rodapé e PT-BR/EN | R17A implementado e aprovado visualmente; EN opcional adiado |
+| M08 | Refinamento visual, mobile e microinterações | R16 aprovado visualmente pelo proprietário |
+| M09 | Build, testes, acessibilidade, SEO e performance | R17B implementado; nova validação integrada pendente |
 | M10 | Publicação, domínio, custo real e validação comercial | Futuro; somente após aprovação |
 
 ## Próxima execução
-R16E implementado: perfil e habilidades unificados, ícones locais. Sincronizar, npm run validate (37 recursos, 16 testes esperados), npm start, revisar desktop/mobile e conteúdo público. R17 somente após autorização explícita.
+Sincronizar R17B; executar npm run validate (40 assets locais, 18 testes previstos, build e verificação estática da saída). Validar download e links no navegador. Depois R17C: infraestrutura Cloudflare, com autorização específica e gate de publicação.
 
 ## Pendências externas
 - Confirmar visual do retrato original já integrado.
-- Validar contatos e links antes de ativá-los; obter currículo autorizado para download.
-- Confirmar autorização para divulgar projetos/métricas institucionais.
+- Contatos e currículo autorizados e ativos no código; confirmar funcionamento no navegador antes do deploy.
+- Currículo original autorizado para download; conferir autorização institucional dos detalhes antes de liberar o site.
 - Avaliar se tradução EN será incluída já na V1 ou no refinamento; manter estrutura preparada.
 - Hospedagem inicial escolhida: Cloudflare Workers Static Assets + Workers Builds; preview develop e produção main em R17. DigitalOcean alternativa. Definir domínio, confirmar custos/limites/termos e autorizar deploy somente após aprovação visual. Ver PROJECT.md.
 
@@ -46,3 +46,9 @@ R16D [22b571c](https://github.com/chmoreira12/portfolio/commit/22b571cd2d5338585
 - Commit `ff19cfb`: botão WhatsApp fixo, canto inferior direito, responsivo, mensagem pré-preenchida, número do currículo autorizado pelo proprietário, link wa.me gerado a partir do JSON e encodeURIComponent. Ícone SVG próprio, verde com contraste escuro, tooltip no hover/foco, movimento reduzido respeitado, sem scripts de terceiros. Número público no link; mensagem só enviada pelo visitante se ele confirmar no WhatsApp.
 - Categoria Segurança após Arquitetura; Spring Security e JWT movidos de Backend, Autenticação e Controle de acesso acrescentados com base no currículo. Dois pictogramas SVG próprios. 36 habilidades, 7 categorias; 33 ícones distintos.
 - Dois testes novos e lista de destinos permitidos atualizada. 40 recursos locais presentes e não vazios na árvore Git; 18 testes previstos. Execução Angular e conferência visual/WhatsApp no navegador pendentes. Sem deploy. Próxima etapa: R17B SEO e qualidade final.
+
+### R17B — SEO e validação de saída estática (implementado; aceite pendente)
+- Commit `8617f64`: title com nome/Full Stack Java e Angular; descrição de 146 caracteres; autor, Open Graph (tipo, locale, site_name, title, description), Twitter Card textual e JSON-LD ProfilePage/Person com dados já aprovados. Noscript com apresentação, e-mail e download do currículo. Metadados no HTML inicial, não dependem da execução do Angular.
+- noindex, nofollow mantido no HTML da avaliação; não é controle de acesso, não protege o PDF nem arquivos do repositório público. Não bloquear crawl por robots.txt para que buscadores possam ler noindex. Em produção, definir origem HTTPS real, canonical, og:url, imagem de compartilhamento raster com URL absoluta, sitemap e política robots; manter previews não indexáveis, preferencialmente protegidos quando necessário. Considerar X-Robots-Tag: noindex específico para PDF público; decidir antes do deploy. Nenhuma URL de domínio inventada; não prometer ranking ou rich result.
+- scripts/check-build.mjs usa jsdom já presente: confere dist/portfolio/browser/index.html, metadados e consistência do perfil, gate noindex, existência de 40 assets no build, assinatura PDF e bundles JS/CSS locais. npm run validate executa assets, 18 testes previstos, build e check:build. Sem dependências novas, sem alteração visual. Revisão remota estática: 40 assets da origem presentes e JSON-LD consistente. Testes/build reais pendentes.
+- Próximo: proprietário sincroniza e executa npm run validate, confere visual, contatos, WhatsApp e download. R17C infraestrutura apenas após autorização específica; R17D release e validação HTTPS/indexação. Imagem/URL social e SEO de publicação dependem da origem definitiva. Sem deploy.

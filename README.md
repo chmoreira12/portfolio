@@ -44,7 +44,7 @@ npm run validate
 npm start
 ```
 
-O primeiro comando verifica 37 recursos locais (36 imagens e licença), executa a suíte de testes (16 casos esperados) e gera o build. Em 2026-12-14, o proprietário confirmou aprovação do comando; logs detalhados não fornecidos. Reexecutar após alterações. Conferir navegador e console, desktop e mobile, navegação, teclado, habilidades, cards e contato. Foto original integrada e refinamento visual R16A–E implementado; nova validação pendente; contatos demonstrativos, EN opcional adiado. Não há deploy e a versão mantém noindex para avaliação (não é controle de acesso). Consulte docs/CONTEXT.md.
+O comando integrado verifica 40 recursos locais, executa a suíte de testes (18 casos previstos), gera o build e executa `npm run check:build` para conferir HTML, metadados, dados estruturados, PDF e arquivos estáticos em dist/portfolio/browser. R15 foi aprovado conforme relato anterior; a validação integrada final R17B ainda é pendente. R16 aprovado visualmente, R17A integra contatos, currículo e WhatsApp. Conferir navegador, console, desktop/mobile, teclado, habilidades e links. Sem deploy; noindex de avaliação preservado (não é controle de acesso). URLs canônicas e imagem social serão configuradas quando houver origem pública confirmada. Consulte docs/CONTEXT.md.
 
 ## Publicação planejada
 Cloudflare Workers Static Assets + Workers Builds/GitHub, preview develop e produção main; DigitalOcean como alternativa. Ainda não há deploy. Configuração e confirmação de franquias/termos em R17, após aprovação final e autorização explícita. Ver [DEPLOY.md](docs/DEPLOY.md) e PROJECT.md.
