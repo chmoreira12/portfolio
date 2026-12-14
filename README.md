@@ -44,7 +44,9 @@ npm run validate
 npm start
 ```
 
-O primeiro comando verifica cinco assets locais, executa a suíte de testes (14 casos esperados) e gera o build. Em 2026-12-14, o proprietário confirmou aprovação do comando; logs detalhados não fornecidos. Reexecutar após alterações. Conferir navegador e console, desktop e mobile, navegação, teclado, habilidades, cards e contato. Foto original integrada e refinamento visual R16A–C implementado; nova validação pendente; contatos demonstrativos, EN opcional adiado. Não há deploy e a versão mantém noindex para avaliação (não é controle de acesso). Consulte docs/CONTEXT.md.
+O primeiro comando verifica 37 recursos locais (36 imagens e licença), executa a suíte de testes (16 casos esperados) e gera o build. Em 2026-12-14, o proprietário confirmou aprovação do comando; logs detalhados não fornecidos. Reexecutar após alterações. Conferir navegador e console, desktop e mobile, navegação, teclado, habilidades, cards e contato. Foto original integrada e refinamento visual R16A–E implementado; nova validação pendente; contatos demonstrativos, EN opcional adiado. Não há deploy e a versão mantém noindex para avaliação (não é controle de acesso). Consulte docs/CONTEXT.md.
 
 ## Publicação planejada
 Cloudflare Workers Static Assets + Workers Builds/GitHub, preview develop e produção main; DigitalOcean como alternativa. Ainda não há deploy. Configuração e confirmação de franquias/termos em R17, após aprovação final e autorização explícita. Ver [DEPLOY.md](docs/DEPLOY.md) e PROJECT.md.
+
+Habilidades: SVGs locais em public/images/skills, com atribuição e licença Devicon. Símbolos conceituais próprios não representam logos oficiais.

@@ -36,3 +36,5 @@ Em 2026-12-14, documentação oficial confirma requisições a assets estáticos
 - Limites: https://developers.cloudflare.com/workers/ci-cd/builds/limits-and-pricing/
 
 R16A–C alterou identidade e acabamento; revalidar código e visual antes do gate de release. Nome de exibição Carlos Henrique Moreira. Não inferir domínio do e-mail chmoreira12.
+
+R16E: perfil e habilidades unificados. Revalidar com npm run validate (37 recursos locais e 16 testes previstos) antes do aceite.

@@ -17,7 +17,7 @@ Estado atual: R00–R15 implementados e tecnicamente validados conforme relato a
 | M10 | Publicação, domínio, custo real e validação comercial | Futuro; somente após aprovação |
 
 ## Próxima execução
-R16A–C: R16A [e39f4ab](https://github.com/chmoreira12/portfolio/commit/e39f4abe4cfbb54992d465a4ba64b8f69bb64326); R16B [d380a25](https://github.com/chmoreira12/portfolio/commit/d380a25f7819c02edba2eb78e7a5f6a0f4c11b72); R16C [af24f91](https://github.com/chmoreira12/portfolio/commit/af24f9105eab414f65c142830d1d298931f2d28a) e correção [8e56bf8](https://github.com/chmoreira12/portfolio/commit/8e56bf8d1c8eaa2e228923eec986cd9878d72eca). Sincronizar e executar npm run validate (14 testes esperados), npm start, revisar hero/mobile e hovers. Confirmar conteúdo e contatos; R17 somente com autorização explícita. Sem deploy.
+R16E implementado: perfil e habilidades unificados, ícones locais. Sincronizar, npm run validate (37 recursos, 16 testes esperados), npm start, revisar desktop/mobile e conteúdo público. R17 somente após autorização explícita.
 
 ## Pendências externas
 - Confirmar visual do retrato original já integrado.
