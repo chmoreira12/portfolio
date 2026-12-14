@@ -8,7 +8,8 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "check:assets": "node scripts/check-assets.mjs",
-    "validate": "npm run check:assets && npm test -- --watch=false && npm run build"
+    "validate": "npm run check:assets && npm test -- --watch=false && npm run build && npm run check:build",
+    "check:build": "node scripts/check-build.mjs"
   },
   "private": true,
   "packageManager": "npm@11.16.0",
