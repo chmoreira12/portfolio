@@ -2,7 +2,7 @@
 
 Este é o guia pedagógico e o registro cronológico da construção do projeto. O ROADMAP.md mostra os marcos; este arquivo detalha como executar, validar, versionar e estudar cada incremento. O CONTEXT.md resume o estado atual. AGENTS.md contém as regras de trabalho.
 
-Objetivo: o proprietário deve conseguir reconstruir o raciocínio técnico a partir deste roteiro e do histórico Git, mesmo após receber a V1 completa. Cada etapa abaixo é uma unidade de estudo e um checkpoint de commit. Todas começam pendentes, exceto R00. A ordem é intencional; adaptações justificadas devem ser registradas, nunca ocultadas.
+Objetivo: o proprietário deve conseguir reconstruir o raciocínio técnico a partir deste roteiro e do histórico Git, mesmo após receber a V1 completa. Cada etapa abaixo é uma unidade de estudo e um checkpoint de commit. O estado atualizado de cada etapa consta no diário e no ROADMAP.md. A ordem é intencional; adaptações justificadas devem ser registradas, nunca ocultadas.
 
 ## Protocolo obrigatório de execução — mentoria manual
 
@@ -25,7 +25,7 @@ Não juntar toda a V1 em um commit; não criar commits vazios, retrospectivos ou
 - Validação: arquivos de documentação existentes no repositório. Nenhum código Angular ou teste executado nesta fase.
 - Commits: documentação inicial já registrada no histórico; este roteiro é um complemento.
 
-### R01 — Ambiente e bootstrap Angular (M01)
+### R01 — Ambiente e bootstrap Angular (M01) — concluído
 - Conferir node -v, npm -v, git status e versão Angular CLI compatível. Inicializar Angular no repositório existente, sem criar Git aninhado nem sobrescrever docs. Escolher standalone, SCSS, TypeScript estrito, estrutura adequada a uma SPA; documentar opções e versões. Manter lockfile e .gitignore.
 - Estudar: Node/npm/CLI, package.json e lockfile, angular.json, tsconfig, bootstrap, componente raiz, ciclo de build.
 - Validar: instalar dependências e executar servidor local quando possível e build de produção; registrar comandos reais.
@@ -132,6 +132,33 @@ Não juntar toda a V1 em um commit; não criar commits vazios, retrospectivos ou
 - O que foi feito: definição de requisitos, stack, identidade visual, regras do agente, roadmap e contexto; adição do roteiro pedagógico.
 - Evidência: commits de documentação no histórico Git; nenhum build/teste Angular executado.
 - Próximo: R01.
+
+### R01 — Ambiente e bootstrap Angular — concluído
+- Data: 2026-12-13 (horário local; logs do Angular já em 2026-12-14 UTC).
+- Objetivo: criar uma base Angular reproduzível, sem substituir a documentação nem criar outro repositório Git. Checkpoint concluído com commit de implementação [116e176](https://github.com/chmoreira12/portfolio/commit/116e176ff874f75f1c0b36e804372ecbd1da9b38), assunto `chore(setup): R01 initialize Angular application`. Push confirmado e 18 arquivos conferidos na lista do commit; revisão estática dos arquivos centrais realizada pelo mentor.
+- Ambiente relatado: Ubuntu/Linux x64, IntelliJ, Node 24.18.1, npm 11.16.0, Git 2.53.0, Angular CLI 22.3.1 via npx, sem CLI global; package.json declara Angular ^22.3.0 e TypeScript ~6.0.2. Vitest 5.1.2 observado no teste.
+- Sequência efetivamente realizada:
+  1. `git clone https://github.com/chmoreira12/portfolio.git` falhou enquanto privado (senha HTTPS não suportada); proprietário tornou repo público e repetiu clone com sucesso. `ls -la` confirmou docs e .git; abriu pasta existente no IntelliJ em janela separada.
+  2. `node -v`, `npm -v`, `ng version` (ausente no PATH), `git --version`. Não instalar ng-common. `git status` revelou .idea/; criou .gitignore com .idea/ e *.iml, verificou status. `git pull --ff-only origin main` sincronizou docs até 1519267.
+  3. `npx --yes --package @angular/cli@22 ng version` confirmou CLI 22.3.1. npx executa pacote sem instalar CLI globalmente.
+  4. Na raiz do repo, simulou `npx --yes --package @angular/cli@22.3.1 ng new portfolio --directory=. --standalone --style=scss --routing=false --ssr=false --strict --skip-git --skip-install --package-manager=npm --defaults --dry-run`. Conflito em README.md; não usou --force. Proprietário optou por compartilhar telemetria do Angular no prompt.
+  5. Criou pasta irmã com `mkdir ../portfolio-bootstrap`, `cd ../portfolio-bootstrap`; repetiu comando anterior sem --dry-run. Gerou aplicação standalone, SCSS, sem roteamento configurado ou SSR, sem Git aninhado nem instalação automática.
+  6. Na pasta temporária: `cp -r src public ../portfolio/`; `cp angular.json package.json tsconfig*.json .editorconfig .prettierrc ../portfolio/`; `printf '\\n# Angular\\n' >> ../portfolio/.gitignore`; `cat .gitignore >> ../portfolio/.gitignore`; `cd ../portfolio`; `ls -la`. Preservou README, AGENTS, docs e Git; não copiou .vscode. Pasta temporária não foi excluída.
+  7. Inspecionou package.json; `npm install` adicionou 292 pacotes, auditou 293, relatou 0 vulnerabilidades. Aviso de dts-resolver transitivo descontinuado e avisos allow-scripts de @parcel/watcher, esbuild, lmdb e msgpackr-extract; não aprovou indiscriminadamente. Nenhum bloqueio observado nas validações seguintes.
+  8. `npm start` compilou em 3,452 s e iniciou localhost:4200; proprietário confirmou página padrão Angular por captura de tela. Encerrou servidor e executou `npm test -- --watch=false`: 1 arquivo, 2 testes aprovados (criação do App e renderização do título), Vitest 5.1.2, duração 1,57 s.
+  9. `npm run build` concluiu em 2,395 s; saída dist/portfolio; total inicial 124,64 kB bruto e 36,99 kB transferência estimada. Esses números são do starter, não da V1 final.
+  10. `git status --short` mostrou AM .gitignore e demais arquivos de bootstrap não monitorados, sem dist, node_modules ou .idea. Orientado `git add .` após revisar listagem; `git commit -m "chore(setup): R01 initialize Angular application"` retornou 116e176, 18 arquivos, 8344 inserções.
+  11. `ls -la ~/.ssh` mostrou par Ed25519 existente; `ssh -T git@github.com` confirmou autenticação na conta correta. Sem gerar/compartilhar chaves. `git remote set-url origin git@github.com:chmoreira12/portfolio.git`; `git remote -v` confirmou SSH para fetch/push; `git push origin main` orientado e envio verificado pelo mentor via commit remoto.
+- Arquivos e conceitos para estudo:
+  - package.json: metadados, scripts, dependencies/devDependencies, intervalos SemVer (^ e ~); private:true evita publicação npm, não define visibilidade GitHub. package-lock.json fixa resolução das dependências transitivas; npm ci usa lockfile para instalação reproduzível. node_modules é local e ignorado. Analogia conceitual com pom.xml/Maven.
+  - src/main.ts: bootstrapApplication(App, appConfig) inicia o componente raiz e registra configuração; src/app/app.config.ts fornece listeners globais de erro do navegador.
+  - src/app/app.ts: classe App com decorator @Component, selector app-root, templateUrl e styleUrl externos; signal('portfolio') representa estado reativo do título. Componentes standalone dispensam NgModule; app.html define a vista e app.scss estilos locais. src/index.html é documento hospedeiro; src/styles.scss é global.
+  - angular.json: builder de aplicação, assets de public, SCSS, dev-server, testes e budgets de produção; configurações distintas de desenvolvimento e produção. tsconfig*.json: opções de compilação TypeScript/Angular, configurações de aplicação e testes. .editorconfig/.prettierrc: convenções de formatação.
+  - src/app/app.spec.ts: TestBed configura/importa App, cria fixture e verifica instância e h1. Vitest é runner (analogia com JUnit); jsdom simula DOM, não substitui teste visual em navegador.
+  - .gitignore combina regras IntelliJ e Angular; duplicação de .idea/ inofensiva. public/favicon.ico e template são assets padrão temporários.
+- Revisão e limitações: inspeção remota de package.json, início do lockfile, angular.json, .gitignore, main.ts, app.ts, app.config.ts, app.spec.ts e tsconfig.json. Não foram executados testes pelo mentor; resultados são evidências locais relatadas. Nenhum bloqueio identificado. angular.json inclui identificador pseudônimo de analytics por opção do proprietário; avaliar desativação/remoção do identificador versionado antes de futuras alterações, sem mudar preferência sem acordo. Links e branding do starter ainda não representam a V1; serão substituídos na implementação. Não foi realizado deploy.
+- Reprodução: em clone atualizado deste checkpoint, usar Node compatível (ambiente validado acima), `npm ci`, `npm start`, acessar localhost:4200; parar servidor e executar `npm test -- --watch=false` e `npm run build`. Esses são comandos de reprodução; npm ci não foi testado neste checkpoint.
+- Próximo: sincronizar commits remotos de documentação (git status e git pull --ff-only origin main se limpo); R02 — Tailwind CSS e Lucide, um subpasso por vez. Não iniciar R03 antes de R02 validado e revisado.
 
 ### Modelo de entrada (copiar para cada etapa Rxx, em ordem)
 - Etapa e data; estado (concluída/parcial/bloqueada).
