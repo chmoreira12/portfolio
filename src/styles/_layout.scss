@@ -61,6 +61,7 @@
 }
 
 // Decorative interaction: no click affordance or hidden content.
+// Repeated class keeps hover specificity above Angular's scoped component rules.
 .lift-surface {
   transition: transform var(--transition-duration) var(--transition-easing),
     background-color var(--transition-duration) var(--transition-easing),
@@ -69,7 +70,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .lift-surface:hover {
+  .lift-surface.lift-surface:hover {
     background-color: var(--color-surface-hover);
     border-color: var(--color-border-hover);
     box-shadow: var(--shadow-glow);
@@ -77,7 +78,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .lift-surface:hover {
+  .lift-surface.lift-surface:hover {
     transform: translateY(var(--lift-distance, -4px));
   }
 }
