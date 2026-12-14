@@ -2,7 +2,7 @@
 .hero {
   min-height: min(840px, calc(100svh - 4.5rem));
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
   align-items: center;
   gap: clamp(2rem, 5vw, 4.5rem);
   padding-block: clamp(2.75rem, 5vw, 4.5rem);
@@ -28,7 +28,7 @@ h1 .hero-dot { color: var(--color-accent); }
 .portrait {
   margin: 0;
   width: 100%;
-  max-width: 36rem;
+  max-width: 38rem;
   justify-self: end;
   position: relative;
   isolation: isolate;
@@ -49,8 +49,7 @@ h1 .hero-dot { color: var(--color-accent); }
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(0deg, var(--color-background) 0%, #0c1015b3 9%, transparent 35%),
-    linear-gradient(90deg, #0c1015a6 0%, transparent 18%, transparent 88%, #0c10154d 100%);
+  background: linear-gradient(0deg, var(--color-background) 0%, #0c1015b3 9%, transparent 35%);
 }
 .portrait figcaption {
   position: absolute;
