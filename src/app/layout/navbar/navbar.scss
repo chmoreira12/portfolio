@@ -1,1 +1,32 @@
 :host { display: block; position: sticky; top: 0; z-index: 20; }
+
+/* Preserve the original CH. MOREIRA wordmark independently of the Bruno monogram. */
+.wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .5rem;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.wordmark .monogram {
+  display: inline-block;
+  width: auto;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  color: var(--light);
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.075em;
+}
+.wordmark .brand-dot { color: #77b8dc; }
+.wordmark .brand-name {
+  font-size: .78rem;
+  text-transform: uppercase;
+  letter-spacing: .13em;
+  font-weight: 600;
+}
+@media (max-width: 360px) {
+  .header-inner { gap: .65rem; }
+}
