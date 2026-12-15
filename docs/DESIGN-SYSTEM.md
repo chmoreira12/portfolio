@@ -77,3 +77,7 @@ R16E [9cd0495](https://github.com/chmoreira12/portfolio/commit/9cd0495c0ac2efa88
 ### R18G — correção da marca no cabeçalho (15/12/2026)
 - Proprietário relatou logo superior esquerda desconfigurada. Identificada aplicação do grid do monograma Bruno sobre a marca CH. com ponto em elemento separado. Restaurado wordmark original CH. MOREIRA em uma linha, ponto azul, proporções e alinhamento originais, com regras locais no componente Navbar; navegação, menu mobile, favicon e demais seções preservados.
 - Código: f9958ba2f79787c3916e6355cea67634e080b186. Revisão estática; testes/build e inspeção visual pendentes. Homologação develop/PR #4, sem merge para main.
+
+### R18H — retrato maior e mais próximo do nome (15/12/2026)
+- Após inspeção do print enviado pelo proprietário, ampliada a largura máxima do retrato no hero desktop de 840px para 1080px e de 65% para 74% da viewport. Com object-fit cover, a pessoa ganha escala e a imagem avança em direção ao texto. Posição vertical de 34% para 39%; tablet intermediário e mobile com recortes próprios para preservar o rosto. Máscara lateral, degradê inferior, altura da seção, textos e arquivo original mantidos.
+- Código: 6af4c4141b54c9ab464a63cbb0f7e84634dd7af4. Resultado visual após alteração ainda não inspecionado; testes/build pendentes. Alteração em develop/PR #4, sem merge para main.
