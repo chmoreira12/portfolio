@@ -13,7 +13,7 @@
         <a class="button secondary" href="#contato">Contato <span aria-hidden="true">↗</span></a>
       </div>
       <ul class="stack" aria-label="Tecnologias em destaque">
-        @for (technology of profile().focus; track technology) { <li>{{ technology }}</li> }
+        @for (technology of profile().focus; track technology) { <li [class.featured]="technology === 'Microsserviços'">{{ technology }}</li> }
       </ul>
       <p class="location"><svg lucideMapPin [size]="16" aria-hidden="true"></svg>{{ profile().location }}</p>
     </div>

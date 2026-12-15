@@ -290,4 +290,12 @@ describe('App', () => {
     expect(card.style.getPropertyValue('--spot-x')).toBe((24 - rect.left) + 'px');
     expect(card.style.getPropertyValue('--spot-y')).toBe((30 - rect.top) + 'px');
   });
+  it('highlights only microservices in the hero technology list', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const page = fixture.nativeElement as HTMLElement;
+    const highlighted = page.querySelectorAll('.hero .stack li.featured');
+    expect(highlighted.length).toBe(1);
+    expect(highlighted[0].textContent?.trim()).toBe('Microsserviços');
+  });
 });

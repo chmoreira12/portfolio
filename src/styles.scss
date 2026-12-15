@@ -187,6 +187,8 @@ ul { list-style: none; padding: 0; margin: 0; }
 .hero-summary { color: #bfcbd0; font-size: .98rem; max-width: 430px; margin-top: 12px; }
 .hero .stack { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
 .hero .stack li { border: 1px solid #a4b7bf45; padding: 4px 10px; border-radius: 6px; font-size: .75rem; color: #d3dce0; background: #171b1e50; }
+.hero .stack li.featured { color: #171b1e; background: var(--accent); border-color: var(--accent); font-weight: 700; box-shadow: 0 0 16px #a4b7bf35; }
+.skills .about-description { text-align: justify; text-align-last: left; hyphens: auto; }
 .location { display: flex; align-items: center; gap: 8px; color: #c1d0d8; font-size: .83rem; margin-top: 12px; }
 .location svg { width: 16px; height: 16px; }
 .hero-photo img { object-position: 50% 34%; }
