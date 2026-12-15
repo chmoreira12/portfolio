@@ -119,3 +119,7 @@ ChatGPT implementa código e docs diretamente por checkpoints, registra SHAs e d
 ### R18D — altura e enquadramento do hero (15/12/2026)
 - Pedido do proprietário: subir a foto e diminuir a altura da apresentação. Retrato original inspecionado e preservado. Ajuste exclusivamente CSS: object-position vertical de 0% para 34%, faixa de altura mínima desktop de 520–680px para 460–560px, espaçamento vertical e tipografia moderadamente reduzidos. Foto mobile de 300–470px para 270–400px, tablet de 480px para 400px. Degradês e conteúdo mantidos; altura real permanece flexível conforme conteúdo.
 - Código: 0b5a5df9ace8b1d373506876abe5d087059c3c1f. Validação visual e testes pendentes; develop/PR #4, sem publicação em main.
+
+### R18E — destaque de microsserviços e texto justificado (15/12/2026)
+- A pedido do proprietário, apenas Microsserviços recebeu destaque na lista de tecnologias do hero (fundo azul acinzentado, texto escuro em negrito e brilho discreto); demais etiquetas intactas. Parágrafo de Sobre mim justificado, última linha alinhada à esquerda e hifenização automática.
+- Código: 9d54ed966964402ff42e70c6008000ddea6208d6. Adicionado teste para verificar destaque exclusivo de Microsserviços; 21 testes Angular previstos. Validação local/visual pendente. Alterações em develop/PR #4, sem merge para main.
