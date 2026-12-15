@@ -1,39 +1,43 @@
 <section class="module skills" id="sobre" tabindex="-1" aria-labelledby="about-title">
   <div class="module-heading section-heading">
-    <p class="eyebrow"><span class="section-index">01</span> Perfil profissional</p>
-    <h2 class="section-title" id="about-title">Sobre mim<span class="accent">.</span></h2>
+    <p class="eyebrow"><span class="section-index">01</span> Atuação</p>
+    <h2 class="section-title" id="about-title">Perfil profissional</h2>
     <p class="section-intro about-description">{{ about() }}</p>
   </div>
-  <div class="skills-heading" id="habilidades" tabindex="-1">
-    <h3>Habilidades técnicas</h3>
-    <p class="muted-text">Explore as tecnologias e ferramentas por área de atuação.</p>
-  </div>
-  <div class="skills-layout">
+  <div class="skills-layout" id="habilidades" tabindex="-1">
     <div class="category-list" role="group" aria-label="Categorias de habilidades">
-      @for (category of categories(); track category.id; let index = $index) {
+      @for (category of categories(); track category.id) {
         <button type="button" class="category glow-card" [class.active]="selected()?.id === category.id"
           [attr.aria-pressed]="selected()?.id === category.id" aria-controls="skills-panel"
-          (click)="select(category.id)">
-          <span class="category-number" aria-hidden="true">0{{ index + 1 }}</span>
-          <span>{{ category.label }}</span>
-          <span class="category-arrow" aria-hidden="true">↗</span>
-        </button>
+          (click)="select(category.id)">{{ category.label }}</button>
       }
     </div>
-    <div class="skill-panel" id="skills-panel" aria-live="polite">
+    <div class="skill-panel" id="skills-panel" role="region" aria-label="Tecnologias da categoria selecionada">
       @if (selected(); as category) {
-        <p class="eyebrow">Área de atuação</p>
-        <h4>{{ category.label }}</h4>
-        <p class="muted-text category-description">{{ category.description }}</p>
-        <ul class="skill-list">
-          @for (skill of category.skills; track skill.name) {
-            <li class="card glow-card lift-surface skill-card">
-              <img class="skill-icon" [class.light-icon]="skill.lightIcon" [src]="skill.icon" alt="" width="36" height="36" decoding="async" loading="lazy">
-              <span class="skill-name">{{ skill.name }}</span>
-              @if (skill.note) { <small>{{ skill.note }}</small> }
-            </li>
-          }
-        </ul>
+        <div class="skill-context" aria-live="polite">
+          <h4>{{ category.label }}</h4>
+          <p>{{ category.description }}</p>
+        </div>
+        <div class="skill-carousel">
+          <button type="button" class="carousel-arrow previous" aria-label="Tecnologia anterior" aria-controls="skill-track"
+            [disabled]="!canScrollBack()" (click)="move(-1)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+          </button>
+          <ul #track id="skill-track" class="skill-list" tabindex="0" [attr.aria-label]="'Tecnologias de ' + category.label"
+            (scroll)="updateArrows()">
+            @for (skill of category.skills; track skill.name) {
+              <li class="card glow-card lift-surface skill-card">
+                <img class="skill-icon" [class.light-icon]="skill.lightIcon" [src]="skill.icon" alt="" width="44" height="44" decoding="async" loading="lazy">
+                <span class="skill-name">{{ skill.name }}</span>
+                @if (skill.note) { <small>{{ skill.note }}</small> }
+              </li>
+            }
+          </ul>
+          <button type="button" class="carousel-arrow next" aria-label="Próxima tecnologia" aria-controls="skill-track"
+            [disabled]="!canScrollForward()" (click)="move(1)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+          </button>
+        </div>
       }
     </div>
   </div>

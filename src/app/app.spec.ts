@@ -290,4 +290,47 @@ describe('App', () => {
     expect(card.style.getPropertyValue('--spot-x')).toBe((24 - rect.left) + 'px');
     expect(card.style.getPropertyValue('--spot-y')).toBe((30 - rect.top) + 'px');
   });
+
+  it('renders the compact professional profile and navigates the technology carousel', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const page = fixture.nativeElement as HTMLElement;
+    expect(page.querySelector('#about-title')?.textContent?.trim()).toBe('Perfil profissional');
+    const track = page.querySelector<HTMLUListElement>('#skill-track')!;
+    const previous = page.querySelector<HTMLButtonElement>('.carousel-arrow.previous')!;
+    const next = page.querySelector<HTMLButtonElement>('.carousel-arrow.next')!;
+    expect(track.parentElement?.classList.contains('skill-carousel')).toBe(true);
+    Object.defineProperties(track, {
+      clientWidth: { configurable: true, value: 300 },
+      scrollWidth: { configurable: true, value: 900 },
+      scrollTo: { configurable: true, value: (options: ScrollToOptions) => {
+        track.scrollLeft = options.left ?? 0;
+        track.dispatchEvent(new Event('scroll'));
+      }},
+    });
+    Object.defineProperty(track.children[0], 'offsetLeft', { configurable: true, value: 0 });
+    Object.defineProperty(track.children[1], 'offsetLeft', { configurable: true, value: 150 });
+    track.dispatchEvent(new Event('scroll'));
+    await fixture.whenStable();
+    expect(previous.disabled).toBe(true);
+    expect(next.disabled).toBe(false);
+    next.click();
+    await fixture.whenStable();
+    expect(track.scrollLeft).toBe(150);
+    expect(previous.disabled).toBe(false);
+    previous.click();
+    await fixture.whenStable();
+    expect(track.scrollLeft).toBe(0);
+    expect(previous.disabled).toBe(true);
+    track.scrollLeft = 600;
+    track.dispatchEvent(new Event('scroll'));
+    await fixture.whenStable();
+    expect(next.disabled).toBe(true);
+    const frontend = Array.from(page.querySelectorAll<HTMLButtonElement>('.category')).find(button => button.textContent?.includes('Frontend'))!;
+    frontend.click();
+    await fixture.whenStable();
+    expect(page.querySelector<HTMLUListElement>('#skill-track')?.scrollLeft).toBe(0);
+    expect(page.querySelector('#skill-track')?.textContent).toContain('React');
+    expect(previous.disabled).toBe(true);
+  });
 });
