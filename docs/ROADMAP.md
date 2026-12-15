@@ -1,6 +1,6 @@
 # Roadmap
 
-Estado atual: R00–R15 aprovados conforme relato; R16 aprovado visualmente; R17A contatos, currículo e WhatsApp integrados, R17B SEO e verificação de build implementados. Validação integrada R17B aprovada pelo log do proprietário; sem deploy.
+Estado atual: V1 publicada em https://chmoreira.dev/ em 14/12/2026. R00–R17 concluídos para publicação; CI/CD do PR #2 aprovados, Search Console verificado, sitemap reconhecido e solicitação de indexação aceita. Indexação efetiva pendente.
 
 | Marco | Escopo | Estado |
 | --- | --- | --- |
@@ -14,17 +14,16 @@ Estado atual: R00–R15 aprovados conforme relato; R16 aprovado visualmente; R17
 | M07 | Contatos, currículo, WhatsApp, rodapé e PT-BR/EN | R17A implementado e aprovado visualmente; EN opcional adiado |
 | M08 | Refinamento visual, mobile e microinterações | R16 aprovado visualmente pelo proprietário |
 | M09 | Build, testes, acessibilidade, SEO e performance | R17B validado (18 testes, build e check:build aprovados) |
-| M10 | Publicação, domínio, custo real e validação comercial | Futuro; somente após aprovação |
+| M10 | Publicação, domínio, custo real e validação comercial | Publicação e domínio concluídos; custos/validação comercial não aferidos |
 
 ## Próxima execução
-R17B aprovado tecnicamente. Próximo R17C: infraestrutura Cloudflare, com autorização específica e gate de publicação. Verificar download e contatos no navegador, origem pública e SEO de release antes do deploy.
+Manutenção da V1 por develop/PR; acompanhar indexação efetiva no Search Console. Próximo projeto separado: Portal do Colaborador, depois LagoaService. Não iniciar produto comercial automaticamente.
 
 ## Pendências externas
-- Confirmar visual do retrato original já integrado.
-- Contatos e currículo autorizados e ativos no código; confirmar funcionamento no navegador antes do deploy.
-- Currículo original autorizado para download; conferir autorização institucional dos detalhes antes de liberar o site.
-- Avaliar se tradução EN será incluída já na V1 ou no refinamento; manter estrutura preparada.
-- Hospedagem inicial escolhida: Cloudflare Workers Static Assets + Workers Builds; preview develop e produção main em R17. DigitalOcean alternativa. Definir domínio, confirmar custos/limites/termos e autorizar deploy somente após aprovação visual. Ver PROJECT.md.
+- Acompanhar indexação efetiva e revisar métricas após dados reais.
+- Verificar headers HTTP em produção/alternativos/previews e filtros de docs; rollback e Lighthouse ainda não testados.
+- EN opcional adiado; atualização de cards após releases reais.
+- Custos/renovação do domínio e termos comerciais não aferidos.
 
 ## Atualização
 A cada checkpoint, o ChatGPT implementa e commita código, e o proprietário sincroniza e valida. O ChatGPT registra o diário de implementação e estado, data, evidência (commit, comando/teste) e pendências em CONTEXT.md, por meio de commits docs separados. Sincronizar clone antes de avançar conforme HANDOFF. Registrar também pausas dentro de uma etapa em CONTEXT. Não marcar concluído por intenção. Após feedback, registrar mudanças de escopo e nova prioridade.
@@ -57,3 +56,12 @@ R16D [22b571c](https://github.com/chmoreira12/portfolio/commit/22b571cd2d5338585
 - Evidência: proprietário forneceu a saída de npm run validate, com 1 arquivo de testes aprovado, 18/18 testes aprovados (21,87 s), build concluído em 6,484 s e check:build OK (metadados, dados estruturados, noindex de avaliação, PDF, 40 recursos locais e 3 bundles referenciados).
 - Build em dist/portfolio; saída estática dist/portfolio/browser confirmada pelo check:build. Bundle inicial main-TACDQ4TR.js 200,49 kB (transferência estimada 51,39 kB), styles-2G5GLOUW.css 8,57 kB (2,41 kB estimados); total 209,06 kB bruto, 53,80 kB transferência estimada. Abaixo do orçamento inicial de alerta de 500 kB; não corresponde ao peso de todos os assets nem a uma medição Lighthouse.
 - R17B aprovado tecnicamente pelo log do proprietário. Próximo R17C: preparar infraestrutura Cloudflare Workers Static Assets e Workers Builds; confirmar autorização antes de provisionamento/conexão/deploy. Domínio, imagem social, canonical e indexação final pendentes. Nenhum deploy realizado.
+
+## R17C/R17D — V1 publicada em 2026-12-14 (horário de Brasília)
+
+- Produção: https://chmoreira.dev/; Worker `portfolio`, Cloudflare Workers Static Assets, integração Workers Builds com chmoreira12/portfolio. Domínio .dev comprado pelo proprietário na Cloudflare e associado ao domínio raiz, sem subdomínio; acesso HTTPS confirmado pelo proprietário. Custo da compra/renovação não informado.
+- R17C: configuração inicial Wrangler e Node em `455a448e24f526eb9e429420ff55d31a676a3ce9`. Primeiro deploy em workers.dev confirmado pelos logs do proprietário: versão `4cc0038b-fed3-4452-a033-d3e5fa41554f`, build `e0e56a89-a2fc-4f58-b206-7b67b6a6642a`. Endereço alternativo https://portfolio.chmoreira12.workers.dev/. Wrangler fixado em 4.173.1 pelo PR [#1](https://github.com/chmoreira12/portfolio/pull/1), head `9377d1bb90e6ee12f27f2927c1fbcea9ac7ea3c7`, merge `6a8383902f27c1db56122c45961fd53112f817fd`; preview aprovado. O primeiro merge disparou o pipeline de produção automaticamente, conforme captura do painel.
+- R17D: PR [#2](https://github.com/chmoreira12/portfolio/pull/2), head `2b279c9622ddcd4459b6bcbd5f33ef9d3402bf88`, incluiu custom_domain no Wrangler e política de SEO por branch. Preview Workers Builds concluído com sucesso (build `733f62e9-6e6a-4754-8992-949e39a1f6c6`); proprietário autorizou merge após CI e ChatGPT executou. Merge `ebda9cc4aeb12aab6fe236d87c131eca1ca7ca34`; check Workers Builds de produção concluído com sucesso, build `4aa7fded-2e5a-4b9e-a05f-1282cd51fcfc`, versão `1faeef56-2327-4aea-9920-e61bf0131be2`. Evidência GitHub consultada diretamente. Sem dependências novas ou alterações visuais no PR #2.
+- Google Search Console: propriedade de domínio verificada via DNS/Cloudflare em 14/12; sitemap reconhecido na inspeção da URL. Teste em tempo real às 21:51 BRT mostrou URL disponível para o Google e um item válido de Página de perfil. Solicitação de indexação aceita às 21:52 BRT, fila prioritária. Evidência: capturas fornecidas pelo proprietário. Indexação efetiva e posicionamento não confirmados; não reenviar repetidamente. Preservar registro DNS de verificação.
+- Limites da validação: não houve inspeção HTTP independente dos headers do PDF/hosts alternativos/previews, teste de rollback ou medição Lighthouse. A política no código e o build aprovado não substituem verificação HTTP. Os previews são públicos se não houver controle de acesso; noindex não torna conteúdo privado. Filtros de build documental configurados conforme painel, mas resultado do primeiro commit exclusivamente documental ainda precisa ser observado. Custo real/termos para negócio futuro não validados.
+- V1 publicada e configuração de indexação concluída; manutenção incremental. Próximo projeto pessoal pretendido: Portal do Colaborador, depois LagoaService. Atualizar cards quando existirem releases reais; não inventar demos, links, métricas ou resultados.

@@ -1,5 +1,7 @@
 # Design system — direção inicial
 
+Estado: V1 publicada; direção inicial abaixo preservada como referência. R16 unificou Sobre/Habilidades e R17A ativou os contatos autorizados. Retrato original em public/images/profile/carlos.webp. Não alterar identidade aprovada sem solicitação.
+
 ## Intenção
 Clean, sofisticado, escuro, tranquilo e profissional. Poucas cores, espaços generosos, hierarquia tipográfica, movimentos discretos. Evitar neon, gradientes agressivos, excesso de cards, efeitos chamativos, barras de proficiência e aparência de template genérico. Referências fornecidas: https://yudiganeko.com/ e https://matheusmadureira.com/ (inspiração, não copiar layout, textos ou assets).
 
@@ -20,7 +22,7 @@ Inter (preferir fonte local ou fallback system-ui, sem depender de CDN); pesos 4
 - Navbar enxuta com âncoras internas e menu mobile acessível; indicador de seção ativa opcional.
 - Skills por categorias interativas, com uma área selecionada e conteúdo acessível sem mouse. Evitar esconder informação importante em tooltips.
 - Projetos: cards com imagem conceitual local e bloco de texto que se eleva sobre a imagem no hover, por exemplo translateY(-8px) a (-14px), sombra sutil e escala moderada da imagem (até 1.04), duração 220–320ms. Sem links nos cards; não usar cursor de link nem falsa affordance de botão. Texto, descrição e status sempre legíveis, também em telas touch. Não depender de hover para acessar conteúdo.
-- Experiência em timeline visual, formação objetiva e contato com placeholders.
+- Experiência em timeline visual, formação objetiva e contato com dados autorizados.
 - Ilustrações podem ser SVGs locais originais representando interfaces conceituais (portal corporativo, marketplace local e gestão de licitações), identificadas como ilustrativas. Substituir por capturas reais quando autorizadas e disponíveis.
 
 ## Interação e acessibilidade
