@@ -319,3 +319,7 @@ Nunca usar reset destrutivo para estudar. Não fazer squash/force-push do histó
 ### R18E — destaque de microsserviços e texto justificado (15/12/2026)
 - A pedido do proprietário, apenas Microsserviços recebeu destaque na lista de tecnologias do hero (fundo azul acinzentado, texto escuro em negrito e brilho discreto); demais etiquetas intactas. Parágrafo de Sobre mim justificado, última linha alinhada à esquerda e hifenização automática.
 - Código: 9d54ed966964402ff42e70c6008000ddea6208d6. Adicionado teste para verificar destaque exclusivo de Microsserviços; 21 testes Angular previstos. Validação local/visual pendente. Alterações em develop/PR #4, sem merge para main.
+
+### R18F — largura integral do texto Sobre mim (15/12/2026)
+- Proprietário esclareceu que o parágrafo deveria ocupar toda a largura útil da seção. Removidos os limites de 790px no cabeçalho e 680px no parágrafo exclusivamente em Sobre mim; mantidos texto justificado, margens responsivas do container e demais seções.
+- Código: 41233fecfa3b57f0309abf109aaf20d2b3a0810e. Validação visual/local pendente; develop/PR #4, sem merge para main.
