@@ -1,8 +1,8 @@
-<header class="site-header" (keydown.escape)="onEscape($event)">
-  <div class="site-container nav-inner">
-    <a class="wordmark" href="#inicio" (click)="navigate($event)" [attr.aria-label]="profile.name + ', início'">
+<header class="header site-header" (keydown.escape)="onEscape($event)">
+  <div class="container header-inner nav-inner">
+    <a class="brand wordmark" href="#inicio" (click)="navigate($event)" [attr.aria-label]="profile.name + ', início'">
       <span class="monogram" aria-hidden="true">{{ profile.brand.initials }}<span class="brand-dot">.</span></span>
-      <span class="brand-name">{{ profile.brand.surname }}</span>
+      <span><strong class="brand-name">{{ profile.brand.surname }}</strong><small>{{ profile.role }}</small></span>
     </a>
     <button #menuButton type="button" class="menu-toggle" aria-controls="primary-nav"
       [attr.aria-expanded]="menuOpen()" [attr.aria-label]="menuOpen() ? 'Fechar menu' : 'Abrir menu'"
@@ -13,7 +13,7 @@
         <svg lucideMenu [size]="24" aria-hidden="true"></svg>
       }
     </button>
-    <nav id="primary-nav" aria-label="Navegação principal" [class.is-open]="menuOpen()">
+    <nav id="primary-nav" class="navigation" aria-label="Navegação principal" [class.open]="menuOpen()">
       @for (link of links; track link.href) {
         <a [href]="link.href" (click)="navigate($event)">{{ link.label }}</a>
       }

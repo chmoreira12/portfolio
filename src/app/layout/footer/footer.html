@@ -1,9 +1,9 @@
-<footer class="site-footer">
-  <div class="site-container footer-inner">
-    <div>
-      <p class="footer-name">{{ name }}<span>.</span></p>
-      <p class="muted-text">Portfólio profissional · Desenvolvedor Full Stack</p>
-    </div>
-    <a href="#inicio" class="back-top">Voltar ao início <svg lucideArrowUp [size]="17" aria-hidden="true"></svg></a>
+<footer class="footer site-footer">
+  <div class="container footer-inner">
+    <a class="brand" href="#inicio"><span class="footer-monogram" aria-hidden="true">CH.</span><span><strong>{{ name }}</strong><small>Desenvolvedor Full Stack</small></span></a>
+    <nav aria-label="Navegação do rodapé">
+      <a href="#sobre">Sobre mim</a><a href="#projetos">Projetos</a><a href="#experiencia">Experiência</a><a href="#contato">Contato</a>
+    </nav>
+    <div class="footer-bottom"><span>Portfólio profissional — {{ name }}</span><a href="#inicio" class="back-top">Voltar ao início <svg lucideArrowUp [size]="17" aria-hidden="true"></svg></a></div>
   </div>
 </footer>

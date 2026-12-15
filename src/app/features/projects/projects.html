@@ -1,12 +1,12 @@
-<section class="site-section projects" id="projetos" tabindex="-1" aria-labelledby="projects-title">
-  <div class="section-heading">
-    <p class="eyebrow">02 / Projetos</p>
+<section class="module about-panel projects" id="projetos" tabindex="-1" aria-labelledby="projects-title">
+  <div class="module-heading section-heading">
+    <p class="eyebrow"><span class="section-index">02</span> Projetos</p>
     <h2 class="section-title" id="projects-title">Projetos em destaque</h2>
-    <p class="muted-text">Projetos pessoais voltados a problemas reais, da gestão corporativa a novos negócios digitais.</p>
+    <p class="section-intro">Projetos pessoais voltados a problemas reais, da gestão corporativa a novos negócios digitais.</p>
   </div>
   <div class="project-grid">
     @for (project of projects(); track project.id) {
-      <article class="project-card surface-panel">
+      <article class="project-card glow-card">
         <figure class="project-visual">
           <img [src]="project.image" [alt]="project.imageAlt" width="720" height="440" loading="lazy" decoding="async">
           <figcaption>Ilustração conceitual</figcaption>

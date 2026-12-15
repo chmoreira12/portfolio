@@ -1,8 +1,8 @@
-<section class="site-section skills" id="sobre" tabindex="-1" aria-labelledby="about-title">
-  <div class="section-heading">
-    <p class="eyebrow">01 / Perfil profissional</p>
+<section class="module skills" id="sobre" tabindex="-1" aria-labelledby="about-title">
+  <div class="module-heading section-heading">
+    <p class="eyebrow"><span class="section-index">01</span> Perfil profissional</p>
     <h2 class="section-title" id="about-title">Sobre mim<span class="accent">.</span></h2>
-    <p class="muted-text about-description">{{ about() }}</p>
+    <p class="section-intro about-description">{{ about() }}</p>
   </div>
   <div class="skills-heading" id="habilidades" tabindex="-1">
     <h3>Habilidades técnicas</h3>
@@ -11,7 +11,7 @@
   <div class="skills-layout">
     <div class="category-list" role="group" aria-label="Categorias de habilidades">
       @for (category of categories(); track category.id; let index = $index) {
-        <button type="button" class="category" [class.active]="selected()?.id === category.id"
+        <button type="button" class="category glow-card" [class.active]="selected()?.id === category.id"
           [attr.aria-pressed]="selected()?.id === category.id" aria-controls="skills-panel"
           (click)="select(category.id)">
           <span class="category-number" aria-hidden="true">0{{ index + 1 }}</span>
@@ -20,14 +20,14 @@
         </button>
       }
     </div>
-    <div class="surface-panel skill-panel" id="skills-panel" aria-live="polite">
+    <div class="skill-panel" id="skills-panel" aria-live="polite">
       @if (selected(); as category) {
         <p class="eyebrow">Área de atuação</p>
         <h4>{{ category.label }}</h4>
         <p class="muted-text category-description">{{ category.description }}</p>
         <ul class="skill-list">
           @for (skill of category.skills; track skill.name) {
-            <li class="lift-surface skill-card">
+            <li class="card glow-card lift-surface skill-card">
               <img class="skill-icon" [class.light-icon]="skill.lightIcon" [src]="skill.icon" alt="" width="36" height="36" decoding="async" loading="lazy">
               <span class="skill-name">{{ skill.name }}</span>
               @if (skill.note) { <small>{{ skill.note }}</small> }
