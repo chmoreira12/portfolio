@@ -1,7 +1,7 @@
 # Instruções para agentes (Codex e ChatGPT)
 
 ## Missão
-Construir o portfólio profissional de Carlos Henrique da Silva Moreira, com posicionamento Full Stack e especialização no ecossistema Java/Spring Boot. A primeira entrega deve ser uma aplicação Angular completa, navegável localmente e visualmente refinada, para avaliação do proprietário. Não publicar sem autorização.
+Construir o portfólio profissional de Carlos Henrique da Silva Moreira, com posicionamento Full Stack e especialização no ecossistema Java/Spring Boot. A V1 foi publicada em 14/12/2026; preservar a aplicação Angular e sua infraestrutura de produção. Não publicar sem autorização.
 
 ## Antes de trabalhar
 1. Ler este arquivo, [PROJECT](docs/PROJECT.md), [DESIGN-SYSTEM](docs/DESIGN-SYSTEM.md), [ROADMAP](docs/ROADMAP.md), [CONTEXT](docs/CONTEXT.md), [ROTEIRO](docs/ROTEIRO.md) e [HANDOFF](docs/HANDOFF.md).
@@ -20,7 +20,14 @@ Construir o portfólio profissional de Carlos Henrique da Silva Moreira, com pos
 - Cards de projetos sem navegação externa nesta V1. Sem href="#" ou falsas ações; links internos para seções são permitidos. Links de contato expressamente aprovados em R17A e download local são permitidos; não adicionar outros links externos ativos nem formulário que finja enviar mensagens.
 - Sem deploy, compra de domínio, serviços pagos ou publicação de dados sem autorização.
 
-## Fluxo atual — implementação direta com validação do proprietário (desde 2026-12-14)
+## Fluxo vigente após publicação (R17C/R17D)
+- `main` é produção; `develop` é homologação. Antes de editar, verificar heads e divergências; avançar develop a partir de main apenas por fast-forward quando seguro. Nunca gravar código diretamente na main.
+- Mudanças em develop, commits separados de código/documentação, PR para main; conferir check `Workers Builds: portfolio` no SHA exato, sem conflitos, e preview quando necessário. Merge commit, sem squash/rebase/force. Merge somente com autorização do proprietário (uma autorização condicional explícita vale após o CI aprovado). Sem autorização permanente inferida de PR anterior.
+- Cloudflare publica main automaticamente; após merge conferir check de produção, versão e URL pública. Se CI falhar, corrigir em develop; se CD falhar, investigar sem declarar publicação bem-sucedida.
+- Documentação isolada segue PR; filtros planejados excluem docs/*, README.md e AGENTS.md. Se não houver CI por exclusão, conferir diff exclusivamente documental e obter autorização de merge; ausência de check não é teste aprovado.
+- Sem ações futuras em background implícitas. Não prometer indexação, SLA ou validação que não ocorreu. Ver [DEPLOY.md](docs/DEPLOY.md).
+
+## Histórico — implementação direta durante a construção inicial (até R17C)
 O proprietário autorizou explicitamente o ChatGPT a implementar código e documentação diretamente no repositório após seu commit R03A. Prioridade: concluir a V1 e publicar após aprovação; estudo aprofundado pelo histórico posteriormente. Sem Codex por padrão.
 - ChatGPT implementa incrementos coerentes, revisa alterações e cria commits de código por checkpoint Rxx (ou subcheckpoint justificado), com documentação separada. Pode escrever na main durante a construção inicial, sem sobrescrever trabalho local. Não publicar nem ativar serviços sem autorização específica.
 - Proprietário sincroniza o clone, executa testes/build e avalia a interface nos checkpoints indicados. Não exigir criação manual de cada arquivo; fornecer comandos objetivos de validação. Só considerar checkpoint concluído após evidências suficientes, distinguir implementação remota de validação local pendente.

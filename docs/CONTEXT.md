@@ -1,6 +1,15 @@
 # Contexto vivo do projeto
 
-Última revisão: 2026-12-14. Repositório público: chmoreira12/portfolio. Branch principal: main.
+Última revisão: 2026-12-14. Repositório público: chmoreira12/portfolio. Branch principal: main; homologação: develop. V1 publicada.
+
+## R17C/R17D — V1 publicada em 2026-12-14 (horário de Brasília)
+
+- Produção: https://chmoreira.dev/; Worker `portfolio`, Cloudflare Workers Static Assets, integração Workers Builds com chmoreira12/portfolio. Domínio .dev comprado pelo proprietário na Cloudflare e associado ao domínio raiz, sem subdomínio; acesso HTTPS confirmado pelo proprietário. Custo da compra/renovação não informado.
+- R17C: configuração inicial Wrangler e Node em `455a448e24f526eb9e429420ff55d31a676a3ce9`. Primeiro deploy em workers.dev confirmado pelos logs do proprietário: versão `4cc0038b-fed3-4452-a033-d3e5fa41554f`, build `e0e56a89-a2fc-4f58-b206-7b67b6a6642a`. Endereço alternativo https://portfolio.chmoreira12.workers.dev/. Wrangler fixado em 4.173.1 pelo PR [#1](https://github.com/chmoreira12/portfolio/pull/1), head `9377d1bb90e6ee12f27f2927c1fbcea9ac7ea3c7`, merge `6a8383902f27c1db56122c45961fd53112f817fd`; preview aprovado. O primeiro merge disparou o pipeline de produção automaticamente, conforme captura do painel.
+- R17D: PR [#2](https://github.com/chmoreira12/portfolio/pull/2), head `2b279c9622ddcd4459b6bcbd5f33ef9d3402bf88`, incluiu custom_domain no Wrangler e política de SEO por branch. Preview Workers Builds concluído com sucesso (build `733f62e9-6e6a-4754-8992-949e39a1f6c6`); proprietário autorizou merge após CI e ChatGPT executou. Merge `ebda9cc4aeb12aab6fe236d87c131eca1ca7ca34`; check Workers Builds de produção concluído com sucesso, build `4aa7fded-2e5a-4b9e-a05f-1282cd51fcfc`, versão `1faeef56-2327-4aea-9920-e61bf0131be2`. Evidência GitHub consultada diretamente. Sem dependências novas ou alterações visuais no PR #2.
+- Google Search Console: propriedade de domínio verificada via DNS/Cloudflare em 14/12; sitemap reconhecido na inspeção da URL. Teste em tempo real às 21:51 BRT mostrou URL disponível para o Google e um item válido de Página de perfil. Solicitação de indexação aceita às 21:52 BRT, fila prioritária. Evidência: capturas fornecidas pelo proprietário. Indexação efetiva e posicionamento não confirmados; não reenviar repetidamente. Preservar registro DNS de verificação.
+- Limites da validação: não houve inspeção HTTP independente dos headers do PDF/hosts alternativos/previews, teste de rollback ou medição Lighthouse. A política no código e o build aprovado não substituem verificação HTTP. Os previews são públicos se não houver controle de acesso; noindex não torna conteúdo privado. Filtros de build documental configurados conforme painel, mas resultado do primeiro commit exclusivamente documental ainda precisa ser observado. Custo real/termos para negócio futuro não validados.
+- V1 publicada e configuração de indexação concluída; manutenção incremental. Próximo projeto pessoal pretendido: Portal do Colaborador, depois LagoaService. Atualizar cards quando existirem releases reais; não inventar demos, links, métricas ou resultados.
 
 ## Decisões
 - Perfil Full Stack, especialização Java/Spring Boot, Angular como frontend do site; React apresentado como competência em aprimoramento.
@@ -8,12 +17,12 @@
 - Frontend estático, sem backend/banco de dados. Angular + TypeScript + Tailwind + SCSS + animações CSS + Lucide + dados JSON.
 - Visual escuro, clean, sofisticado, azul acinzentado suave, foto profissional fornecida pelo proprietário; referências Yudi Ganeko e Matheus Madureira.
 - Três projetos pessoais: Portal do Colaborador (em desenvolvimento), LagoaService e BidManager (planejados). Imagens conceituais e efeito de elevação do bloco sobre a imagem no hover. Sem links nos cards.
-- Primeira versão completa antes da avaliação; contatos fictícios, sem links externos ativos, sem publicação.
-- Publicação aprovada em planejamento para R17: Cloudflare Workers Static Assets + Workers Builds/GitHub, preview develop no mesmo projeto, produção main, testes antes do deploy, DigitalOcean alternativa. Domínio .br R$ 40/ano e hospedagem R$ 0 são premissas sujeitas a limites/termos; validar antes de vender. Nenhum deploy/configuração realizado. Ver PROJECT.md.
+- Avaliação inicial usou placeholders; R17A integrou os contatos autorizados e R17D publicou a V1.
+- Publicação realizada na Cloudflare, domínio chmoreira.dev, produção main e previews develop. Premissas de custos anteriores não são custos reais. Ver DEPLOY.md.
 
 - Desde 2026-12-14, após R03A, proprietário autorizou implementação direta de código e documentação pelo ChatGPT no GitHub. Proprietário sincroniza e valida localmente; prioridade é concluir e publicar após aprovação, estudo posterior pelo histórico. Sem Codex por padrão. Ver HANDOFF.md.
 
-## Estado observado
+## Estado observado — histórico cronológico anterior à publicação
 - R01 concluído: [116e176](https://github.com/chmoreira12/portfolio/commit/116e176ff874f75f1c0b36e804372ecbd1da9b38), commit de implementação confirmado no GitHub na main, 18 arquivos. Ambiente Linux x64/IntelliJ, Node 24.18.1, npm 11.16.0, Git 2.53.0, Angular CLI 22.3.1 via npx, Angular 22.x, TypeScript 6.0.x. Push via SSH já configurado e validado pelo proprietário.
 - Starter standalone, SCSS, sem SSR ou roteamento configurado. package-lock.json versionado; .idea, node_modules e dist não incluídos. README e docs preservados. Foto ainda não adicionada. Tailwind e Lucide instalados e validados no R02.
 - Validações locais relatadas: npm install (292 pacotes, 0 vulnerabilidades detectadas na ocasião), npm start e tela padrão confirmada por captura; Vitest 5.1.2 com 2/2 testes aprovados; npm run build concluído (124,64 kB inicial bruto; saída dist/portfolio). Mentor realizou revisão estática remota, não executou testes. Avisos de dependências e scripts registrados no diário. Nenhum impedimento observado. Analytics habilitado por escolha no prompt; identificador pseudônimo em angular.json, considerar remoção do identificador versionado com o proprietário. Sem deploy.

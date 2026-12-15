@@ -1,4 +1,55 @@
-# Preparação da publicação (R16/R17)
+# Publicação e operação — portfólio
+
+Revisão: 2026-12-14. **Configuração ativa; V1 publicada.**
+
+## R17C/R17D — V1 publicada em 2026-12-14 (horário de Brasília)
+
+- Produção: https://chmoreira.dev/; Worker `portfolio`, Cloudflare Workers Static Assets, integração Workers Builds com chmoreira12/portfolio. Domínio .dev comprado pelo proprietário na Cloudflare e associado ao domínio raiz, sem subdomínio; acesso HTTPS confirmado pelo proprietário. Custo da compra/renovação não informado.
+- R17C: configuração inicial Wrangler e Node em `455a448e24f526eb9e429420ff55d31a676a3ce9`. Primeiro deploy em workers.dev confirmado pelos logs do proprietário: versão `4cc0038b-fed3-4452-a033-d3e5fa41554f`, build `e0e56a89-a2fc-4f58-b206-7b67b6a6642a`. Endereço alternativo https://portfolio.chmoreira12.workers.dev/. Wrangler fixado em 4.173.1 pelo PR [#1](https://github.com/chmoreira12/portfolio/pull/1), head `9377d1bb90e6ee12f27f2927c1fbcea9ac7ea3c7`, merge `6a8383902f27c1db56122c45961fd53112f817fd`; preview aprovado. O primeiro merge disparou o pipeline de produção automaticamente, conforme captura do painel.
+- R17D: PR [#2](https://github.com/chmoreira12/portfolio/pull/2), head `2b279c9622ddcd4459b6bcbd5f33ef9d3402bf88`, incluiu custom_domain no Wrangler e política de SEO por branch. Preview Workers Builds concluído com sucesso (build `733f62e9-6e6a-4754-8992-949e39a1f6c6`); proprietário autorizou merge após CI e ChatGPT executou. Merge `ebda9cc4aeb12aab6fe236d87c131eca1ca7ca34`; check Workers Builds de produção concluído com sucesso, build `4aa7fded-2e5a-4b9e-a05f-1282cd51fcfc`, versão `1faeef56-2327-4aea-9920-e61bf0131be2`. Evidência GitHub consultada diretamente. Sem dependências novas ou alterações visuais no PR #2.
+- Google Search Console: propriedade de domínio verificada via DNS/Cloudflare em 14/12; sitemap reconhecido na inspeção da URL. Teste em tempo real às 21:51 BRT mostrou URL disponível para o Google e um item válido de Página de perfil. Solicitação de indexação aceita às 21:52 BRT, fila prioritária. Evidência: capturas fornecidas pelo proprietário. Indexação efetiva e posicionamento não confirmados; não reenviar repetidamente. Preservar registro DNS de verificação.
+- Limites da validação: não houve inspeção HTTP independente dos headers do PDF/hosts alternativos/previews, teste de rollback ou medição Lighthouse. A política no código e o build aprovado não substituem verificação HTTP. Os previews são públicos se não houver controle de acesso; noindex não torna conteúdo privado. Filtros de build documental configurados conforme painel, mas resultado do primeiro commit exclusivamente documental ainda precisa ser observado. Custo real/termos para negócio futuro não validados.
+- V1 publicada e configuração de indexação concluída; manutenção incremental. Próximo projeto pessoal pretendido: Portal do Colaborador, depois LagoaService. Atualizar cards quando existirem releases reais; não inventar demos, links, métricas ou resultados.
+
+## Configuração operacional
+| Item | Valor |
+| --- | --- |
+| Worker | portfolio |
+| Repositório | chmoreira12/portfolio |
+| Produção / preview | main / develop (previews de branches não produtivas) |
+| Root | / |
+| Node / npm | 24.18.1 / 11.16.0 (versões declaradas) |
+| Wrangler | 4.173.1 (fixado) |
+| Build | `npm ci && npm run validate` |
+| Deploy | `npx wrangler deploy` |
+| Preview | `npx wrangler preview` |
+| Assets | dist/portfolio/browser |
+| Domínio customizado | chmoreira.dev (custom_domain no wrangler.jsonc) |
+| Build watch paths | include *, exclude docs/*, README.md, AGENTS.md (confirmar comportamento real) |
+
+workers_dev e preview_urls habilitados no código. Não há backend Worker próprio. Nenhuma chave necessária no Git. SKIP_DEPENDENCY_INSTALL não foi configurado; não alterar sem necessidade.
+
+## SEO e validação
+`scripts/release-policy.mjs` habilita SEO de produção somente quando WORKERS_CI=1 e WORKERS_CI_BRANCH=main. `scripts/prepare-release.mjs` pós-processa HTML e gera robots.txt, _headers e sitemap.xml somente em produção (robots.txt e _headers também nos builds de avaliação). `scripts/release.test.mjs` inclui quatro testes de política; `scripts/check-build.mjs` valida a saída real. Retrato existente em WebP como imagem social. Política planejada de X-Robots-Tag para PDF/hosts alternativos; verificar headers efetivos antes de garantir exclusão.
+```bash
+npm ci
+npm run validate
+curl -fsSI https://chmoreira.dev/
+curl -fsS https://chmoreira.dev/robots.txt
+curl -fsS https://chmoreira.dev/sitemap.xml
+curl -fsSI https://chmoreira.dev/curriculo.pdf
+curl -fsSI https://portfolio.chmoreira12.workers.dev/
+```
+Conferir canonical e robots no HTML, headers dos hosts alternativos e de um preview real, download, navegação e console. Não bloquear rastreamento no robots.txt se o objetivo for permitir leitura do noindex. No Search Console, acompanhar a inspeção da URL e preservar o TXT de verificação.
+
+## Manutenção e recuperação
+- Alterar develop, validar CI/preview, abrir PR, obter autorização, merge para main e conferir CD. Se CI falhar, corrigir antes do merge. Se CD falhar, verificar logs e estado ativo.
+- Para incidentes, identificar versão anterior conhecida e consultar Deployments/rollout no painel; avaliar rollback para versão aprovada, com autorização. Rollback não testado e não reverte automaticamente o Git ou DNS: reconciliar código por PR corretivo para evitar republicar defeito. Não usar versão anterior à configuração do domínio sem verificar impacto.
+- Acompanhar consumo de builds e renovação do domínio. Não registrar tokens, credenciais ou TXT de verificação no repositório. Verificar custos e termos vigentes antes de atender clientes.
+
+---
+
+## Histórico de planejamento anterior à publicação (não usar como configuração vigente)
 
 Revisão: 2026-12-14. **Plano, não configuração ativa.** Sem Worker, DNS, domínio ou deploy criados. R00–R15: proprietário relatou validação integrada aprovada; detalhes dos logs não recebidos.
 

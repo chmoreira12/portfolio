@@ -3,9 +3,10 @@
 ## Objetivo e escopo
 Site pessoal de Carlos Henrique da Silva Moreira, em Lagoa Santa/MG, posicionado como Desenvolvedor Full Stack com foco em Java, Spring Boot e Angular. Também será uma demonstração da qualidade de sites que poderá desenvolver para outros profissionais. Implementação do produto comercial e automação de vendas ficam fora do escopo até validar e publicar o próprio site; estratégia inicial de hospedagem e hipótese comercial registradas abaixo.
 
-V1: site completo para avaliação local, página principal única, responsiva, com navegação por seções. Sem backend, banco de dados, formulário funcional, autenticação ou links externos ativos. Dados de contato fictícios e sem ações que enviem mensagens. Não publicar nesta fase. Hospedagem inicial definida em planejamento: Cloudflare Workers Static Assets, com publicação adiada para R17 e domínio a definir.
+V1 publicada em https://chmoreira.dev/ em 14/12/2026: página única responsiva, sem backend, banco, formulário funcional ou autenticação. Contatos, links externos de contato e currículo original autorizados em R17A; cards pessoais sem links falsos. Cloudflare Workers Static Assets + Workers Builds, main em produção e develop para previews. Ver DEPLOY.md.
 
-## Estratégia de publicação aprovada em 2026-12-14 (R17)
+## Estratégia de publicação — planejamento histórico anterior à execução de R17
+O planejamento abaixo registra as premissas originais; a configuração ativa e evidências estão em DEPLOY.md. O domínio escolhido foi chmoreira.dev na Cloudflare, não .br; custo não informado.
 - Primeira publicação será do portfólio pessoal, somente após aceite da V1 e autorização de deploy. Escolha: Cloudflare Workers com Static Assets e Workers Builds integrado ao GitHub, plano gratuito inicialmente. Não confundir Workers Builds (automação) com hospedagem dos assets. DigitalOcean permanece alternativa; Cloudflare Pages também é tecnicamente possível.
 - Estratégia prevista: um projeto por site, main para produção; develop para homologação mediante preview nativo do mesmo Worker, sem duplicar projeto ou contratar domínio/servidor de homologação. Criar branches/configuração de deploy somente em R17; manter main durante construção inicial. Proteger previews quando houver dados não públicos.
 - Pipeline prevista: push, instalação reprodutível, testes obrigatórios, build Angular e deploy apenas se sucesso. Confirmar diretório estático (previsto dist/portfolio/browser), versão Node, configuração Wrangler, filtros para commits exclusivamente documentais, rollback e DNS/HTTPS no R17.
@@ -53,7 +54,7 @@ Usar conteúdo genérico na V1 se houver dúvida de autorização; manter detalh
 - Técnico em Informática — concluído, Instituto Educacional Renascer Belford Roxo.
 
 ### Contato e currículo
-Usar texto fictício claramente demonstrativo (ex.: contato@example.com, perfis “em breve”), sem links externos, telefone real, PDF do currículo ou informações pessoais desnecessárias. A ação de download só deve ser habilitada após receber o PDF autorizado para publicação. Não simular envio de formulário.
+R17A substituiu placeholders pelos contatos, WhatsApp e PDF original expressamente autorizados. Não ampliar divulgação sem autorização nem simular envio de formulário.
 
 ## Seções
 Navbar fixa/discreta com âncoras internas; hero com nome, título, breve apresentação e foto; sobre; habilidades interativas; vitrine dos três projetos; experiência e projetos profissionais (com restrições de divulgação); formação; contato; rodapé. PT-BR padrão e possibilidade de EN prevista. Sem blog nesta V1.
