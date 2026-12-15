@@ -323,3 +323,7 @@ Nunca usar reset destrutivo para estudar. Não fazer squash/force-push do histó
 ### R18F — largura integral do texto Sobre mim (15/12/2026)
 - Proprietário esclareceu que o parágrafo deveria ocupar toda a largura útil da seção. Removidos os limites de 790px no cabeçalho e 680px no parágrafo exclusivamente em Sobre mim; mantidos texto justificado, margens responsivas do container e demais seções.
 - Código: 41233fecfa3b57f0309abf109aaf20d2b3a0810e. Validação visual/local pendente; develop/PR #4, sem merge para main.
+
+### R18G — correção da marca no cabeçalho (15/12/2026)
+- Proprietário relatou logo superior esquerda desconfigurada. Identificada aplicação do grid do monograma Bruno sobre a marca CH. com ponto em elemento separado. Restaurado wordmark original CH. MOREIRA em uma linha, ponto azul, proporções e alinhamento originais, com regras locais no componente Navbar; navegação, menu mobile, favicon e demais seções preservados.
+- Código: f9958ba2f79787c3916e6355cea67634e080b186. Revisão estática; testes/build e inspeção visual pendentes. Homologação develop/PR #4, sem merge para main.
