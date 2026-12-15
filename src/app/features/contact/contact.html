@@ -1,11 +1,11 @@
-<section class="site-section contact" id="contato" tabindex="-1" aria-labelledby="contact-title">
-  <div class="surface-panel contact-panel">
+<section class="module contact" id="contato" tabindex="-1" aria-labelledby="contact-title">
+  <div class="contact-panel">
     <div class="contact-intro">
-      <p class="eyebrow">04 / Contato</p>
+      <p class="eyebrow"><span class="section-index">04</span> Contato</p>
       <h2 class="section-title" id="contact-title">Vamos conversar.</h2>
-      <p class="muted-text">{{ contact().message }}</p>
+      <p class="section-intro">{{ contact().message }}</p>
       @if (contact().resume; as resume) {
-        <a class="resume-link" [href]="resume" download="Carlos-Henrique-Moreira-Curriculo.pdf">
+        <a class="button primary resume-link" [href]="resume" download="Carlos-Henrique-Moreira-Curriculo.pdf">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
           Baixar currículo (PDF)
         </a>

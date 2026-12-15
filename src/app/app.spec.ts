@@ -264,4 +264,38 @@ describe('App', () => {
       expect(panel.textContent).toContain(skill);
     }
   });
+
+  it('uses the Bruno-style full width portrait hero and dark projects panel', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const page = fixture.nativeElement as HTMLElement;
+    expect(page.querySelector('#inicio.hero.with-photo .hero-photo img')?.getAttribute('src')).toBe(portfolio.profile.portrait);
+    expect(page.querySelector('#inicio .hero-inner .hero-copy')).toBeTruthy();
+    expect(page.querySelector('#projetos.about-panel .project-grid')).toBeTruthy();
+    expect(page.querySelectorAll('#projetos.about-panel .project-card').length).toBe(portfolio.projects.length);
+    const skills = page.querySelector('#sobre .skills-layout')!;
+    expect(skills.firstElementChild?.classList.contains('category-list')).toBe(true);
+    expect(skills.lastElementChild?.id).toBe('skills-panel');
+  });
+
+  it('updates the local card illumination coordinates on pointer movement', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const page = fixture.nativeElement as HTMLElement;
+    const card = page.querySelector<HTMLElement>('.skill-card.glow-card')!;
+    const rect = card.getBoundingClientRect();
+    const event = new MouseEvent('pointermove', { bubbles: true, clientX: 24, clientY: 30 });
+    Object.defineProperty(event, 'pointerType', { value: 'mouse' });
+    card.dispatchEvent(event);
+    expect(card.style.getPropertyValue('--spot-x')).toBe((24 - rect.left) + 'px');
+    expect(card.style.getPropertyValue('--spot-y')).toBe((30 - rect.top) + 'px');
+  });
+  it('highlights only microservices in the hero technology list', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const page = fixture.nativeElement as HTMLElement;
+    const highlighted = page.querySelectorAll('.hero .stack li.featured');
+    expect(highlighted.length).toBe(1);
+    expect(highlighted[0].textContent?.trim()).toBe('Microsserviços');
+  });
 });

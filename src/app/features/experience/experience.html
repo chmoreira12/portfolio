@@ -1,15 +1,15 @@
-<section class="site-section career" id="experiencia" tabindex="-1" aria-labelledby="career-title">
-  <div class="section-heading">
-    <p class="eyebrow">03 / Experiência &amp; formação</p>
+<section class="module career" id="experiencia" tabindex="-1" aria-labelledby="career-title">
+  <div class="module-heading section-heading">
+    <p class="eyebrow"><span class="section-index">03</span> Experiência &amp; formação</p>
     <h2 class="section-title" id="career-title">Mais de 5 anos de experiência.</h2>
-    <p class="muted-text">Experiência prática em desenvolvimento de software e aprendizado contínuo.</p>
+    <p class="section-intro">Experiência prática em desenvolvimento de software e aprendizado contínuo.</p>
   </div>
   <div class="career-grid">
     <div>
       <h3 class="column-title">Experiência profissional</h3>
       <div class="timeline">
         @for (item of experience(); track item.title + item.period) {
-          <article class="timeline-item">
+          <article class="timeline-item card glow-card">
             <p class="period">{{ item.period }}</p>
             <h4>{{ item.title }}</h4>
             <p class="organization">{{ item.organization }}</p>
@@ -25,7 +25,7 @@
       <div class="professional-areas">
         <h3 class="column-title">Áreas de atuação em projetos profissionais</h3>
         @for (area of areas(); track area.title) {
-          <article class="area">
+          <article class="area card glow-card">
             <h4>{{ area.title }}</h4>
             <p class="muted-text">{{ area.description }}</p>
           </article>
@@ -34,10 +34,10 @@
     </div>
     <div>
       <h3 class="column-title">Formação acadêmica e técnica</h3>
-      <div class="education-list">
+      <div class="education-list cards">
         @for (item of education(); track item.title) {
-          <article class="education-item lift-surface">
-            <p class="period">{{ item.status }}</p>
+          <article class="education-item card glow-card lift-surface">
+            <div class="card-top"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m2 9 10-5 10 5-10 5zM6 11v6c4 3 8 3 12 0v-6m4-2v7"/></svg></span><span class="card-number">{{ item.status }}</span></div>
             <h4>{{ item.title }}</h4>
             <p class="muted-text">{{ item.institution }}</p>
           </article>

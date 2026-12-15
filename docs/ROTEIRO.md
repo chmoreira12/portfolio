@@ -295,3 +295,43 @@ Nunca usar reset destrutivo para estudar. Não fazer squash/force-push do histó
 - Google Search Console: propriedade de domínio verificada via DNS/Cloudflare em 14/12; sitemap reconhecido na inspeção da URL. Teste em tempo real às 21:51 BRT mostrou URL disponível para o Google e um item válido de Página de perfil. Solicitação de indexação aceita às 21:52 BRT, fila prioritária. Evidência: capturas fornecidas pelo proprietário. Indexação efetiva e posicionamento não confirmados; não reenviar repetidamente. Preservar registro DNS de verificação.
 - Limites da validação: não houve inspeção HTTP independente dos headers do PDF/hosts alternativos/previews, teste de rollback ou medição Lighthouse. A política no código e o build aprovado não substituem verificação HTTP. Os previews são públicos se não houver controle de acesso; noindex não torna conteúdo privado. Filtros de build documental configurados conforme painel, mas resultado do primeiro commit exclusivamente documental ainda precisa ser observado. Custo real/termos para negócio futuro não validados.
 - V1 publicada e configuração de indexação concluída; manutenção incremental. Próximo projeto pessoal pretendido: Portal do Colaborador, depois LagoaService. Atualizar cards quando existirem releases reais; não inventar demos, links, métricas ou resultados.
+
+
+### R18 — redesign baseado no portfólio Bruno Ribeiro (2026-12-15)
+- Pedido explícito: substituir toda a direção visual pela do Bruno, mantendo a foto original do Carlos; Sobre/habilidades no lugar de Atuação, categorias acima das tecnologias com logos dinâmicas; Projetos dentro do painel escuro equivalente a Sobre; demais seções adaptadas.
+- Implementação [b5736f6](https://github.com/chmoreira12/portfolio/commit/b5736f6b7b9ff3a20fe7b2e8f65f6fc3e5771885), baseada no CSS de chmoreira12/dr-bruno-ribeiro em 6f6fb13df0e0dbada4a310bd2e45383c8a7d2f96 (somente leitura). Grafite/aço/cinza mineral, hero de largura total com máscara lateral e inferior e foto acima do texto no mobile, navbar e footer no padrão Bruno.
+- Seletores de habilidades em grade acima das logos e painel dinâmico, glow radial por posição do ponteiro e elevação individual; estados selecionado/foco e reduced motion. Projetos pessoais no painel escuro com ilustrações conceituais, status e tags existentes; experiência e formação em cards claros, contato em painel escuro. Mantidos JSON, foto, assets, links, currículo, WhatsApp flutuante, componentes Angular, lockfile, SEO e infraestrutura de release.
+- 20 testes Angular previstos (18 existentes + 2 sobre hero/painel/ordem e iluminação), além dos checks e testes de release existentes. Nenhum teste/build ou revisão visual independente executado nesta sessão. Próximo: homologação develop, conferir Workers Builds/preview e validar desktop/mobile (360, 390, 768, 1024, 1440 px); obter aceite explícito antes de merge para main. Produção permanece intacta.
+
+### R18B — carrossel de tecnologias (15/12/2026)
+- Conforme esboço do proprietário: 01 Atuação, Perfil profissional, descrição original em largura ampla, botões compactos de categorias e uma única faixa horizontal de cards, sem painel de fundo adicional ou subtítulos redundantes visíveis.
+- Cards preservam os estilos e a iluminação radial do Bruno. Seis cards visíveis no desktop, quatro/três em larguras intermediárias e dois no mobile; setas laterais com estados de limite, scroll nativo por toque, snap e retorno ao início ao selecionar categoria. Logos, nomes, notas e dados existentes preservados; descrição de categoria disponível a tecnologias assistivas. Respeita redução de movimento.
+- Código: f49962bad2b376b757ccaf2788aa330d60ff01cc. Adicionado teste de navegação, limites e reset de categoria; 21 testes Angular previstos. Execução e revisão visual pendentes. Atualização em develop / PR #4, sem merge para main ou publicação em produção.
+
+### R18C — retorno ao padrão de cards (15/12/2026)
+- Proprietário não aprovou o carrossel R18B e pediu voltar ao padrão visual mais próximo do Bruno. Restaurados os quatro arquivos de implementação/testes exatamente à revisão anterior ao carrossel (R18, fbea8ea1606a215c0fcf03ee81449dc131e29ba4). Grade responsiva, seleção de categorias, logos, iluminação e elevação preservadas; removidos setas, scroll horizontal e teste específico do carrossel. Demais seções e dados intactos.
+- Código: e3d4cde8c1d83705c8f92b57b881f94a3040b17d. 20 testes Angular previstos; execução e aceite visual pendentes. Homologação develop/PR #4, sem merge para main. R18B permanece somente como histórico.
+
+### R18D — altura e enquadramento do hero (15/12/2026)
+- Pedido do proprietário: subir a foto e diminuir a altura da apresentação. Retrato original inspecionado e preservado. Ajuste exclusivamente CSS: object-position vertical de 0% para 34%, faixa de altura mínima desktop de 520–680px para 460–560px, espaçamento vertical e tipografia moderadamente reduzidos. Foto mobile de 300–470px para 270–400px, tablet de 480px para 400px. Degradês e conteúdo mantidos; altura real permanece flexível conforme conteúdo.
+- Código: 0b5a5df9ace8b1d373506876abe5d087059c3c1f. Validação visual e testes pendentes; develop/PR #4, sem publicação em main.
+
+### R18E — destaque de microsserviços e texto justificado (15/12/2026)
+- A pedido do proprietário, apenas Microsserviços recebeu destaque na lista de tecnologias do hero (fundo azul acinzentado, texto escuro em negrito e brilho discreto); demais etiquetas intactas. Parágrafo de Sobre mim justificado, última linha alinhada à esquerda e hifenização automática.
+- Código: 9d54ed966964402ff42e70c6008000ddea6208d6. Adicionado teste para verificar destaque exclusivo de Microsserviços; 21 testes Angular previstos. Validação local/visual pendente. Alterações em develop/PR #4, sem merge para main.
+
+### R18F — largura integral do texto Sobre mim (15/12/2026)
+- Proprietário esclareceu que o parágrafo deveria ocupar toda a largura útil da seção. Removidos os limites de 790px no cabeçalho e 680px no parágrafo exclusivamente em Sobre mim; mantidos texto justificado, margens responsivas do container e demais seções.
+- Código: 41233fecfa3b57f0309abf109aaf20d2b3a0810e. Validação visual/local pendente; develop/PR #4, sem merge para main.
+
+### R18G — correção da marca no cabeçalho (15/12/2026)
+- Proprietário relatou logo superior esquerda desconfigurada. Identificada aplicação do grid do monograma Bruno sobre a marca CH. com ponto em elemento separado. Restaurado wordmark original CH. MOREIRA em uma linha, ponto azul, proporções e alinhamento originais, com regras locais no componente Navbar; navegação, menu mobile, favicon e demais seções preservados.
+- Código: f9958ba2f79787c3916e6355cea67634e080b186. Revisão estática; testes/build e inspeção visual pendentes. Homologação develop/PR #4, sem merge para main.
+
+### R18H — retrato maior e mais próximo do nome (15/12/2026)
+- Após inspeção do print enviado pelo proprietário, ampliada a largura máxima do retrato no hero desktop de 840px para 1080px e de 65% para 74% da viewport. Com object-fit cover, a pessoa ganha escala e a imagem avança em direção ao texto. Posição vertical de 34% para 39%; tablet intermediário e mobile com recortes próprios para preservar o rosto. Máscara lateral, degradê inferior, altura da seção, textos e arquivo original mantidos.
+- Código: 6af4c4141b54c9ab464a63cbb0f7e84634dd7af4. Resultado visual após alteração ainda não inspecionado; testes/build pendentes. Alteração em develop/PR #4, sem merge para main.
+
+### R18I — favicon alinhado à marca (15/12/2026)
+- Conforme referência visual do proprietário, favicon CH. com letras claras, ponto azul #77b8dc e fundo grafite. Atualizados SVG e ICO (16, 32 e 48px) com geometria equivalente; referência HTML versionada para reduzir cache antigo. Demais metadados e layout preservados.
+- Código: bad9482084fa90be880b4c80f603dde870094043. Conferência visual no navegador e validação integrada pendentes. Alteração em develop/PR #4, sem merge para main.

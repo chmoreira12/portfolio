@@ -1,25 +1,22 @@
-<section class="site-section hero" id="inicio" tabindex="-1" aria-labelledby="hero-title">
-  <div class="hero-copy">
-    <p class="eyebrow role"><span aria-hidden="true"></span>{{ profile().role }}</p>
-    <h1 id="hero-title">{{ profile().shortName }}<span class="hero-dot">.</span></h1>
-    <p class="headline">{{ profile().headline }}</p>
-    <p class="muted-text summary">{{ profile().summary }}</p>
-    <ul class="stack" aria-label="Tecnologias em destaque">
-      @for (technology of profile().focus; track technology) {
-        <li>{{ technology }}</li>
-      }
-    </ul>
-    <a class="site-button" href="#sobre">
-      Conheça minha atuação
-      <svg lucideArrowDown [size]="17" aria-hidden="true"></svg>
-    </a>
-    <p class="location muted-text"><svg lucideMapPin [size]="16" aria-hidden="true"></svg>{{ profile().location }}</p>
+<section class="hero with-photo" id="inicio" tabindex="-1" aria-labelledby="hero-title">
+  <div class="hero-photo">
+    <img [src]="profile().portrait" [alt]="'Retrato profissional de ' + profile().name" width="1086" height="1448" fetchpriority="high">
   </div>
-  <figure class="portrait">
-    <img [src]="profile().portrait" [alt]="profile().portrait.endsWith('placeholder.svg') ? 'Espaço reservado para foto profissional' : 'Retrato profissional de ' + profile().name" width="1086" height="1448" fetchpriority="high">
-    <figcaption>
-      <span class="eyebrow">Engenharia de software</span>
-      <span>Backend &amp; Frontend</span>
-    </figcaption>
-  </figure>
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow hero-eyebrow"><span aria-hidden="true"></span>{{ profile().role }}</p>
+      <h1 id="hero-title">{{ profile().shortName }}<span class="hero-dot">.</span></h1>
+      <p class="lead">{{ profile().headline }}</p>
+      <p class="hero-summary">{{ profile().summary }}</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#sobre">Conheça minha atuação <svg lucideArrowDown [size]="17" aria-hidden="true"></svg></a>
+        <a class="button secondary" href="#contato">Contato <span aria-hidden="true">↗</span></a>
+      </div>
+      <ul class="stack" aria-label="Tecnologias em destaque">
+        @for (technology of profile().focus; track technology) { <li [class.featured]="technology === 'Microsserviços'">{{ technology }}</li> }
+      </ul>
+      <p class="location"><svg lucideMapPin [size]="16" aria-hidden="true"></svg>{{ profile().location }}</p>
+    </div>
+  </div>
+  <div class="hero-rule" aria-hidden="true"></div>
 </section>
