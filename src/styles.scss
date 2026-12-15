@@ -64,8 +64,8 @@ svg { width: 24px; height: 24px; flex-shrink: 0; }
 .secondary:hover { background: #ffffff15; }
 .button svg { width: 20px; height: 20px; }
 .hero-rule { position: absolute; bottom: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg,transparent,#a4b7bf80,transparent); }
-.hero-photo { position: absolute; inset: 0 0 0 auto; width: min(65%, 840px); z-index: -1; pointer-events: none; -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 3%, #0005 13%, #000c 29%, #000 44%); mask-image: linear-gradient(90deg, transparent 0%, transparent 3%, #0005 13%, #000c 29%, #000 44%); }
-.hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 34%; }
+.hero-photo { position: absolute; inset: 0 0 0 auto; width: min(74%, 1080px); z-index: -1; pointer-events: none; -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 3%, #0005 13%, #000c 29%, #000 44%); mask-image: linear-gradient(90deg, transparent 0%, transparent 3%, #0005 13%, #000c 29%, #000 44%); }
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 39%; }
 .hero-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg,var(--graphite),#171b1e50 9%,transparent 27%); }
 .hero-art { position: absolute; inset: 0 0 0 auto; width: 62%; display: grid; place-items: center; z-index: -1; overflow: hidden; background: radial-gradient(ellipse at 65% 44%, #52677290, transparent 62%); mask-image: linear-gradient(90deg, transparent,#000 25%); }
 .art-orbit { position: absolute; width: min(80%,540px); aspect-ratio: 1; border: 1px solid #c5dce522; border-radius: 50%; box-shadow: 0 0 0 52px #adc6d009,0 0 0 104px #adc6d008,0 0 100px #96bec323; }
@@ -192,7 +192,16 @@ ul { list-style: none; padding: 0; margin: 0; }
 .skills .about-description { width: 100%; max-width: none; text-align: justify; text-align-last: left; hyphens: auto; }
 .location { display: flex; align-items: center; gap: 8px; color: #c1d0d8; font-size: .83rem; margin-top: 12px; }
 .location svg { width: 16px; height: 16px; }
-.hero-photo img { object-position: 50% 34%; }
+@media (min-width: 761px) and (max-width: 1100px) {
+  .hero-photo { width: 70%; }
+  .hero-photo img { object-position: 50% 38%; }
+}
+@media (min-width: 621px) and (max-width: 760px) {
+  .hero.with-photo .hero-photo img { object-position: 50% 34%; }
+}
+@media (max-width: 620px) {
+  .hero.with-photo .hero-photo img { object-position: 50% 42%; }
+}
 .hero .button { width: fit-content; }
 .modules > app-contact .module { border-bottom: 0; }
 .skills-heading { margin-top: 28px; }
