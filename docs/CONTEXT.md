@@ -135,3 +135,7 @@ ChatGPT implementa código e docs diretamente por checkpoints, registra SHAs e d
 ### R18H — retrato maior e mais próximo do nome (15/12/2026)
 - Após inspeção do print enviado pelo proprietário, ampliada a largura máxima do retrato no hero desktop de 840px para 1080px e de 65% para 74% da viewport. Com object-fit cover, a pessoa ganha escala e a imagem avança em direção ao texto. Posição vertical de 34% para 39%; tablet intermediário e mobile com recortes próprios para preservar o rosto. Máscara lateral, degradê inferior, altura da seção, textos e arquivo original mantidos.
 - Código: 6af4c4141b54c9ab464a63cbb0f7e84634dd7af4. Resultado visual após alteração ainda não inspecionado; testes/build pendentes. Alteração em develop/PR #4, sem merge para main.
+
+### R18I — favicon alinhado à marca (15/12/2026)
+- Conforme referência visual do proprietário, favicon CH. com letras claras, ponto azul #77b8dc e fundo grafite. Atualizados SVG e ICO (16, 32 e 48px) com geometria equivalente; referência HTML versionada para reduzir cache antigo. Demais metadados e layout preservados.
+- Código: bad9482084fa90be880b4c80f603dde870094043. Conferência visual no navegador e validação integrada pendentes. Alteração em develop/PR #4, sem merge para main.
