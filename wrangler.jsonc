@@ -6,5 +6,11 @@
   "assets": {
     "directory": "./dist/portfolio/browser"
   },
-  "previews": {}
+  "previews": {},
+  "routes": [
+    {
+      "pattern": "chmoreira.dev",
+      "custom_domain": true
+    }
+  ]
 }
