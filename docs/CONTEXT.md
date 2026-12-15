@@ -115,3 +115,7 @@ ChatGPT implementa código e docs diretamente por checkpoints, registra SHAs e d
 ### R18C — retorno ao padrão de cards (15/12/2026)
 - Proprietário não aprovou o carrossel R18B e pediu voltar ao padrão visual mais próximo do Bruno. Restaurados os quatro arquivos de implementação/testes exatamente à revisão anterior ao carrossel (R18, fbea8ea1606a215c0fcf03ee81449dc131e29ba4). Grade responsiva, seleção de categorias, logos, iluminação e elevação preservadas; removidos setas, scroll horizontal e teste específico do carrossel. Demais seções e dados intactos.
 - Código: e3d4cde8c1d83705c8f92b57b881f94a3040b17d. 20 testes Angular previstos; execução e aceite visual pendentes. Homologação develop/PR #4, sem merge para main. R18B permanece somente como histórico.
+
+### R18D — altura e enquadramento do hero (15/12/2026)
+- Pedido do proprietário: subir a foto e diminuir a altura da apresentação. Retrato original inspecionado e preservado. Ajuste exclusivamente CSS: object-position vertical de 0% para 34%, faixa de altura mínima desktop de 520–680px para 460–560px, espaçamento vertical e tipografia moderadamente reduzidos. Foto mobile de 300–470px para 270–400px, tablet de 480px para 400px. Degradês e conteúdo mantidos; altura real permanece flexível conforme conteúdo.
+- Código: 0b5a5df9ace8b1d373506876abe5d087059c3c1f. Validação visual e testes pendentes; develop/PR #4, sem publicação em main.
